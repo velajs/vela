@@ -32,6 +32,14 @@ export {
 } from './authz-bridge';
 export type { AuthUser, BetterAuthAcRole } from './authz-bridge';
 
+// Tenants from the organization plugin (@velajs/tenant)
+export { betterAuthOrganizations } from './organization-tenancy';
+export type {
+  BetterAuthOrganizations,
+  BetterAuthOrganizationsOptions,
+  OrganizationTenantRecord,
+} from './organization-tenancy';
+
 // Types
 export type {
   BetterAuthInstance,

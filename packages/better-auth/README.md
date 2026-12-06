@@ -249,6 +249,54 @@ The integration accepts the minimal `BetterAuthInstance` contract instead of `Au
 
 Use validated parameter decorators or core's trusted identity reader for authentication state. Import shared permission guards and decorators from `@velajs/authz/vela`.
 
+## Organizations as tenants
+
+With the organization plugin, `betterAuthOrganizations()` gives `TenantModule`
+(`@velajs/tenant/vela`) its `lookup` and `authorize`: an organization is a
+tenant, and a member is admitted with the roles stored on their membership in
+that organization. Those roles replace `user.role` on the request identity, so
+`@Roles(...)`, `@RequirePermission(...)` with `betterAuthAcResolver(roles)` and
+CRUD guards decide by the role in the tenant being used.
+
+```ts
+import { BetterAuthService, betterAuthOrganizations } from '@velajs/better-auth';
+import { pathTenant } from '@velajs/tenant';
+import { TenantModule } from '@velajs/tenant/vela';
+
+const auth = BetterAuthModule.forRootAsync({ /* ... */ });
+
+TenantModule.forRootAsync({
+  imports: [auth],
+  inject: [BetterAuthService],
+  useFactory: (service: BetterAuthService) => {
+    const organizations = betterAuthOrganizations({
+      auth: service,
+      issuer: 'accounts', // the BetterAuthModule issuer
+      roles: ['owner', 'admin', 'editor', 'viewer'],
+    });
+    return {
+      lookup: organizations.lookup,
+      authorize: organizations.authorize,
+      // /workspaces/:workspace/... names the organization by its slug.
+      selector: pathTenant('workspace', { resolve: organizations.organizationIdBySlug }),
+      // The URL wins over the session's active organization; membership is still checked.
+      identityTenantConflict: 'selector',
+      // Unknown workspaces and non-members both answer 404.
+      deniedStatus: 404,
+    };
+  },
+});
+```
+
+`issuer` must equal the module's `issuer` (default `better-auth:<basePath>`);
+principals of any other issuer are never members. With `roles`, stored roles
+outside the list are dropped and a member left with none is denied (Better Auth
+keeps its built-in `member` role alongside custom ones). Each admission reads the
+organization and the membership through Better Auth's own database adapter, so
+it works with whichever adapter the instance uses, including Drizzle on D1.
+Without `identityTenantConflict: 'selector'`, a request for another organization
+than the session's active one is refused.
+
 ## Edge-safe DB adapters
 
 `@velajs/better-auth` itself is `node:`-clean. Edge-safety of your runtime depends on your better-auth DB adapter:
