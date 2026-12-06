@@ -132,6 +132,17 @@ Hook replacement values and in-place mutations are validated before they
 re-enter the engine. Database defaults belong in the adapter/database contract;
 schema parsing does not persist a missing database value.
 
+## References and hooks on D1
+
+On a tenant-scoped model every `belongsTo` relation is a checked reference: a
+write that stores another tenant's id, or an id that does not exist, answers the
+same `400 VALIDATION_ERROR`. Hooks on adapters without callback transactions
+(D1) are refused unless the resource sets `hooks.withoutTransaction: 'ordered'`,
+which runs before-hooks before the write, one atomic tenant-scoped statement, and
+after-hooks after it committed (they cannot undo it). See
+[the CRUD guide](../../docs/crud/README.md#same-tenant-references) for the exact
+guarantees.
+
 ## Custom adapters
 
 Adapters expose an explicit `runtime` capability view for the engine. Build

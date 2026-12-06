@@ -181,25 +181,29 @@ describe.each(conformanceAdapters)('adapter: $name', (descriptor) => {
   test('extended-verb owner-scoping: search/export `?include=` never embeds another tenant`s related row', async () => {
     const { app } = ctx();
 
-    // Tenant A owns a row; tenant B owns a row whose `parentId` POINTS AT A's row.
+    // Tenant A owns a row; tenant B cannot store a `parentId` that points at it,
+    // so tenant B's child is created without one.
     const parentA = await createRecord(
       app,
       '/tenant-items',
       { name: 'Include Parent A', email: 'ev-inc-a@conformance.test', role: 'user', age: 50 },
       asTenant(tenantA),
     );
-    await createRecord(
-      app,
-      '/tenant-items',
-      {
-        name: 'Include Child B',
-        email: 'ev-inc-b@conformance.test',
-        role: 'user',
-        age: 51,
-        parentId: parentA.id,
-      },
-      asTenant(tenantB),
+    const childB = {
+      name: 'Include Child B',
+      email: 'ev-inc-b@conformance.test',
+      role: 'user',
+      age: 51,
+    };
+    await expectError(
+      await app.request(
+        '/tenant-items',
+        jsonInit('POST', { ...childB, parentId: parentA.id }, asTenant(tenantB)),
+      ),
+      400,
+      'VALIDATION_ERROR',
     );
+    await createRecord(app, '/tenant-items', childB, asTenant(tenantB));
 
     // search?include=parent as tenant B: the parent belongs to tenant A, so the
     // owner-scoped include must resolve it to null — NOT embed A's row.

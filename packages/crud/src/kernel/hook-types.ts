@@ -223,6 +223,31 @@ export interface CrudHooks<T = unknown, Write = Partial<T>, Shaped = Partial<T>>
   afterBatchUpsert?: BatchMutator<T>;
 
   // -------------------------------------------------------------------------
+  // adapters without callback transactions (D1)
+  // -------------------------------------------------------------------------
+  /**
+   * What the create/update/delete hooks do on an adapter that has no callback
+   * transactions (it lacks the `transactions` capability, as D1 does).
+   *
+   * - `'refuse'` (default): the write fails with `TRANSACTION_UNSUPPORTED`
+   *   before any hook runs or any row changes.
+   * - `'ordered'`: the hooks run in a fixed order around one atomic write.
+   *   Before-hooks run before anything is written; a throw aborts with no
+   *   effect. The write is the adapter's single statement, which keeps the
+   *   lookup and tenant scope in its own `WHERE`, so a hook cannot move it
+   *   out of scope; a row that disappears after the pre-read answers 404.
+   *   After-hooks run once that statement has committed: they see the
+   *   committed row and may replace the returned record, but cannot undo the
+   *   write. An after-hook error fails the request and the write stays.
+   *   Writes a hook makes through `ctx.db.tx` commit on their own.
+   *
+   * Adapters with callback transactions ignore this setting: their hooks run
+   * inside the write's transaction and roll it back. Nested writes, row
+   * policies, versioning, audit and ETags still need callback transactions.
+   */
+  withoutTransaction?: 'refuse' | 'ordered';
+
+  // -------------------------------------------------------------------------
   // per-verb hook-mode config
   // -------------------------------------------------------------------------
   /**

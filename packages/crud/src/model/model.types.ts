@@ -132,6 +132,20 @@ export interface RelationConfig<TTable = unknown> {
    * auto-population — for cross-package / polymorphic targets authored raw.
    */
   external?: boolean;
+  /**
+   * Reference checking for `belongsTo` relations. On a tenant-scoped model
+   * every `belongsTo` relation whose target is tenant-scoped is checked by
+   * default: before any verb writes a non-null `foreignKey` value, the engine
+   * loads the target through the adapter's relation loader inside the
+   * request's tenant (soft-deleted targets excluded) and answers
+   * `400 VALIDATION_ERROR` when it is missing, with the same body whether the
+   * id does not exist or belongs to another tenant. The target must be known:
+   * a self-relation, a relation wired by `defineModels()`, or one declaring
+   * `response.tenantField` (`false` for a global target, which is not checked
+   * unless this is `true`). `false` turns the check off for a deliberately
+   * loose reference; `true` also checks global targets for existence.
+   */
+  verify?: boolean;
 }
 
 /** Target-model metadata needed to authorize and shape `?include=` rows. */
