@@ -269,7 +269,20 @@ export interface SearchQuery {
   /** Fields to search, with optional relevance weights. */
   fields: Array<{ field: string; weight?: number }>;
   filters: FilterCondition[];
+  /**
+   * List options. `page` and `per_page` select the window of ranked hits a
+   * native search returns. The engine asks for the first 1,000 hits when it
+   * must filter rows itself (row read policies) and pages them afterwards.
+   */
   options: ListOptions;
+  /** Hits scoring below this `[0, 1]` threshold are excluded and not counted. */
+  minScore: number;
+}
+
+/** One window of ranked search hits, best first, and how many hits match in all. */
+export interface SearchPage<Row> {
+  hits: Array<SearchHit<Row>>;
+  total: number;
 }
 
 /** A half-open character range within a search-highlight snippet. */

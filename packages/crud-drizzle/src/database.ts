@@ -24,6 +24,7 @@ type Row = Record<string, unknown>;
 
 interface SelectBuilder extends PromiseLike<Row[]> {
   from(table: Table | SQLWrapper): SelectBuilder;
+  innerJoin(source: Table | SQLWrapper, on: SQLWrapper): SelectBuilder;
   where(condition: SQLWrapper | undefined): SelectBuilder;
   orderBy(...order: SQLWrapper[]): SelectBuilder;
   groupBy(...columns: SQLWrapper[]): SelectBuilder;

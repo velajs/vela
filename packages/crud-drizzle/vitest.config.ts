@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     globals: false,
     include: ['src/**/*.test.ts'],
+    // The workerd suites run under vitest.config.workers.ts.
+    exclude: ['src/__tests__/workers/**'],
   },
 });

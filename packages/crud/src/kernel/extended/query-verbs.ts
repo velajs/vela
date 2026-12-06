@@ -35,9 +35,14 @@ import type {
   Page,
   SearchHighlight,
   SearchHit,
+  SearchPage,
   SearchQuery,
 } from '../../adapter/query-types';
-import { AggregationException, InputValidationException } from '../../envelope/errors';
+import {
+  AggregationException,
+  CrudException,
+  InputValidationException,
+} from '../../envelope/errors';
 import { applyComputedFieldsToArray } from '../../model/computed-fields';
 import { applyProfileToArray } from '../../model/serialization-profile';
 import {
@@ -47,7 +52,8 @@ import {
 } from '../../model/managed-fields';
 import { assertNoNestedWrites } from '../nested-writes';
 import { applyUpsertRestore, isSoftDeleted } from '../../model/soft-delete';
-import { filterReadable, maskFields } from '../../policies/evaluate';
+import { filterReadable, maskFields, pushdownConditions } from '../../policies/evaluate';
+import { applyFieldSelectionToArray } from '../../query/field-selection';
 import { buildAggregateSpec, computeAggregateFallback } from '../../query/aggregate';
 import { parseListFilters } from '../../query/filters';
 import { resolveOffsetPagination } from '../../query/pagination';
@@ -71,6 +77,9 @@ import {
   listParseOptions,
   MAX_FALLBACK_SCAN,
   scopeListQuery,
+  passesPushdown,
+  resolveSelection,
+  buildHookContext,
   shapeOne,
   txCtx,
   type AnyResource,
@@ -128,21 +137,31 @@ function parseRequestedFields(
  * Full-text search. Weighted-field scoring, `any`/`all`/`phrase` modes,
  * optional highlighting, and offset pagination. The hit wrapper is
  * `{ item, score, highlights?, matchedFields }`; `result_info` carries the page
- * metadata plus `query` + `searchedFields` (hono-crud parity). Read-policy
- * filtering + field masking are applied to the hit records (hardening).
+ * metadata plus `query` + `searchedFields` (hono-crud parity).
+ *
+ * A `nativeSearch` adapter ranks, counts and pages in the database. When the
+ * model has a row `read` policy the engine must see every candidate, so it
+ * asks the adapter for at most `MAX_FALLBACK_SCAN` ranked hits, filters them
+ * and pages the rest itself; more candidates than that fail loudly, as the
+ * list fallback does. Hit items are shaped like list rows: `projectPage`,
+ * computed fields, masks, profile, `transformList`, selection and the
+ * response contract.
  */
 async function executeSearch(resource: AnyResource, req: EngineRequest): Promise<EngineResult> {
   const config = resource.config;
+  const model = resource.model;
   const policyCtx = buildPolicyContext(req);
+  const searchConfig = config.search ?? {};
 
-  const term = firstParam(req.query, 'q');
-  if (term === undefined || term.trim().length < MIN_QUERY_LENGTH) {
+  const term = (firstParam(req.query, 'q') ?? '').trim();
+  const minLength = searchConfig.minQueryLength ?? MIN_QUERY_LENGTH;
+  if (term.length < minLength) {
     throw new InputValidationException(
-      `Search query must be at least ${MIN_QUERY_LENGTH} characters`,
+      `Search query must be at least ${minLength} character${minLength === 1 ? '' : 's'}`,
     );
   }
 
-  const mode = parseSearchMode(firstParam(req.query, 'mode'));
+  const mode = parseSearchMode(firstParam(req.query, 'mode'), searchConfig.defaultMode);
   const highlight = firstParam(req.query, 'highlight') === 'true';
   const minScoreRaw = firstParam(req.query, 'minScore');
   const minScore =
@@ -160,6 +179,8 @@ async function executeSearch(resource: AnyResource, req: EngineRequest): Promise
   const parsed = parseListFilters(req.query ?? {}, listParseOptions(resource));
   const scoped = scopeListQuery(resource, req, policyCtx, parsed);
 
+  // Row read policies run in the engine, so the adapter cannot page for us.
+  const engineFilters = model.policies?.read !== undefined;
   const searchQuery: SearchQuery = {
     term,
     mode,
@@ -168,54 +189,107 @@ async function executeSearch(resource: AnyResource, req: EngineRequest): Promise
       weight: searchFieldsConfig[field]?.weight ?? 1,
     })),
     filters: scoped.filters,
-    options: { ...scoped.options, page: 1, per_page: MAX_FALLBACK_SCAN },
+    options: engineFilters
+      ? { ...scoped.options, page: 1, per_page: MAX_FALLBACK_SCAN }
+      : { ...scoped.options, page, per_page: perPage },
+    minScore,
   };
 
   const adapterSearch = config.adapter.search;
-  const hits: Array<SearchHit<Row>> =
-    config.adapter.capabilities.has('nativeSearch') && adapterSearch
-      ? await config.adapter.requestScope((scope) => adapterSearch(searchQuery, scope), txCtx(req))
-      : await config.adapter.requestScope(async (scope) => {
-          const rows = await listFallbackRows(resource, scoped, scope);
-          return runSearchFallback(rows, searchQuery);
-        }, txCtx(req));
-
-  // minScore threshold + read-policy row filtering (hardening vs. hono-crud).
-  let matched = hits.filter((hit) => hit.score >= minScore);
-  const readable = await filterReadable(
-    policyCtx,
-    matched.map((h) => h.record),
-    resource.model.policies,
-  );
-  if (readable.length !== matched.length) {
-    const allow = new Set(readable);
-    matched = matched.filter((hit) => allow.has(hit.record));
+  const native = config.adapter.capabilities.has('nativeSearch') && adapterSearch !== undefined;
+  let found: SearchPage<Row>;
+  if (term === '' || activeFields.length === 0) {
+    found = { hits: [], total: 0 };
+  } else if (native) {
+    found = await config.adapter.requestScope(
+      (scope) => adapterSearch(searchQuery, scope),
+      txCtx(req),
+    );
+    if (engineFilters && found.total > MAX_FALLBACK_SCAN) {
+      throw new CrudException(
+        `Engine fallback scan exceeds the ${MAX_FALLBACK_SCAN}-row safety limit`,
+        400,
+        'SCAN_LIMIT_EXCEEDED',
+      );
+    }
+  } else {
+    const hits = await config.adapter.requestScope(async (scope) => {
+      const rows = await listFallbackRows(resource, scoped, scope);
+      return runSearchFallback(rows, searchQuery);
+    }, txCtx(req));
+    const scored = hits.filter((hit) => hit.score >= minScore);
+    found = { hits: scored, total: scored.length };
   }
 
-  const totalCount = matched.length;
-  const start = (page - 1) * perPage;
-  const pageHits = matched.slice(start, start + perPage);
+  // Defense in depth: drop anything the read-policy pushdown would exclude.
+  const pushdown = pushdownConditions(policyCtx, model.policies);
+  let matched = found.hits.filter((hit) => passesPushdown(hit.record, pushdown));
+  let totalCount = found.total - (found.hits.length - matched.length);
+  if (engineFilters || !native) {
+    const readable = await filterReadable(
+      policyCtx,
+      matched.map((hit) => hit.record),
+      model.policies,
+    );
+    const allow = new Set(readable);
+    matched = matched.filter((hit) => allow.has(hit.record));
+    totalCount = matched.length;
+    const start = (page - 1) * perPage;
+    matched = matched.slice(start, start + perPage);
+  }
 
-  const resultItems = await Promise.all(
-    pageHits.map(async (hit) => {
-      const shaped = await shapeOne(resource, policyCtx, req, hit.record);
-      const item: Record<string, unknown> = {
-        item: shaped,
-        score: hit.score,
-        matchedFields: hit.matchedFields ?? [],
-      };
-      if (highlight) {
-        const safeHighlights: Record<string, SearchHighlight[]> = {};
-        const tokens = tokenizeQuery(term, mode);
-        for (const field of hit.matchedFields ?? []) {
-          const snippets = generateHighlights(shaped[field], tokens, mode);
-          if (snippets.length > 0) safeHighlights[field] = snippets;
-        }
-        if (Object.keys(safeHighlights).length > 0) item.highlights = safeHighlights;
-      }
-      return item;
-    }),
+  let rows = await applyComputedFieldsToArray(
+    model,
+    await projectPage(
+      resource,
+      req,
+      matched.map((hit) => hit.record),
+    ),
   );
+  rows = rows.map((row) => maskFields(policyCtx, row, model.policies));
+  rows = applyProfileToArray(model, rows);
+
+  const tokens = highlight ? tokenizeQuery(term, mode) : [];
+  const highlightsFor = (hit: SearchHit<Row>, shaped: Row) => {
+    const out: Record<string, SearchHighlight[]> = {};
+    for (const field of hit.matchedFields ?? []) {
+      if (!Object.hasOwn(shaped, field)) continue;
+      // Adapter snippets are trusted only while the field still shows the
+      // stored value; masked or projected values are highlighted afresh.
+      const own = hit.highlights?.[field];
+      const snippets =
+        own !== undefined && Object.is(shaped[field], hit.record[field])
+          ? own
+          : generateHighlights(shaped[field], tokens, mode);
+      if (snippets.length > 0) out[field] = snippets;
+    }
+    return out;
+  };
+  const highlights = highlight ? matched.map((hit, i) => highlightsFor(hit, rows[i]!)) : [];
+
+  let output: unknown[] = rows;
+  if (config.hooks?.transformList) {
+    const ctx = buildHookContext(req, { tx: undefined });
+    output = await Promise.all(rows.map((row) => config.hooks!.transformList!(ctx, row)));
+  }
+  const selection = resolveSelection(resource, req);
+  if (selection?.isActive && selection.fields.length > 0)
+    output = applyFieldSelectionToArray(output.map(asRecord), selection);
+  if (config.contracts?.response ?? model.contracts?.response)
+    output = await Promise.all(output.map((value) => responseContract(resource, asRecord(value))));
+
+  const resultItems = output.map((item, i) => {
+    const hit = matched[i]!;
+    const wrapped: Record<string, unknown> = {
+      item,
+      score: hit.score,
+      matchedFields: hit.matchedFields ?? [],
+    };
+    const fieldHighlights = highlights[i];
+    if (fieldHighlights !== undefined && Object.keys(fieldHighlights).length > 0)
+      wrapped.highlights = fieldHighlights;
+    return wrapped;
+  });
 
   const info = {
     page,
@@ -226,6 +300,13 @@ async function executeSearch(resource: AnyResource, req: EngineRequest): Promise
     searchedFields: activeFields,
   };
   return { status: 200, body: envelopeOf(resource).success(resultItems, info) };
+}
+
+/** A shaped list value as a record (transforms may return anything). */
+function asRecord(value: unknown): Row {
+  if (value === null || typeof value !== 'object' || Array.isArray(value))
+    throw new TypeError('Search item shaping requires record values');
+  return value as Row;
 }
 
 // ===========================================================================

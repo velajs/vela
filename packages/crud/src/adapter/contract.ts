@@ -20,7 +20,7 @@ import type {
   Lookup,
   Page,
   ReadOptions,
-  SearchHit,
+  SearchPage,
   SearchQuery,
   UpsertInput,
 } from './query-types';
@@ -239,7 +239,13 @@ export interface CrudAdapter<Row = Record<string, unknown>> {
   // -- Optional capability methods (presence must match `capabilities`) -----
 
   aggregate?(spec: AggregateSpec, scope: AdapterScope): Promise<AggregateResult>;
-  search?(spec: SearchQuery, scope: AdapterScope): Promise<Array<SearchHit<Row>>>;
+  /**
+   * Ranked search, best first: the `options.page`/`options.per_page` window
+   * of the hits scoring at least `minScore`, and their total. Hit
+   * `highlights`, when present, must come from the returned record's own
+   * field values.
+   */
+  search?(spec: SearchQuery, scope: AdapterScope): Promise<SearchPage<Row>>;
   /**
    * Insert-or-update on the conflict target. On the UPDATE (conflict) leg,
    * adapters must NOT rewrite primary-key columns from `input` — the PK is

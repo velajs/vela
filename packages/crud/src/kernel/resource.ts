@@ -19,7 +19,7 @@ import { assertAdapterSatisfies, type CapabilityRequirement } from '../adapter/c
 import type { CrudAdapter, RuntimeAdapter } from '../adapter/contract';
 import type { FilterConfig, SortSpec } from '../adapter/query-types';
 import type { AggregateBuildConfig } from '../query/aggregate';
-import type { SearchFieldConfig } from '../query/search';
+import type { SearchConfig } from '../query/search';
 import { ConfigurationException, ForbiddenException } from '../envelope/errors';
 import { defaultEnvelope, type ErrorMapper, type ResponseEnvelope } from '../envelope/envelope';
 import { resolveStructuredError } from '../envelope/mappers';
@@ -100,8 +100,8 @@ export interface RuntimeResourceConfig {
   batch?: { maxBatchSize?: number };
   /** Filtered bulk patch limits + confirmation threshold (X-Confirm-Bulk). */
   bulkPatch?: { maxBulkSize?: number; confirmThreshold?: number; returnRecords?: boolean };
-  /** /search weighted-field configuration (falls back to `searchFields`). */
-  search?: { fields?: Record<string, SearchFieldConfig> };
+  /** /search configuration. Fields fall back to `searchFields` (weight 1). */
+  search?: SearchConfig;
   /** /aggregate validation configuration. */
   aggregate?: AggregateBuildConfig;
   /** Body-schema overrides (otherwise derived from the model schema). */
@@ -173,6 +173,29 @@ export function deriveCapabilityRequirements(
   return requirements;
 }
 
+function assertSearchConfig(name: string, search: SearchConfig | undefined): void {
+  if (search === undefined) return;
+  const { defaultMode, minQueryLength } = search;
+  if (defaultMode !== undefined && !['any', 'all', 'phrase'].includes(defaultMode))
+    throw new ConfigurationException(
+      `Resource '${name}': search.defaultMode must be 'any', 'all' or 'phrase'`,
+    );
+  if (
+    minQueryLength !== undefined &&
+    (!Number.isInteger(minQueryLength) || minQueryLength < 0 || minQueryLength > 1000)
+  )
+    throw new ConfigurationException(
+      `Resource '${name}': search.minQueryLength must be an integer from 0 to 1000`,
+    );
+  for (const [field, config] of Object.entries(search.fields ?? {})) {
+    const weight = config.weight;
+    if (weight !== undefined && (!Number.isFinite(weight) || weight <= 0))
+      throw new ConfigurationException(
+        `Resource '${name}': search weight for '${field}' must be a positive finite number`,
+      );
+  }
+}
+
 export function defineResource<Shape extends ZodRawShape>(
   name: string,
   config: ResourceConfig<Shape>,
@@ -195,6 +218,7 @@ export function compileResource(name: string, config: RuntimeResourceConfig): Cr
   };
   assertAdapterSatisfies(name, deriveCapabilityRequirements(config), config.adapter);
   assertAtomicAuditConfig(config);
+  assertSearchConfig(name, config.search);
   if ((config.allowedIncludes?.length ?? 0) > 0 && config.adapter.relations === undefined) {
     throw new ConfigurationException(
       `Resource '${name}': allowedIncludes configured but the adapter has no relation loader`,
