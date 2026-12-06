@@ -176,3 +176,22 @@ describe('same-tenant references on D1', () => {
     expect(listed.result.map((row) => row.name).toSorted()).toEqual(['child', 'root']);
   });
 });
+
+describe('list search on D1', () => {
+  it('matches the needle in the configured fields only', async () => {
+    app = await d1App({ items: { searchFields: ['name'] } });
+    for (const [name, rank] of [
+      ['Casa da Serra', 1],
+      ['Casa do Mar', 2],
+    ] as const) {
+      expect((await app.request('/items', json('POST', { name, rank }, 'a'))).status).toBe(201);
+    }
+    const names = async (query: string) =>
+      (await body<Item[]>(await app!.request(`/items${query}`, { headers: asTenant('a') }))).result
+        .map((row) => row.name)
+        .toSorted();
+    expect(await names('?search=serra')).toEqual(['Casa da Serra']);
+    expect(await names('?search=casa')).toEqual(['Casa da Serra', 'Casa do Mar']);
+    expect(await names('?search=nowhere')).toEqual([]);
+  });
+});

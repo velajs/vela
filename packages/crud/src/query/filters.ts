@@ -347,6 +347,8 @@ export function parseListFilters(query: RawQuery, config: ParseListQueryOptions 
     // Search
     if (key === searchParamName && searchFields.length > 0) {
       options.search = value;
+      // Adapters stay configuration-free: the needle travels with the fields it applies to.
+      options.searchFields = [...searchFields];
       continue;
     }
 
