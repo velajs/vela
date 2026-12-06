@@ -52,6 +52,7 @@ import { captureAudit } from './capture';
 import { runBeforeChain, runHooks } from './run-hooks';
 import { envelopeOf } from './resource';
 import {
+  assertPageExists,
   attachIncludes,
   assertCreateAllowed,
   assertReadAllowed,
@@ -549,6 +550,14 @@ export async function executeList(
   } else {
     visiblePage = { ...page, result: readable };
   }
+
+  if (!scoped.options.keyset)
+    assertPageExists(
+      resource,
+      scoped.options.page ?? 1,
+      visiblePage.result_info.total_pages,
+      visiblePage.result.length,
+    );
 
   if (codec && cursorBinding && visiblePage.result_info.next_cursor)
     visiblePage.result_info.next_cursor = await codec.encode(

@@ -1,5 +1,6 @@
 import { matchesPredicate } from './predicate';
 import { InputValidationException } from '../envelope/errors';
+import { parseStrictPageNumber } from './pagination';
 /**
  * Query-string filter parsing + in-memory operator evaluation.
  *
@@ -182,6 +183,8 @@ export interface ParseListQueryOptions {
   // Offset pagination
   defaultPerPage?: number;
   maxPerPage?: number;
+  /** `page`, `per_page` and `limit` must be valid positive integers (else 400). */
+  strictPagination?: boolean;
 
   // Cursor pagination
   cursorPaginationEnabled?: boolean;
@@ -310,23 +313,23 @@ export function parseListFilters(query: RawQuery, config: ParseListQueryOptions 
       continue;
     }
     if (cursorPaginationEnabled && key === 'limit') {
-      options.limit = Math.min(
-        maxPerPage,
-        Math.max(1, Number.parseInt(value, 10) || defaultPerPage),
-      );
+      options.limit = config.strictPagination
+        ? parseStrictPageNumber('limit', value, maxPerPage)
+        : Math.min(maxPerPage, Math.max(1, Number.parseInt(value, 10) || defaultPerPage));
       continue;
     }
 
     // Offset pagination
     if (key === 'page') {
-      options.page = Math.max(1, Number.parseInt(value, 10) || 1);
+      options.page = config.strictPagination
+        ? parseStrictPageNumber('page', value)
+        : Math.max(1, Number.parseInt(value, 10) || 1);
       continue;
     }
     if (key === 'per_page') {
-      options.per_page = Math.min(
-        maxPerPage,
-        Math.max(1, Number.parseInt(value, 10) || defaultPerPage),
-      );
+      options.per_page = config.strictPagination
+        ? parseStrictPageNumber('per_page', value, maxPerPage)
+        : Math.min(maxPerPage, Math.max(1, Number.parseInt(value, 10) || defaultPerPage));
       continue;
     }
 
