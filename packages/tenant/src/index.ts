@@ -37,6 +37,15 @@ export interface TenantSnapshot extends TenantRecord {
   readonly authority: 'tenant' | 'targeted-administration';
   readonly source: string;
   readonly principal: TenantPrincipal;
+  /** Roles the principal holds inside this tenant, when `authorize` granted them. */
+  readonly roles?: readonly string[];
+}
+/**
+ * A positive membership decision that also states the principal's roles in
+ * the tenant. Vela admission publishes them as the request identity's roles.
+ */
+export interface TenantGrant {
+  readonly roles: readonly string[];
 }
 export interface TenantContextReader {
   current(): TenantSnapshot | undefined;
@@ -168,12 +177,33 @@ class OperationTenantScope implements TenantContextReader {
 }
 export interface TenantServiceOptions {
   lookup: TenantLookup;
-  /** Membership/service authorization is mandatory, including background work. */
+  /**
+   * Membership/service authorization is mandatory, including background work.
+   * Return `true` to admit, or a {@link TenantGrant} to admit with the
+   * principal's roles in this tenant. Anything else denies.
+   */
   authorize(input: {
     tenant: TenantRecord;
     principal: TenantPrincipal;
     source: string;
-  }): boolean | Promise<boolean>;
+  }): boolean | TenantGrant | Promise<boolean | TenantGrant>;
+}
+function grantedRoles(decision: unknown): readonly string[] | undefined {
+  if (typeof decision !== 'object' || decision === null) return undefined;
+  const descriptor = Object.getOwnPropertyDescriptor(decision, 'roles');
+  const roles: unknown = descriptor && 'value' in descriptor ? descriptor.value : undefined;
+  if (!Array.isArray(roles)) throw new TenantError('TENANT_DENIED');
+  return Object.freeze(
+    Array.from({ length: roles.length }, (_, index) => {
+      const entry = Object.getOwnPropertyDescriptor(roles, String(index));
+      const role: unknown = entry && 'value' in entry ? entry.value : undefined;
+      try {
+        return tenantId(role);
+      } catch {
+        throw new TenantError('TENANT_DENIED');
+      }
+    }),
+  );
 }
 export interface TenantRunOptions {
   tenantId: string;
@@ -201,14 +231,21 @@ export class TenantService {
     const tenant = parseTenant(found);
     if (tenant.id !== id || tenant.status !== 'active') throw new TenantError('TENANT_DENIED');
     const source = options.source ?? 'programmatic';
-    if ((await this.options.authorize({ tenant, principal, source })) !== true)
-      throw new TenantError('TENANT_DENIED');
+    const decision: unknown = await this.options.authorize({ tenant, principal, source });
+    const roles = decision === true ? undefined : grantedRoles(decision);
+    if (decision !== true && roles === undefined) throw new TenantError('TENANT_DENIED');
     // Reject an authority revision that changed while membership was being checked.
     const latest = await this.options.lookup.get(id);
     if (!latest || parseTenant(latest).revision !== tenant.revision || latest.status !== 'active')
       throw new TenantError('TENANT_DENIED');
     principalSnapshot(principal);
-    return Object.freeze({ ...tenant, principal, source, authority: 'tenant' });
+    return Object.freeze({
+      ...tenant,
+      principal,
+      source,
+      authority: 'tenant',
+      ...(roles === undefined ? {} : { roles }),
+    });
   }
   async run<Result>(
     options: TenantRunOptions,
@@ -350,7 +387,20 @@ export class MemoryTenantRegistryStore implements TenantRegistryStore {
   }
 }
 
-export type TenantSelector = (request: Request) => string | undefined;
+/** The matched route of an HTTP request, as a tenant selector sees it. */
+export interface TenantSelectorRoute {
+  /** A decoded path parameter of the matched route, or `undefined`. */
+  param(name: string): string | undefined;
+}
+/**
+ * Picks the tenant a request asks for. `undefined` means the request selects
+ * none; throwing a {@link TenantError} denies it. A selector is never
+ * authority: admission still checks the tenant and the principal's membership.
+ */
+export type TenantSelector = (
+  request: Request,
+  route?: TenantSelectorRoute,
+) => string | undefined | Promise<string | undefined>;
 /** Adapter for @velajs/crud/multi-tenant. The resolver must verify authentication. */
 export function tenantAdmission(
   service: TenantService,
@@ -385,4 +435,30 @@ export const hostTenant =
     const host = new URL(request.url).hostname.toLowerCase();
     const suffix = `.${baseDomain.toLowerCase()}`;
     return host.endsWith(suffix) ? host.slice(0, -suffix.length) : undefined;
+  };
+export interface PathTenantOptions {
+  /**
+   * Map the path segment (a slug, for example) to the canonical tenant id.
+   * Return `null`/`undefined` when nothing matches: the request is denied
+   * exactly as one for a tenant the principal may not enter.
+   */
+  resolve?: (
+    value: string,
+    request: Request,
+  ) => string | null | undefined | Promise<string | null | undefined>;
+}
+/**
+ * Selects the tenant from a route parameter, such as `:workspace` in
+ * `/workspaces/:workspace/items`. Routes without the parameter select none.
+ */
+export const pathTenant =
+  (name: string, options: PathTenantOptions = {}): TenantSelector =>
+  async (request, route) => {
+    const value = route?.param(name);
+    if (value === undefined) return undefined;
+    const selected = tenantId(value);
+    if (!options.resolve) return selected;
+    const resolved = await options.resolve(selected, request);
+    if (resolved === undefined || resolved === null) throw new TenantError('TENANT_DENIED');
+    return tenantId(resolved);
   };

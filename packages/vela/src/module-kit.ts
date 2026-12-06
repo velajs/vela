@@ -140,6 +140,7 @@ export type {
   TrustedRequestIdentity,
   TrustedRequestPrincipal,
   TrustedRequestIdentityStore,
+  TrustedTenantAdmissionOptions,
 } from './http/trusted-request-identity';
 
 // Request pipeline: run guards, interceptors, pipes and filters outside HTTP

@@ -85,6 +85,49 @@ TenantModule.forRoot({
 });
 ```
 
+### Selecting the tenant
+
+The `selector` option picks the tenant an HTTP request asks for; the default reads
+the `x-tenant-id` header. `queryTenant(name)`, `hostTenant(baseDomain)` and
+`pathTenant(name)` read a query parameter, a subdomain or a route parameter. A
+selector may be asynchronous and receives the matched route. `pathTenant` can map
+the segment to the canonical id, for example a slug:
+
+```ts
+TenantModule.forRoot({
+  lookup,
+  authorize,
+  // /workspaces/:workspace/... selects by slug; other routes select nothing.
+  selector: pathTenant('workspace', { resolve: (slug) => workspaces.idForSlug(slug) }),
+  deniedStatus: 404,
+  identityTenantConflict: 'selector',
+});
+```
+
+A `resolve` that returns `null` or `undefined` denies the request exactly like a
+tenant the principal may not enter. A selected value is never authority: lookup
+and `authorize` still run for it.
+
+`deniedStatus` (default `403`) is the status of every admission denial that could
+reveal whether a tenant exists: an unknown tenant, a principal that is not a
+member, and a selection that conflicts with the identity's tenant. With `404`
+they all answer the same `Not Found` body. Malformed selector values answer 400;
+a selector without verified identity answers 403.
+
+An identity can already be bound to a tenant (Better Auth publishes the session's
+active organization). By default a request that selects another tenant fails
+with `Conflicting tenant identity`. `identityTenantConflict: 'selector'` lets the
+selected tenant win instead: admission runs lookup and `authorize` for it, and
+the request identity is rebound to it, so CRUD scoping and authorization see one
+tenant. Requests that select nothing still use the identity's tenant.
+
+`authorize` may return a grant instead of `true`: `{ roles: ['editor'] }`. The
+roles are the principal's roles inside the tenant. Admission publishes them on
+`CurrentTenant().roles` and replaces the request identity's roles with them, so
+`RolesGuard` and `PermissionGuard` decide by the tenant role, not a global one.
+`true` keeps the roles authentication published. `@velajs/better-auth` provides
+`betterAuthOrganizations()` for the organization plugin.
+
 For a queue message, scheduled tenant, or WebSocket operation:
 
 ```ts
