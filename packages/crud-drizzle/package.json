@@ -38,7 +38,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.5.4",
+    "@electric-sql/pglite": "^0.6.1",
     "@libsql/client": "^0.17.4",
     "@velajs/crud": "workspace:*",
     "drizzle-orm": "^0.45.4",
