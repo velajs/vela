@@ -1887,6 +1887,8 @@ interface ThrottlerStore {
   increment(key: string, ttl: number, limit: number, throttlerName: string): ThrottlerStorageRecord | Promise<ThrottlerStorageRecord>;
   reset(key: string): void | Promise<void>;
 
+  get?(key: string): ThrottlerStorageRecord | undefined | Promise<ThrottlerStorageRecord | undefined>;
+
   readonly fixedLimits?: boolean;
 
   validate?(throttlers: readonly Required<ThrottlerOptions>[]): void;
@@ -1931,7 +1933,38 @@ export declare class ThrottlerStorage implements ThrottlerStore {
   #private;
   constructor(options?: ThrottlerStorageOptions);
   increment(key: string, ttlMs: number, limit?: number): ThrottlerStorageRecord;
+  get(key: string): ThrottlerStorageRecord | undefined;
   reset(key: string): void;
+}
+interface FailureCounterOptions {
+
+  name: string;
+
+  limit: number;
+
+  ttl: number;
+}
+
+interface FailureState {
+
+  failures: number;
+
+  remaining: number;
+
+  blocked: boolean;
+
+  resetMs: number;
+}
+
+export declare class FailureCounter {
+  #private;
+  constructor(store: ThrottlerStore, options: FailureCounterOptions);
+
+  check(key: string): Promise<FailureState>;
+
+  fail(key: string): Promise<FailureState>;
+
+  clear(key: string): Promise<void>;
 }
 
 export declare const Throttle: (overrides: Record<string, ThrottleConfig>) => (target: object, propertyKey?: string | symbol, descriptor?: PropertyDescriptor) => void;
@@ -1945,7 +1978,7 @@ export declare const RATE_LIMIT: RequestContextKey<Readonly<Record<string, RateL
 export declare const THROTTLE_METADATA = "vela:throttle";
 
 export declare const SKIP_THROTTLE_METADATA = "vela:skip-throttle";
-export type { RateLimitInfo, ThrottleConfig, ThrottlerModuleOptions, ThrottlerOptions, ThrottlerStorageOptions, ThrottlerStorageRecord, ThrottlerStore };
+export type { FailureCounterOptions, FailureState, RateLimitInfo, ThrottleConfig, ThrottlerModuleOptions, ThrottlerOptions, ThrottlerStorageOptions, ThrottlerStorageRecord, ThrottlerStore };
 ```
 
 ## `./validation`

@@ -39,6 +39,14 @@ export interface ThrottlerStore {
   ): ThrottlerStorageRecord | Promise<ThrottlerStorageRecord>;
   reset(key: string): void | Promise<void>;
   /**
+   * Read the counter of `key` in its current window without counting, or
+   * `undefined` when no window is open. Optional: `FailureCounter` needs it to
+   * tell whether a key is blocked before counting another failure.
+   */
+  get?(
+    key: string,
+  ): ThrottlerStorageRecord | undefined | Promise<ThrottlerStorageRecord | undefined>;
+  /**
    * The backend enforces each throttler's declared `ttl` and `limit` itself,
    * as a Workers Rate Limiting binding does, so a `@Throttle()` override that
    * changes them fails instead of being ignored.
