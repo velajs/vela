@@ -35,9 +35,11 @@
   "scripts": {
     "build": "tsdown",
     "test": "vitest run --passWithNoTests",
+    "test:workers": "vitest run --config vitest.config.workers.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "catalog:",
     "@electric-sql/pglite": "^0.6.1",
     "@libsql/client": "^0.18.0",
     "@velajs/crud": "workspace:*",

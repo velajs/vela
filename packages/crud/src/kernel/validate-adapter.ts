@@ -60,13 +60,21 @@ export function validateAdapterRows(
       : {}),
     ...(search
       ? {
-          search: async (...args: Parameters<typeof search>) =>
-            Promise.all(
-              (await search(...args)).map(async (hit) => ({
-                ...hit,
-                record: await row(hit.record),
-              })),
-            ),
+          search: async (...args: Parameters<typeof search>) => {
+            const found = await search(...args);
+            if (
+              !Array.isArray(found?.hits) ||
+              !Number.isSafeInteger(found.total) ||
+              found.total < 0
+            )
+              throw new TypeError('Adapter search must return { hits, total }');
+            return {
+              total: found.total,
+              hits: await Promise.all(
+                found.hits.map(async (hit) => ({ ...hit, record: await row(hit.record) })),
+              ),
+            };
+          },
         }
       : {}),
   };

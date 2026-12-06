@@ -1,0 +1,10 @@
+# Test-only configuration: a local D1 database for the workerd suites. No
+# nodejs_compat, so the adapter runs on Workers APIs alone.
+name = "vela-crud-drizzle-test"
+main = "src/__tests__/workers/entry.ts"
+compatibility_date = "2026-07-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "crud-drizzle-test"
+database_id = "00000000-0000-0000-0000-000000000000"
