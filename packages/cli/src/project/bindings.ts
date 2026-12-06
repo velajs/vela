@@ -48,7 +48,7 @@ const map = (path: string, inherited: boolean): BindingDefinition => ({
 });
 
 /**
- * Audited against Wrangler 4.135.0 config-schema.json and its normalization.
+ * Audited against Wrangler 4.171.0 config-schema.json and its normalization.
  * Keep path, shape and inheritance here: add, sync and deploy checks share it.
  * The schema coverage test detects new binding shapes when Wrangler is upgraded.
  * assets/logfwdr inherit; legacy blobs are top-level-only; version_metadata does
@@ -84,6 +84,7 @@ export const BINDING_DEFINITIONS: readonly BindingDefinition[] = [
   object('media'),
   object('stream'),
   object('version_metadata'),
+  object('analytics'),
   object('assets', true, true),
   array('mtls_certificates', { certificate_id: text }),
   array('dispatch_namespaces', { namespace: text.optional() }),
@@ -96,6 +97,9 @@ export const BINDING_DEFINITIONS: readonly BindingDefinition[] = [
   array('secrets_store_secrets', { store_id: text, secret_name: text }),
   array('artifacts', { namespace: text }),
   array('flagship', { app_id: text.optional() }),
+  array('realtimekit', { app_id: text }),
+  array('k2', { stream: text }),
+  array('oidc_tokens', { audience: text, alg: z.enum(['ES256', 'RS256']).optional() }),
   array(
     'ratelimits',
     {

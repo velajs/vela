@@ -321,8 +321,9 @@ describe('path targets decide as Hono dispatches their patterns on every router'
   // How parents mount the app, and the bases requests arrive with: a base
   // that ends in '/' puts the app's root beneath it, and a decoded parameter
   // does not spell its path, so the middleware runs for those requests. A
-  // parent on the LinearRouter serves ':name' routes on empty segments, and a
-  // base parameter whose '{regex}' can span '/' makes every request fail closed.
+  // parent on the LinearRouter served ':name' routes on empty segments before
+  // Hono 4.13.9, and a base parameter whose '{regex}' can span '/' makes every
+  // request fail closed.
   const MOUNTS: ReadonlyArray<
     readonly [readonly string[], readonly string[], (() => Hono<VelaHonoEnv>)?]
   > = [

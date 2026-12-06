@@ -61,6 +61,7 @@ function email(to: string, from = 'sender@example.net'): RecordedEmail {
     raw: new Response(raw).body ?? new ReadableStream(),
     headers: new Headers({ subject: 'Hello' }),
     rawSize: raw.length,
+    canBeForwarded: true,
     rejected,
     forwarded,
     setReject(reason: string) {

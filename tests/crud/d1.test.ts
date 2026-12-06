@@ -36,7 +36,6 @@ const runtime = new Miniflare({
     {
       config: {
         name: 'crud-d1',
-        type: 'worker',
         compatibilityDate: '2026-09-20',
         manifest: {
           mainModule: 'worker.js',

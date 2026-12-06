@@ -24,7 +24,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "catalog:",
     "@cloudflare/workers-types": "catalog:",
-    "miniflare": "5.20260918.0-alpha",
+    "miniflare": "5.20261201.0-beta",
     "typescript": "catalog:",
     "vite": "catalog:",
     "wrangler": "catalog:"
