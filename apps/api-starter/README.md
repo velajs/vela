@@ -64,10 +64,11 @@ which the CLI loads through Vite's module runner with the same Oxc options, so
 it needs no build. The CLI also builds the application once to check the
 document against its routes; the config gives it the local bindings
 Wrangler's `getPlatformProxy()` provides and closes them afterwards. CRUD
-request bodies and path parameters are typed. CRUD responses remain `unknown`
-because the general CRUD surface allows custom envelopes and projections; parse
-those responses before consuming them. The browser renders rows validated by
-the live contract.
+request bodies, path parameters and responses are typed: `TodoResponse` and
+`TodoListResponse` describe the `{ success, result }` envelope with rows from
+the model schema, and 400/404 answers use `CrudErrorResponse`. These response
+types are documentation, not runtime validation. The browser renders rows
+validated by the live contract.
 
 `AppModule` is declared once at module scope, and `src/worker.ts` defines the
 app once with `defineCloudflareApp(AppModule)`: it exports `app.worker` and the

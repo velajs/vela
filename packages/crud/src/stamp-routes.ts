@@ -36,6 +36,7 @@ import {
   type RuntimeCrudConfig,
 } from './crud.types';
 import { buildLiveStamper, type LiveStamper } from './live-bridge';
+import { crudResponseDocs } from './response-docs';
 import { implementedEndpoints } from './kernel/extended/registry';
 import { CRUD_ROUTES, resolveEnabledEndpoints, type CrudEndpointName } from './verb-table';
 
@@ -143,6 +144,11 @@ export function stampCrudRoutes(controller: Ctor, config: RuntimeCrudConfig): vo
   };
 
   const overrides = getOverrides(controller);
+  const responseDocs = crudResponseDocs(
+    config,
+    base,
+    new Set(CRUD_ROUTES.map(([name]) => name).filter((name) => overrides[name] !== undefined)),
+  );
   const liveStamper = buildLiveStamper(config);
   registerCrudConfig(controller, config);
   defineMetadata(METADATA_KEYS.CRUD, config, controller);
@@ -209,25 +215,29 @@ export function stampCrudRoutes(controller: Ctor, config: RuntimeCrudConfig): vo
 
     // Canonical response statuses so the OpenAPI walk documents each verb:
     // the success status, 404 for id-addressed verbs, and 400 for
-    // body-validated ones.
+    // body-validated ones. Bodies are documented where configuration alone
+    // determines them (see response-docs.ts); they are never validated here.
     const shape = VERB_SHAPES[endpoint];
+    const successSchema = responseDocs.success(endpoint);
+    const errorSchema = responseDocs.error;
     ApiResponse({
       status: success,
       description: naming?.summary ?? `${endpoint} ${names.singular}`,
+      ...(successSchema ? { schema: successSchema } : {}),
     })(proto, handlerName, descriptor);
     if (shape.id) {
-      ApiResponse({ status: 404, description: `${names.singular} not found` })(
-        proto,
-        handlerName,
-        descriptor,
-      );
+      ApiResponse({
+        status: 404,
+        description: `${names.singular} not found`,
+        ...(errorSchema ? { schema: errorSchema } : {}),
+      })(proto, handlerName, descriptor);
     }
     if (shape.body) {
-      ApiResponse({ status: 400, description: 'Validation failed' })(
-        proto,
-        handlerName,
-        descriptor,
-      );
+      ApiResponse({
+        status: 400,
+        description: 'Validation failed',
+        ...(errorSchema ? { schema: errorSchema } : {}),
+      })(proto, handlerName, descriptor);
     }
 
     // Per-endpoint guards: the same metadata a hand-written @UseGuards on this

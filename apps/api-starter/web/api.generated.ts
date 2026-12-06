@@ -3,6 +3,10 @@ import type { HttpApp } from '@velajs/client/http';
 
 export type Schemas = {
   "CreateTodoDto": ({ "done"?: (boolean); "title": (string); [key: string]: unknown; });
+  "CrudDeleteResponse": ({ "result": ({ "deleted": (true); }); "success": (true); });
+  "CrudErrorResponse": ({ "error": ({ "code": (string); "message": (string); "requestId"?: (string); [key: string]: unknown; }); "success": (false); });
+  "TodoListResponse": ({ "result": (Array<({ "done": (boolean); "id": (string); "title": (string); [key: string]: unknown; })>); "result_info": ({ "has_next_page": (boolean); "has_prev_page": (boolean); "next_cursor"?: (string); "page": (number); "per_page": (number); "total_count"?: (number); "total_pages"?: (number); }); "success": (true); });
+  "TodoResponse": ({ "result": ({ "done": (boolean); "id": (string); "title": (string); [key: string]: unknown; }); "success": (true); });
   "UpdateTodoDto": ({ "done"?: (boolean); "title"?: (string); [key: string]: unknown; });
 };
 
@@ -14,12 +18,12 @@ export type AppType = HttpApp<{
     $get: { input: {}; output: ({ "email": (string); "id": (string); "name": (string); }); outputFormat: 'json'; status: 200 };
   };
   "/todos": {
-    $get: { input: {}; output: unknown; outputFormat: 'json'; status: 200 };
-    $post: { input: { json: (Schemas["CreateTodoDto"]); }; output: unknown; outputFormat: 'json'; status: 201 } | { input: { json: (Schemas["CreateTodoDto"]); }; output: unknown; outputFormat: 'json'; status: 400 };
+    $get: { input: {}; output: (Schemas["TodoListResponse"]); outputFormat: 'json'; status: 200 };
+    $post: { input: { json: (Schemas["CreateTodoDto"]); }; output: (Schemas["TodoResponse"]); outputFormat: 'json'; status: 201 } | { input: { json: (Schemas["CreateTodoDto"]); }; output: (Schemas["CrudErrorResponse"]); outputFormat: 'json'; status: 400 };
   };
   "/todos/:id": {
-    $get: { input: { param: { "id": string; }; }; output: unknown; outputFormat: 'json'; status: 200 } | { input: { param: { "id": string; }; }; output: unknown; outputFormat: 'json'; status: 404 };
-    $patch: { input: { param: { "id": string; }; json: (Schemas["UpdateTodoDto"]); }; output: unknown; outputFormat: 'json'; status: 200 } | { input: { param: { "id": string; }; json: (Schemas["UpdateTodoDto"]); }; output: unknown; outputFormat: 'json'; status: 400 } | { input: { param: { "id": string; }; json: (Schemas["UpdateTodoDto"]); }; output: unknown; outputFormat: 'json'; status: 404 };
-    $delete: { input: { param: { "id": string; }; }; output: unknown; outputFormat: 'json'; status: 200 } | { input: { param: { "id": string; }; }; output: unknown; outputFormat: 'json'; status: 404 };
+    $get: { input: { param: { "id": string; }; }; output: (Schemas["TodoResponse"]); outputFormat: 'json'; status: 200 } | { input: { param: { "id": string; }; }; output: (Schemas["CrudErrorResponse"]); outputFormat: 'json'; status: 404 };
+    $patch: { input: { param: { "id": string; }; json: (Schemas["UpdateTodoDto"]); }; output: (Schemas["TodoResponse"]); outputFormat: 'json'; status: 200 } | { input: { param: { "id": string; }; json: (Schemas["UpdateTodoDto"]); }; output: (Schemas["CrudErrorResponse"]); outputFormat: 'json'; status: 400 } | { input: { param: { "id": string; }; json: (Schemas["UpdateTodoDto"]); }; output: (Schemas["CrudErrorResponse"]); outputFormat: 'json'; status: 404 };
+    $delete: { input: { param: { "id": string; }; }; output: (Schemas["CrudDeleteResponse"]); outputFormat: 'json'; status: 200 } | { input: { param: { "id": string; }; }; output: (Schemas["CrudErrorResponse"]); outputFormat: 'json'; status: 404 };
   };
 }>;

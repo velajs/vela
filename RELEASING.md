@@ -18,8 +18,9 @@ versions, such as `Vela 1.28.0`.
   occurs before provider construction. Drivers and live logs belong to each
   application. Applications reject events from another environment.
 - Share endpoint and live argument/result schemas. The runtime validates those
-  schemas; the generated HTTP client uses upstream Hono `hc`. Unspecified or
-  projected CRUD responses remain `unknown` until parsed by the consumer.
+  schemas; the generated HTTP client uses upstream Hono `hc`. Generated CRUD
+  responses are typed from the model schema or response contract; a custom
+  envelope, an overridden verb or a read/list transform leaves them `unknown`.
 - Authentication providers publish one immutable verified identity. Common
   authorization uses its principal, tenant, and expiry.
 - CRUD hooks distinguish persisted rows from shaped output. Compound pagination

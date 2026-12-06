@@ -90,6 +90,24 @@ create, batch create and clone; 200 for the others, including POST verbs such as
 restore and upsert) unless it declares its own `@HttpCode`; OpenAPI documents
 the status it answers.
 
+OpenAPI also documents response bodies, so `vela client generate` types them.
+With the default envelope, create, read, update, restore, clone and version
+rollback answer `<Name>Response` (`{ success: true, result: Row }`), list answers
+`<Name>ListResponse` (adding `result_info`), upsert `<Name>UpsertResponse`
+(adding `created`), batch create `<Name>BatchCreateResponse`, and delete
+`CrudDeleteResponse`; 400 and 404 answer `CrudErrorResponse`. `Row` is the
+`contracts.response` schema when one is set; otherwise it is the model schema
+without `serializationProfile.exclude`, plus computed fields (typed by their
+`schema`, optional because a failing compute yields no value). With
+`fieldSelection` or a `policies.fields` mask every row field is optional, and
+rows admit additional keys for `?include=` relations and page projections.
+These schemas are documentation only: nothing validates or strips a response
+against them. A body stays undocumented (`unknown` in the client) under a custom
+`responseEnvelope`, for an `@Override()` verb, for read with `transformRead`,
+for list with `transformList` or `afterList`, and for models with a per-request
+`resolveSchema` and no response contract. Other extended verbs are not yet
+documented.
+
 A method decorator that changes or returns the descriptor wraps the handler the
 route calls, as it would written above a method, `@Override()` handlers included.
 Class decorators apply after the generated handlers exist, as TypeScript applies
