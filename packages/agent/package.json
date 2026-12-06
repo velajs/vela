@@ -1,6 +1,6 @@
 {
   "name": "@velajs/agent",
-  "version": "1.31.0",
+  "version": "1.31.1",
   "description": "Durable AI tool orchestration, scoped thread storage, and human approvals over Vela workflows.",
   "keywords": [
     "agent",

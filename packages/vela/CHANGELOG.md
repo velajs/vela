@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.37.0
+
+### Minor Changes
+
+- 0202d0f: Count rate limits exactly on D1 and count failures. `d1ThrottlerStore({ binding })` from `@velajs/cloudflare` is a `ThrottlerModule` store that counts each request with one atomic D1 upsert, so every isolate and location shares one fixed-window counter per key, with windows of any length and `@Throttle()` overrides. `d1ThrottlerMigration()` returns its table, and ended windows are pruned in small batches or through `prune()`.
+  
+  `FailureCounter` from `@velajs/vela/throttler` counts failed attempts instead of requests (`check`, `fail`, `clear`) on any store that reads and resets counters; `ThrottlerStore` gains an optional `get(key)`, which the memory store implements. Generated projects pin the new core and Cloudflare versions.
+- 1e90154: Select a tenant from a route parameter and admit it with the principal's roles in that tenant.
+  
+  `pathTenant(name, { resolve })` selects the tenant from a path segment such as `:workspace` and can map it to the canonical id, for example by slug; an unresolved value is denied like a tenant the principal may not enter. Selectors may now be asynchronous and receive the matched route.
+  
+  `TenantModule` takes `deniedStatus: 404` to answer unknown tenants, non-members and conflicting selections with the same `Not Found` response, and `identityTenantConflict: 'selector'` to let the selected tenant win over the tenant the identity is bound to (such as Better Auth's active organization). Admission still checks membership of the selected tenant and rebinds the request identity to it. The defaults, `403` and rejecting the conflict, are unchanged.
+  
+  `authorize` may return `{ roles }` instead of `true`. The roles appear on the tenant snapshot and replace the request identity's roles, so role and permission guards decide by the role in the admitted tenant. Core's `setTrustedContextTenant` and `setTrustedRequestTenant` accept `{ rebind, roles }` for this; without them an admission cannot replace a bound tenant or change roles, as before.
+  
+  `betterAuthOrganizations({ auth, issuer, roles })` supplies `lookup`, `authorize` and `organizationIdBySlug` from the Better Auth organization plugin through Better Auth's own database adapter, admitting members with their organization roles.
+
+### Patch Changes
+
+- 0f9490f: Update runtime dependencies to their current releases: Hono 4.13.23, Zod 4.6.7, `@cfworker/json-schema` 4.1.8, Cedar 4.15.0, jose 6.2.19, the MCP SDK 1.32.2, oxc-parser 0.161 and the TanStack Query, Router, Virtual and Table 9 packages behind Studio.
+  
+  `@velajs/graphql` accepts graphql 17 and graphql-yoga 6 alongside graphql 16.14.2+ and graphql-yoga 5.24.1+, and depends on `@graphql-tools/utils` 13. Applications on graphql 16 and Yoga 5 need no change.
+  
+  The Yoga driver hands Yoga the runtime's native stream classes, which Yoga 6 needs to enforce its request body limit.
+  
+  `@velajs/cli` recognizes the Wrangler 4.171 binding sections `analytics`, `k2`, `oidc_tokens` and `realtimekit` in `vela add binding`, `cf sync` and `deploy check`. Generated projects pin Vitest 5.1.2, `@cloudflare/vitest-plugin` 1.10.3, `@cloudflare/vite-plugin` 1.72.1, Wrangler 4.171.0, Vite 8.4.1, Workers types 5.20261203.1, Hono 4.13.23 and Zod 4.6.7.
+  
+  Zod 4.6 describes a union of primitive types, including a nullable primitive, as one JSON Schema `type` array (`["string", "null"]`) instead of `anyOf`. OpenAPI 3.1 documents and generated clients accept both forms.
+  
+  `emailMessage()` from `@velajs/cloudflare/testing` sets the new `canBeForwarded` field of `ForwardableEmailMessage` (`true` unless the `canBeForwarded` option says otherwise). Test doubles written by hand against Workers types 5.20261203.1 or later need that field too.
+
 ## 1.36.0
 
 ### Minor Changes

@@ -1,5 +1,13 @@
 # @velajs/studio-host
 
+## 1.24.2
+
+### Patch Changes
+
+- Updated dependencies [0f9490f]
+  - @velajs/studio-protocol@1.26.1
+  - @velajs/studio-ui@1.25.2
+
 ## 1.24.1
 
 ### Patch Changes

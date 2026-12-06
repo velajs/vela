@@ -1,6 +1,6 @@
 {
   "name": "@velajs/react",
-  "version": "1.23.0",
+  "version": "1.23.1",
   "description": "React hooks for Vela live queries: useLiveQuery, useLiveMutation, usePresence, useConnectionStatus on useSyncExternalStore",
   "keywords": [
     "hooks",

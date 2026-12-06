@@ -5,6 +5,7 @@ export type Schemas = {
   "CreateTodoDto": ({ "done"?: (boolean); "title": (string); [key: string]: unknown; });
   "CrudDeleteResponse": ({ "result": ({ "deleted": (true); }); "success": (true); });
   "CrudErrorResponse": ({ "error": ({ "code": (string); "message": (string); "requestId"?: (string); [key: string]: unknown; }); "success": (false); });
+  "TodoListQuery": ({ "order"?: ("asc" | "desc") & (string); "page"?: (number); "per_page"?: (number); "sort"?: (string); });
   "TodoListResponse": ({ "result": (Array<({ "done": (boolean); "id": (string); "title": (string); [key: string]: unknown; })>); "result_info": ({ "has_next_page": (boolean); "has_prev_page": (boolean); "next_cursor"?: (string); "page": (number); "per_page": (number); "total_count"?: (number); "total_pages"?: (number); }); "success": (true); });
   "TodoResponse": ({ "result": ({ "done": (boolean); "id": (string); "title": (string); [key: string]: unknown; }); "success": (true); });
   "UpdateTodoDto": ({ "done"?: (boolean); "title"?: (string); [key: string]: unknown; });
@@ -18,7 +19,7 @@ export type AppType = HttpApp<{
     $get: { input: {}; output: ({ "email": (string); "id": (string); "name": (string); }); outputFormat: 'json'; status: 200 };
   };
   "/todos": {
-    $get: { input: {}; output: (Schemas["TodoListResponse"]); outputFormat: 'json'; status: 200 };
+    $get: { input: { query?: { "page"?: string; "per_page"?: string; "sort"?: string; "order"?: "asc" | "desc"; }; }; output: (Schemas["TodoListResponse"]); outputFormat: 'json'; status: 200 };
     $post: { input: { json: (Schemas["CreateTodoDto"]); }; output: (Schemas["TodoResponse"]); outputFormat: 'json'; status: 201 } | { input: { json: (Schemas["CreateTodoDto"]); }; output: (Schemas["CrudErrorResponse"]); outputFormat: 'json'; status: 400 };
   };
   "/todos/:id": {

@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.35.0
+
+### Minor Changes
+
+- 46cf8fa: Add FTS5 full-text search for SQLite and Cloudflare D1. `defineFts5Index()` from `@velajs/crud-drizzle` describes an external-content index over a Drizzle table and yields its migration (virtual table, sync triggers, rebuild), drop and rebuild statements, with the database's `casing` and a stable `contentRowid`. `drizzleAdapter({ fts5: { index } })` then serves `/search` natively: weighted bm25 ranking, counting and paging in SQL after the same filters, tenant and soft-delete scope as `list`, prefix matching on the last term, case- and accent-insensitive matching, and user input compiled to quoted terms bound as one parameter. Highlights come from the stored text as `{ text, ranges }`.
+  
+  Breaking: a native adapter's `search(spec, scope)` now returns `{ hits, total }` for the requested `options.page`/`per_page` window and receives `spec.minScore`. The engine pages itself only when a row `read` policy must filter candidates. Search items are shaped like list rows, including `projectPage` and `transformList`. Resources can set `search.defaultMode` and `search.minQueryLength` (0 answers an empty `q` with an empty page); `parseSearchMode` takes the fallback mode. Studio's inline search reads the new shape and reports the total.
+- fc6c553: Generated `list` routes document their query parameters in OpenAPI: `page`, `per_page`, `sort` and `order`, the search parameter when search fields are set, `withDeleted` and `onlyDeleted` for soft-deleted models, `cursor` and `limit` with cursor paging, `include`, `fields`, and every allowed filter as `field` (for `eq`) and `field[operator]`. They come from the same settings and filter allow-list the parser uses, so the generated client can send what the route reads. Documentation only: the engine still parses the query.
+- 5ee7346: Check same-tenant references and run hooks on adapters without callback transactions.
+  
+  A `belongsTo` relation on a tenant-scoped model is now a checked reference. Before any verb stores a non-null value in its foreign-key column (create, update, upsert, batch create/update/upsert, import, clone, bulk patch and atomic batches), the engine loads the target through the adapter's relation loader inside the request's tenant, excluding soft-deleted targets. A missing target and another tenant's row both answer the same `400 VALIDATION_ERROR`. The target's tenant must be known (a self-relation, `defineModels()`, or `response.tenantField`), otherwise the resource fails at definition; `response.tenantField: false` marks a global target, and the new relation option `verify` turns the check off (`false`) or extends it to global targets (`true`). An adapter that does not declare the relation fails the write. Existing writes that relied on cross-tenant or dangling references are now refused.
+  
+  `hooks.withoutTransaction: 'ordered'` lets create, update and delete hooks run on adapters without callback transactions, such as D1. Before-hooks run before anything is written and a throw leaves no effect; the write is one atomic statement that keeps the lookup and tenant scope in its own `WHERE`, and a row that disappeared after the pre-read answers 404; after-hooks run once the write has committed and cannot undo it, so an after-hook error fails the request while the write stays. Without the option those writes are still refused with `TRANSACTION_UNSUPPORTED`, now with a message naming the option. Nested writes, row policies, versioning, audit, ETags and the extended verbs still require callback transactions.
+- fe3d547: Add `pagination.strict`. A resource with strict pages answers 400 `VALIDATION_ERROR` for a `page`, `per_page` or `limit` that is not a positive integer within `maxPerPage`, instead of clamping it, and 404 `NOT_FOUND` for an offset page after the last one, on list and search. Page 1 of an empty result stays an empty page.
+- 831675d: Document CRUD response bodies in OpenAPI so `vela client generate` types them. With the default envelope, single-row verbs answer `<Name>Response`, list answers `<Name>ListResponse` with `result_info`, upsert and batch create document their own envelopes, delete answers `CrudDeleteResponse`, and 400/404 answers use `CrudErrorResponse`. Rows come from the response contract, or from the model schema without excluded fields and with typed computed fields; field selection and field masks make row fields optional. The schemas are documentation only. Custom envelopes, overridden verbs, read/list transforms, `afterList` and per-request schemas without a response contract keep those bodies `unknown`.
+
+### Patch Changes
+
+- 6f5d49c: `?search=` on list now reaches the adapter with the resource's `searchFields`. The list verb parsed the needle but never passed the fields it applies to, so the Drizzle and memory adapters, which search only the fields they are given, returned every row.
+- Updated dependencies [0202d0f]
+- Updated dependencies [0f9490f]
+- Updated dependencies [1e90154]
+  - @velajs/vela@1.37.0
+
 ## 1.34.0
 
 ### Minor Changes
