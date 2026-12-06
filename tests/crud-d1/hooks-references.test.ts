@@ -3,6 +3,7 @@
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { env } from 'cloudflare:test';
+import { eq } from 'drizzle-orm';
 import {
   body,
   d1App,
@@ -13,6 +14,8 @@ import {
   type D1App,
   type Folder,
   type Item,
+  d1,
+  items,
 } from './fixtures';
 
 beforeAll(migrate);
@@ -89,6 +92,41 @@ describe('hooks on D1', () => {
     expect(foreign.status).toBe(404);
     expect(calls).toEqual([]);
     expect(await stored(id)).toMatchObject({ name: 'late', tenantId: 'a' });
+  });
+  it('hands hooks the database, through which they read and write', async () => {
+    const seen: unknown[] = [];
+    app = await d1App({
+      items: {
+        hooks: {
+          withoutTransaction: 'ordered',
+          beforeUpdate: async (ctx, patch, prior) => {
+            const db = ctx.db.tx as ReturnType<typeof d1>;
+            const [row] = await db
+              .select()
+              .from(items)
+              .where(eq(items.id, String(prior.id)));
+            seen.push(row?.name);
+            await db
+              .update(items)
+              .set({ rank: 99 })
+              .where(eq(items.id, String(prior.id)));
+            return patch;
+          },
+        },
+      },
+    });
+    const created = await app.request('/items', json('POST', { name: 'read me', rank: 1 }, 'a'));
+    const id = (await body<Item>(created)).result.id;
+    const updated = await app.request(`/items/${id}`, json('PATCH', { name: 'after' }, 'a'));
+    expect(updated.status).toBe(200);
+    expect(seen).toEqual(['read me']);
+    // The hook's own write committed on its own, beside the update.
+    expect(
+      await env.DB.prepare('SELECT name, rank FROM items WHERE id = ?').bind(id).first(),
+    ).toEqual({
+      name: 'after',
+      rank: 99,
+    });
   });
 });
 
