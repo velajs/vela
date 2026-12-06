@@ -69,13 +69,15 @@ is accepted. Keep this fixed trusted page if adapting the example. A URL-origin
 check alone is insufficient for an arbitrary page. Contract tests verify request
 options; live egress enforcement still requires platform acceptance.
 
-`workers-ai-provider@4.0.0` implements AI SDK 7's provider contract. It is built
+`workers-ai-provider@4.0.1` implements AI SDK 7's provider contract. It is built
 from the current request's `env.AI`; `createAi` sets the fixed model
 `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. The gateway route uses the same provider
 with server-owned `AI_GATEWAY_ID` and `skipCache: true`. No REST account token or
 second provider package is needed. The request-bound `readSample` tool validates
 its strict literal ID and captures verified ownership outside model input. No
 arbitrary tool registry, messages, provider options or model overrides are exposed.
+Cloudflare has deprecated `workers-ai-provider` in favor of `createAI` from
+`agents/models/ai-sdk`; this example keeps the provider until it moves to that API.
 
 The AI deadline is twenty seconds through request reading and streamed output.
 Client/request abort, downstream body cancellation, byte overflow and provider

@@ -28,7 +28,6 @@ async function runtime(
       {
         config: {
           name: 'delivery',
-          type: 'worker',
           compatibilityDate: '2026-09-20',
           manifest: {
             mainModule: 'worker.js',

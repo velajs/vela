@@ -72,7 +72,6 @@ const runtime = new Miniflare({
     {
       config: {
         name: 'crud-d1-hooks',
-        type: 'worker',
         compatibilityDate: '2026-09-20',
         manifest: {
           mainModule: 'worker.js',

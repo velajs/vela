@@ -959,15 +959,23 @@ describe('parameter targets match one whole segment', () => {
   });
 });
 
-// Hono's LinearRouter, which 'hono/quick' uses, serves ':org' on an empty
-// segment, so a parent on it serves '/app//settings' with the route
-// '/:org/settings'. forRoutes() reads ':name' as broadly and fails closed;
-// exclude() keeps ':name' to non-empty segments, so it fails closed too.
+// Before Hono 4.13.9, its LinearRouter, which 'hono/quick' uses, served ':org'
+// on an empty segment, so a parent on it served '/app//settings' with the
+// route '/:org/settings'. Vela still supports those releases: forRoutes()
+// reads ':name' as broadly and fails closed; exclude() keeps ':name' to
+// non-empty segments, so it fails closed too. Newer parents answer 404 after
+// the middleware has run, which fails closed the same way.
 describe("forRoutes() ':name' segments also match an empty segment", () => {
   const parents = [
     ['LinearRouter', () => new Hono({ router: new LinearRouter() })],
     ['hono/quick', () => new QuickHono()],
   ] as const;
+
+  async function servesEmptySegment(createParent: () => Hono): Promise<boolean> {
+    const parent = createParent();
+    parent.get('/app/:org/settings', (c) => c.text('ok'));
+    return (await parent.request('/app//settings')).status === 200;
+  }
 
   @Controller(':org')
   class OrgSettingsController {
@@ -1001,8 +1009,9 @@ describe("forRoutes() ':name' segments also match an empty segment", () => {
         '/app',
         createParent,
       );
+      const empty = await servesEmptySegment(createParent);
 
-      expect(await request('GET', '/app//settings')).toBe(200);
+      expect(await request('GET', '/app//settings')).toBe(empty ? 200 : 404);
       expect(await request('GET', '/app/acme/settings')).toBe(200);
       expect(seen).toEqual(['GET /app//settings', 'GET /app/acme/settings']);
     },
@@ -1018,8 +1027,9 @@ describe("forRoutes() ':name' segments also match an empty segment", () => {
         '/app',
         createParent,
       );
+      const empty = await servesEmptySegment(createParent);
 
-      expect(await request('GET', '/app//settings')).toBe(200);
+      expect(await request('GET', '/app//settings')).toBe(empty ? 200 : 404);
       expect(await request('GET', '/app/acme/settings')).toBe(200);
       expect(seen).toEqual(['GET /app//settings']);
     },
@@ -1036,7 +1046,8 @@ describe("forRoutes() ':name' segments also match an empty segment", () => {
         '/app',
         createParent,
       );
-      expect(await scoped('GET', '/app//settings')).toBe(200);
+      const empty = await servesEmptySegment(createParent);
+      expect(await scoped('GET', '/app//settings')).toBe(empty ? 200 : 404);
       expect(await scoped('GET', '/app/acme/settings')).toBe(200);
       expect(seen).toEqual(['GET /app//settings', 'GET /app/acme/settings']);
 
@@ -1048,7 +1059,7 @@ describe("forRoutes() ':name' segments also match an empty segment", () => {
         '/app',
         createParent,
       );
-      expect(await excluded('GET', '/app//settings')).toBe(200);
+      expect(await excluded('GET', '/app//settings')).toBe(empty ? 200 : 404);
       expect(await excluded('GET', '/app/acme/settings')).toBe(200);
       expect(seen).toEqual(['GET /app//settings']);
     },

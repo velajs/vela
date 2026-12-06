@@ -38,7 +38,6 @@ beforeAll(async () => {
       {
         config: {
           name: 'vela-edge',
-          type: 'worker',
           compatibilityDate: '2026-09-20',
           manifest: { mainModule: 'tests/crud/fixtures/edge-worker.js', modules },
           exports: { EdgeObject: { type: 'durable-object', storage: 'sqlite' } },

@@ -65,7 +65,6 @@ async function request(name, script, path) {
       {
         config: {
           name,
-          type: 'worker',
           compatibilityDate: '2026-05-01',
           compatibilityFlags: ['nodejs_als'],
           manifest: {

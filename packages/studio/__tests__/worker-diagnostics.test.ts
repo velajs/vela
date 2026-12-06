@@ -36,7 +36,6 @@ beforeAll(async () => {
       {
         config: {
           name: 'studio-diagnostics',
-          type: 'worker',
           compatibilityDate: '2026-09-20',
           manifest: { mainModule: 'diagnostics-worker.js', modules },
         },

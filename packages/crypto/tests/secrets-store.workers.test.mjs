@@ -11,7 +11,6 @@ test('Secrets Store material supports rotation, immutable IDs and retry in Worke
       {
         config: {
           name: 'crypto-secrets-test',
-          type: 'worker',
           compatibilityDate: '2026-09-20',
           manifest: {
             mainModule: 'worker.js',

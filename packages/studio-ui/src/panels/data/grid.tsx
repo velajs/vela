@@ -7,12 +7,7 @@
  */
 import { useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
-import {
-  createColumnHelper,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-} from '@tanstack/react-table';
+import { createColumnHelper, flexRender, tableFeatures, useTable } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { StudioColumn } from '@velajs/studio-protocol';
 import { formatCell } from '../format';
@@ -21,6 +16,9 @@ import type { DataView, SortOrder } from './view-state';
 type Row = Record<string, unknown>;
 
 const ROW_HEIGHT = 34;
+
+// Sorting lives in the URL view state, so the table needs only its core model.
+const features = tableFeatures({});
 
 function nextSort(
   current: DataView['sort'],
@@ -64,7 +62,7 @@ export function DataGrid({
   selection,
 }: DataGridProps): ReactNode {
   const columnDefs = useMemo(() => {
-    const helper = createColumnHelper<Row>();
+    const helper = createColumnHelper<typeof features, Row>();
     return columns.map((column) =>
       helper.accessor((row) => row[column.name], {
         id: column.name,
@@ -74,13 +72,7 @@ export function DataGrid({
     );
   }, [columns]);
 
-  const table = useReactTable({
-    data: rows,
-    columns: columnDefs,
-    getCoreRowModel: getCoreRowModel(),
-    manualSorting: true,
-    enableSortingRemoval: true,
-  });
+  const table = useTable({ features, data: rows, columns: columnDefs });
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const tableRows = table.getRowModel().rows;
@@ -169,7 +161,7 @@ export function DataGrid({
                     />
                   </td>
                 ) : null}
-                {row.getVisibleCells().map((cell) => (
+                {row.getAllCells().map((cell) => (
                   <td key={cell.id} className="vela-grid__td" title={formatCell(cell.getValue())}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>

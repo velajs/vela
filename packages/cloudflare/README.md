@@ -680,8 +680,8 @@ methods. `secretsStoreSecret` returns a native `SecretsStoreSecret` handle; call
 they do not read secrets, evaluate flags, cache results, create resources or prove
 remote availability. Native method errors and local-development behavior are
 unchanged. Use current generated Wrangler types or Workers types containing
-these native interfaces (validated with Wrangler 4.135.0 and Workers types
-5.20260920.1).
+these native interfaces (validated with Wrangler 4.171.0 and Workers types
+5.20261203.1).
 
 ```ts
 import { flagship, secretsStoreSecret } from '@velajs/cloudflare';
@@ -845,7 +845,7 @@ it('processes a created todo', async () => {
 - `scheduled(cron, { scheduledTime? })` fires a cron trigger with
   `createScheduledController()`, and rejects when no `@Cron` job declares `cron`.
 - `email(message)` and `tail(events)` deliver to the `@OnEmail()` and
-  `@OnTail()` handlers. `emailMessage({ from, to, subject?, text?, headers?, raw? })`
+  `@OnTail()` handlers. `emailMessage({ from, to, subject?, text?, headers?, raw?, canBeForwarded? })`
   builds a `ForwardableEmailMessage` that records `setReject()`, `forward()` and
   `reply()` (`rejectReason`, `forwards`, `replies`); `traceItem(overrides?)`
   builds a `TraceItem`.

@@ -45,7 +45,7 @@ function makeAuth() {
   };
   return betterAuth({
     baseURL: 'http://localhost',
-    secret: 'organization-tenancy-test-secret-0123456789',
+    secret: 'organization-tenancy-test-secret-0123456789', // gitleaks:allow -- test-only Better Auth secret
     emailAndPassword: { enabled: true },
     database: memoryAdapter(db),
     plugins: [organization({ ac, roles })],

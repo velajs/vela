@@ -28,7 +28,6 @@ describe.skipIf(!connectionString)(
           {
             config: {
               name: 'hyperdrive-lifecycle',
-              type: 'worker',
               compatibilityDate: '2026-09-20',
               compatibilityFlags: ['nodejs_compat'],
               manifest: { mainModule: 'index.js', modules },

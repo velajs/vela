@@ -19,7 +19,7 @@
     "@velajs/cloudflare": "workspace:*",
     "@velajs/vela": "workspace:*",
     "better-auth": "^1.7.29",
-    "drizzle-orm": "^0.45.2",
+    "drizzle-orm": "^0.45.4",
     "hono": "catalog:",
     "zod": "catalog:"
   },

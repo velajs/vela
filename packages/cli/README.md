@@ -175,9 +175,10 @@ Use the Wrangler key as the kind: `kv_namespaces`, `d1_databases`, `r2_buckets`,
 `services`, `hyperdrive`, `vectorize`, `workflows`, `analytics_engine_datasets`,
 `durable_objects.bindings`, `queues.producers`, `send_email`, `ai_search`,
 `ai_search_namespaces`, `agent_memory`, `browser`, `ai`, `images`, `media`,
-`stream`, `version_metadata`, `assets`, `mtls_certificates`, `dispatch_namespaces`,
-`pipelines`, `secrets_store_secrets`, `artifacts`, `flagship`, `ratelimits`,
-`worker_loaders`, `vpc_services` or `vpc_networks`. `vela add d1|kv|r2|queue`
+`stream`, `version_metadata`, `analytics`, `assets`, `mtls_certificates`,
+`dispatch_namespaces`, `pipelines`, `secrets_store_secrets`, `artifacts`, `flagship`,
+`realtimekit`, `k2`, `oidc_tokens`, `ratelimits`, `worker_loaders`, `vpc_services`
+or `vpc_networks`. `vela add d1|kv|r2|queue`
 remains the explicit resource-provisioning path. Other resource creation needs
 product-specific choices, so declaration support does not imply provisioning.
 
@@ -192,11 +193,11 @@ Unknown future sections are kept and left to Wrangler.
 Named environments do not inherit ordinary bindings, vars, required secrets or
 version metadata. Assets and log forwarding inherit unless overridden; legacy
 blob/module maps are top-level-only. These rules were checked against installed
-Wrangler 4.135.0 and its [configuration documentation](https://developers.cloudflare.com/workers/wrangler/configuration/).
+Wrangler 4.171.0 and its [configuration documentation](https://developers.cloudflare.com/workers/wrangler/configuration/).
 Both add commands pass `--env` to `wrangler types` when an environment is selected,
 bypassing a types script that might target a different environment. Without
 `--env`, the project's types script is used when available; Wrangler's default
-types include the union of configured environments. Wrangler 4.135.0's explicit
+types include the union of configured environments. Wrangler 4.171.0's explicit
 `--env` type generation omits assets inherited only from the top level even
 though its runtime configuration inherits them. Redeclare `assets` in the named
 environment when using those generated types. Keep generated types current

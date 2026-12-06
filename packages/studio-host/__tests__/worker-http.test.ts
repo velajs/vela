@@ -18,7 +18,6 @@ describe('real Worker HTTP forwarding', () => {
         {
           config: {
             name: 'api',
-            type: 'worker',
             compatibilityDate: '2026-06-01',
             env: {
               MARKER: { type: 'text', value: 'native-env' },

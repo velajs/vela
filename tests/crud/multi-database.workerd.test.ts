@@ -17,6 +17,8 @@ beforeAll(async () => {
     sourcemap: false,
     platform: 'neutral',
     target: 'es2024',
+    // The fixture bundles the example's decorated modules; compile them with its options.
+    tsconfig: 'apps/multi-database/tsconfig.json',
     deps: { alwaysBundle: [/.*/], neverBundle: ['cloudflare:workers'] },
     logLevel: 'silent',
   });
@@ -30,7 +32,6 @@ beforeAll(async () => {
         {
           config: {
             name,
-            type: 'worker',
             compatibilityDate: '2026-09-20',
             manifest: { mainModule: 'multi-database-worker.js', modules },
             exports: { ComposedDatabase: { type: 'durable-object', storage: 'sqlite' } },

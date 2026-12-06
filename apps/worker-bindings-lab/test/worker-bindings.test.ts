@@ -259,6 +259,7 @@ describe('Worker bindings lab consumer project', () => {
       from: 'ops@partner.example',
       to,
       headers: new Headers(),
+      canBeForwarded: true,
       raw: new ReadableStream(),
       rawSize: 0,
       setReject: (reason) => void rejected.push(reason),

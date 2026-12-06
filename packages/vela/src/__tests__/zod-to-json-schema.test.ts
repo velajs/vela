@@ -86,11 +86,17 @@ describe('zodToJsonSchema — composites', () => {
     expect((out.properties?.a as { default: unknown }).default).toBe('x');
   });
 
-  it('union → anyOf', () => {
+  // Zod 4.6 folds unions of bare primitive types into one `type` array.
+  it('union of primitives → type array', () => {
     const out = zodToJsonSchema(z.union([z.string(), z.number()]));
+    expect(out).toEqual({ type: ['string', 'number'] });
+  });
+
+  it('union of composites → anyOf', () => {
+    const out = zodToJsonSchema(z.union([z.string(), z.array(z.string())]));
     expect(out.anyOf).toHaveLength(2);
     expect(out.anyOf?.[0]).toEqual({ type: 'string' });
-    expect(out.anyOf?.[1]).toEqual({ type: 'number' });
+    expect(out.anyOf?.[1]).toEqual({ type: 'array', items: { type: 'string' } });
   });
 
   it('enum', () => {
@@ -110,10 +116,15 @@ describe('zodToJsonSchema — composites', () => {
     expect(out.additionalProperties).toEqual({ type: 'number' });
   });
 
-  it('nullable → anyOf [value, null]', () => {
+  it('nullable primitive → type [value, null]', () => {
     const out = zodToJsonSchema(z.string().nullable());
+    expect(out).toEqual({ type: ['string', 'null'] });
+  });
+
+  it('nullable composite → anyOf [value, null]', () => {
+    const out = zodToJsonSchema(z.array(z.string()).nullable());
     expect(out.anyOf).toHaveLength(2);
-    expect(out.anyOf?.[0]).toEqual({ type: 'string' });
+    expect(out.anyOf?.[0]).toEqual({ type: 'array', items: { type: 'string' } });
     expect(out.anyOf?.[1]).toEqual({ type: 'null' });
   });
 });
