@@ -1,5 +1,13 @@
 # @velajs/react-native
 
+## 1.23.1
+
+### Patch Changes
+
+- Updated dependencies [0f9490f]
+  - @velajs/client@1.26.1
+  - @velajs/react@1.23.1
+
 ## 1.23.0
 
 ### Minor Changes
