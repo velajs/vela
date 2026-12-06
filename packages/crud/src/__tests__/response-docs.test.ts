@@ -186,3 +186,79 @@ describe('CRUD response documentation', () => {
     expect(body(doc, '/notes', 'get', '200')?.properties?.result).toBeDefined();
   });
 });
+
+describe('CRUD list query documentation', () => {
+  type Parameter = {
+    name: string;
+    in: string;
+    required?: boolean;
+    schema?: Record<string, unknown>;
+  };
+  const listParameters = (doc: Doc): Parameter[] =>
+    ((doc.paths['/notes']?.get?.parameters ?? []) as Parameter[]).filter((p) => p.in === 'query');
+  const byName = (doc: Doc) => new Map(listParameters(doc).map((p) => [p.name, p]));
+
+  it('documents the pages, the sort and the filters the parser reads', () => {
+    const doc = documentFor({
+      model: makeModel(),
+      filterFields: ['pinned'],
+      filterConfig: { title: ['eq', 'like'], createdAt: ['gte', 'between'], 'a.b': ['eq'] },
+      searchFields: ['title'],
+      sortFields: ['title', 'createdAt'],
+      pagination: { defaultPerPage: 25, maxPerPage: 50 },
+    });
+    const params = byName(doc);
+    expect([...params.keys()].toSorted()).toEqual(
+      [
+        'a.b',
+        'createdAt[between]',
+        'createdAt[gte]',
+        'order',
+        'page',
+        'per_page',
+        'pinned',
+        'pinned[eq]',
+        'search',
+        'sort',
+        'title',
+        'title[eq]',
+        'title[like]',
+      ].toSorted(),
+    );
+    for (const param of params.values()) expect(param.required).toBe(false);
+    expect(params.get('per_page')?.schema).toMatchObject({ maximum: 50, default: 25 });
+    expect(params.get('sort')?.schema).toEqual({ type: 'string', enum: ['title', 'createdAt'] });
+    expect(params.get('order')?.schema).toEqual({ type: 'string', enum: ['asc', 'desc'] });
+    // `gte` is not `eq`: no bare `createdAt`.
+    expect(params.has('createdAt')).toBe(false);
+  });
+
+  it('documents only what the resource enables', () => {
+    const params = byName(documentFor({ model: makeModel() }));
+    expect([...params.keys()].toSorted()).toEqual(['order', 'page', 'per_page', 'sort']);
+    expect(params.get('sort')?.schema).toEqual({ type: 'string' });
+  });
+
+  it('documents a null filter, soft deletion and cursor paging', () => {
+    const params = byName(
+      documentFor({
+        model: makeModel({ softDelete: true }),
+        filterConfig: { pinned: ['null'] },
+        pagination: { cursor: { enabled: true } },
+      }),
+    );
+    expect(params.get('pinned[null]')?.schema).toEqual({ type: 'string', enum: ['true', 'false'] });
+    expect(params.has('pinned')).toBe(false);
+    expect(params.get('withDeleted')?.schema).toEqual({ type: 'string', enum: ['true', 'false'] });
+    expect(params.has('onlyDeleted')).toBe(true);
+    expect(params.has('cursor')).toBe(true);
+    expect(params.has('limit')).toBe(true);
+  });
+
+  it('does not document a filter on a name the parser reads as an option', () => {
+    const params = byName(documentFor({ model: makeModel(), filterFields: ['include', 'sort'] }));
+    expect(params.has('include')).toBe(false);
+    expect(params.get('sort')?.schema).toEqual({ type: 'string' });
+    expect(params.has('include[eq]')).toBe(true);
+  });
+});

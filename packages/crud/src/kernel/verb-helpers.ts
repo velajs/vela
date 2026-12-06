@@ -43,7 +43,7 @@ import { applyFieldSelection, parseFieldSelection } from '../query/field-selecti
 import type { EngineRequest } from './engine-request';
 import { deriveCreateSchema, deriveUpdateSchema } from '../model/schema-derive';
 import type { HookContext } from './hook-types';
-import type { CrudResource } from './resource';
+import type { CrudResource, RuntimeResourceConfig } from './resource';
 
 type Row = Record<string, unknown>;
 
@@ -415,8 +415,25 @@ export async function attachIncludes(
   }
 }
 
+/** The resource settings a list query is parsed (and documented) by. */
+export type ListQueryConfig = Pick<
+  RuntimeResourceConfig,
+  | 'filterFields'
+  | 'filterConfig'
+  | 'searchFields'
+  | 'sortFields'
+  | 'defaultSort'
+  | 'pagination'
+  | 'allowedIncludes'
+  | 'fieldSelection'
+>;
+
 export function listParseOptions(resource: AnyResource) {
-  const config = resource.config;
+  return listParseOptionsOf(resource.config);
+}
+
+/** The parser options of a resource's list query, from its settings alone. */
+export function listParseOptionsOf(config: ListQueryConfig) {
   return {
     filterFields: config.filterFields,
     filterConfig: config.filterConfig,

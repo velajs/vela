@@ -232,6 +232,32 @@ function firstString(raw: string | string[]): string {
 }
 
 /**
+ * The per-field operator allow-list a list query accepts: bare `filterFields`
+ * allow only `eq`; `filterConfig` entries override with an explicit operator
+ * list. Shared by the parser and the list's OpenAPI documentation, so the two
+ * cannot drift.
+ */
+export function allowedFilterOperators(
+  filterFields: readonly string[] = [],
+  filterConfig: FilterConfig = {},
+): FilterConfig {
+  const allowed = Object.create(null) as FilterConfig;
+  for (const field of filterFields) {
+    if (isSafeDictionaryKey(field)) allowed[field] = ['eq'];
+  }
+  for (const [field, operators] of Object.entries(filterConfig)) {
+    if (
+      isSafeDictionaryKey(field) &&
+      Array.isArray(operators) &&
+      operators.every((operator) => isFilterOperator(operator))
+    ) {
+      allowed[field] = operators;
+    }
+  }
+  return allowed;
+}
+
+/**
  * Parse raw query params into the validated {@link ListQuery} handed to
  * `CrudAdapter.list`: allow-listed, operator-validated `FilterCondition[]` plus
  * the accompanying {@link ListOptions}. Faithful port of hono-crud
@@ -262,21 +288,7 @@ export function parseListFilters(query: RawQuery, config: ParseListQueryOptions 
     defaultSelectFields = [],
   } = config;
 
-  // Build the per-field operator allow-list: bare `filterFields` allow only
-  // `eq`; `filterConfig` entries override with an explicit operator list.
-  const allowedFilters = Object.create(null) as FilterConfig;
-  for (const field of filterFields) {
-    if (isSafeDictionaryKey(field)) allowedFilters[field] = ['eq'];
-  }
-  for (const [field, operators] of Object.entries(filterConfig)) {
-    if (
-      isSafeDictionaryKey(field) &&
-      Array.isArray(operators) &&
-      operators.every((operator) => isFilterOperator(operator))
-    ) {
-      allowedFilters[field] = operators;
-    }
-  }
+  const allowedFilters = allowedFilterOperators(filterFields, filterConfig);
 
   for (const [key, rawValue] of Object.entries(query)) {
     if (config.strictFilters) {

@@ -11,6 +11,7 @@
  */
 
 import { Context } from 'hono';
+import { z } from 'zod';
 import { Delete, Get, HttpCode, Patch, Post, Put, UseGuards } from '@velajs/vela';
 import { ApiDoc, ApiResponse, ApiTags } from '@velajs/vela/openapi';
 import {
@@ -37,6 +38,8 @@ import {
 } from './crud.types';
 import { buildLiveStamper, type LiveStamper } from './live-bridge';
 import { crudResponseDocs } from './response-docs';
+import { listParseOptionsOf } from './kernel/verb-helpers';
+import { listQuerySchema } from './query/list-query-docs';
 import { implementedEndpoints } from './kernel/extended/registry';
 import { CRUD_ROUTES, resolveEnabledEndpoints, type CrudEndpointName } from './verb-table';
 
@@ -149,6 +152,7 @@ export function stampCrudRoutes(controller: Ctor, config: RuntimeCrudConfig): vo
     base,
     new Set(CRUD_ROUTES.map(([name]) => name).filter((name) => overrides[name] !== undefined)),
   );
+  const listQuery = listQueryDto(config, base);
   const liveStamper = buildLiveStamper(config);
   registerCrudConfig(controller, config);
   defineMetadata(METADATA_KEYS.CRUD, config, controller);
@@ -162,7 +166,7 @@ export function stampCrudRoutes(controller: Ctor, config: RuntimeCrudConfig): vo
 
     if (overrideMethod === undefined) {
       defineHandler(controller, handlerName, endpoint, method, resolveResource, liveStamper);
-      stampParams(controller, handlerName, endpoint, createDto, updateDto);
+      stampParams(controller, handlerName, endpoint, createDto, updateDto, listQuery);
     }
 
     // Route (real metadata → RouteManager first pass) + name for urlFor.
@@ -345,13 +349,15 @@ function buildVerbHandler(
   liveStamper: LiveStamper | undefined,
 ): (...args: unknown[]) => Promise<Response> {
   const shape = VERB_SHAPES[endpoint];
-  // Arg order mirrors the stamped param order: [id?, version?, body?, ctx].
+  // Arg order mirrors the stamped param order: [id?, version?, body?, query?, ctx].
+  // The query argument only documents the route; the engine reads the request's query itself.
   return async function crudHandler(...args: unknown[]): Promise<Response> {
     let cursor = 0;
     const idValue = shape.id ? args[cursor++] : undefined;
     const id = idValue === undefined ? undefined : String(idValue);
     const version = shape.version ? String(args[cursor++]) : undefined;
     const body = shape.body ? args[cursor++] : undefined;
+    if (endpoint === 'list') cursor++;
     const ctx = args[cursor];
     if (!(ctx instanceof Context)) {
       throw new ConfigurationException('A generated CRUD handler requires a Hono Context');
@@ -377,6 +383,7 @@ function stampParams(
   endpoint: CrudEndpointName,
   createDto: DtoDefinition,
   updateDto: DtoDefinition,
+  listQuery: DtoDefinition,
 ): void {
   const add = (param: { index: number; type: string; name?: string; metatype?: unknown }): void =>
     MetadataRegistry.addParameter(controller, handlerName, param);
@@ -398,7 +405,25 @@ function stampParams(
       ...(metatype ? { metatype: Object.freeze({ ...metatype, validationOwner: 'handler' }) } : {}),
     });
   }
+  if (endpoint === 'list') {
+    // Documents the list's query parameters; the engine parses them, so the
+    // route's validation pipe leaves this argument as it is.
+    add({
+      index: index++,
+      type: ParamType.QUERY,
+      metatype: Object.freeze({ ...listQuery, validationOwner: 'handler' }),
+    });
+  }
   add({ index, type: ParamType.CONTEXT });
+}
+
+/** A documentation-only DTO of the list route's query (see list-query-docs.ts). */
+function listQueryDto(config: RuntimeCrudConfig, base: string): DtoDefinition {
+  const schema = listQuerySchema({
+    ...listParseOptionsOf(config),
+    softDelete: config.model.softDeleteField !== undefined,
+  });
+  return defineDto(z.unknown(), { name: `${base}ListQuery`, schemaConverter: () => schema });
 }
 
 /** Maps the validated consumer config onto the engine's runtime configuration. */
