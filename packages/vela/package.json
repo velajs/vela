@@ -188,7 +188,6 @@
     "@cloudflare/vitest-plugin": "catalog:",
     "@swc/core": "catalog:",
     "@types/bun": "latest",
-    "@vitest/runner": "catalog:",
     "@vitest/snapshot": "catalog:",
     "intl-messageformat": "^11.2.9",
     "miniflare": "5.20260918.0-alpha",
