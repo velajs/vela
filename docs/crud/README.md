@@ -22,6 +22,10 @@ pnpm build
 pnpm test:conformance
 ```
 
+`test:conformance` also runs the conformance cells that apply to D1, and a D1
+suite (`tests/crud-d1`), with the engine and the Drizzle adapter inside workerd
+against a real D1 binding.
+
 See [the contributor guide](../../CONTRIBUTING.md) for development checks and
 [the release guide](../../RELEASING.md) for versioning and publication.
 
