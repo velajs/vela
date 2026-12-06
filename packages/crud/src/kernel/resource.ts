@@ -43,6 +43,13 @@ export type CoreVerb = 'create' | 'read' | 'update' | 'delete' | 'list';
 export interface ResourcePaginationConfig {
   defaultPerPage?: number;
   maxPerPage?: number;
+  /**
+   * Strict pages: `page`, `per_page` and `limit` must be positive integers
+   * within `maxPerPage` (else 400 `VALIDATION_ERROR`, instead of clamping),
+   * and an offset page after the last one answers 404 `NOT_FOUND` instead
+   * of an empty page. Page 1 of an empty result stays an empty page.
+   */
+  strict?: boolean;
   cursor?: { enabled: boolean; field?: string; codec?: CursorCodec };
 }
 

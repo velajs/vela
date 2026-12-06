@@ -217,6 +217,22 @@ export function lookupFromRow(resource: AnyResource, req: EngineRequest, row: Ro
   return buildLookup(resource, { ...req, id });
 }
 
+/**
+ * With strict pages, an offset page after the last one is 404. Page 1 always
+ * exists (an empty result is an empty page). Without a total, a page past
+ * the first that came back empty counts as missing.
+ */
+export function assertPageExists(
+  resource: AnyResource,
+  page: number,
+  totalPages: number | undefined,
+  rows: number,
+): void {
+  if (!resource.config.pagination?.strict || page <= 1) return;
+  const missing = totalPages === undefined ? rows === 0 : page > Math.max(1, totalPages);
+  if (missing) throw new CrudException(`Page ${page} does not exist`, 404, 'NOT_FOUND');
+}
+
 /** Engine-side re-check of pushdown conditions on point reads. */
 export function passesPushdown(row: Row, conditions: FilterCondition[]): boolean {
   return conditions.every((condition) =>
@@ -426,6 +442,7 @@ export function listParseOptionsOf(config: ListQueryConfig) {
     defaultSort: config.defaultSort,
     defaultPerPage: config.pagination?.defaultPerPage,
     maxPerPage: config.pagination?.maxPerPage,
+    strictPagination: config.pagination?.strict,
     cursorPaginationEnabled: config.pagination?.cursor?.enabled,
     cursorField: config.pagination?.cursor?.field,
     allowedIncludes: config.allowedIncludes,

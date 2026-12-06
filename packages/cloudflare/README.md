@@ -736,9 +736,31 @@ counters, so responses carry no `X-RateLimit-Remaining`, and no reset time, so
 
 Workers Rate Limiting counts per Cloudflare location, and its counters are
 eventually consistent: limits are approximate, not a global or exact quota. A
-client spread across locations can exceed them. For strict limits such as login
-attempts per account, implement a `ThrottlerStore` that counts in a Durable
-Object.
+client spread across locations can exceed them.
+
+For exact limits, windows of any length and `FailureCounter`, count in D1:
+
+```ts
+import { d1ThrottlerStore } from '@velajs/cloudflare';
+
+ThrottlerModule.forRoot({
+  throttlers: [{ name: 'forms', ttl: 10 * 60_000, limit: 20 }],
+  storage: d1ThrottlerStore({ binding: 'DB' }), // table: 'vela_rate_limits'
+});
+```
+
+Each counted request is one `INSERT … ON CONFLICT … RETURNING` statement, which
+D1 runs atomically on the database's primary: every isolate and location shares
+one exact fixed-window counter per key, and `@Throttle()` overrides work. That
+is one D1 write per counted request, plus the round trip to the primary, so use
+it where exactness matters (sign-in, codes, forms) rather than on every route.
+Create the table in a migration from `d1ThrottlerMigration({ table? })`, which
+returns the `CREATE TABLE` and expiry-index statements. About one count in 100
+also deletes up to `pruneBatch` (default 100) ended windows; set `pruneBatch: 0`
+and call the store's `prune()` from a scheduled job instead if you prefer. The
+store reads and resets counters, so `FailureCounter` from
+`@velajs/vela/throttler` can count failed sign-ins on it (see
+[security](../../docs/security.md#counting-failures)).
 
 ## R2 storage and caches
 

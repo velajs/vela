@@ -51,6 +51,7 @@ export {
   encodeCursor,
   MAX_PER_PAGE,
   resolveCursor,
+  parseStrictPageNumber,
   resolveOffsetPagination,
   type CursorPageInfoOptions,
   type CursorPageResult,

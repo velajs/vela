@@ -76,6 +76,13 @@ export class ThrottlerStorage implements ThrottlerStore {
     return { count: 1, ttlMs };
   }
 
+  get(key: string): ThrottlerStorageRecord | undefined {
+    const entry = this.#entries.get(key);
+    const now = Date.now();
+    if (entry === undefined || now >= entry.resetTime) return undefined;
+    return { count: entry.count, ttlMs: entry.resetTime - now };
+  }
+
   reset(key: string): void {
     this.#entries.delete(key);
   }

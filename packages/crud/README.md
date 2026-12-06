@@ -161,6 +161,15 @@ after-hooks after it committed (they cannot undo it). See
 [the CRUD guide](../../docs/crud/README.md#same-tenant-references) for the exact
 guarantees.
 
+## Strict pages
+
+By default, a malformed `page` or `per_page` is clamped (`?page=abc` reads as
+page 1) and a page past the end answers an empty page. Set
+`pagination: { strict: true }` to answer 400 `VALIDATION_ERROR` for a `page`,
+`per_page` or `limit` that is not a positive integer within `maxPerPage`, and
+404 `NOT_FOUND` for an offset page after the last one, on list and search.
+Page 1 of an empty result is still an empty page; cursor walks are unchanged.
+
 ## Search
 
 The `search` verb (`GET <path>/search?q=`) ranks rows by relevance across the
