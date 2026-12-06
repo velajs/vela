@@ -123,6 +123,8 @@ export interface TestingEmailInit {
   readonly headers?: HeadersInit;
   /** The raw RFC 5322 message; built from the headers and `text` by default. */
   readonly raw?: string | Uint8Array;
+  /** What the message reports as `canBeForwarded`; `true` by default. */
+  readonly canBeForwarded?: boolean;
 }
 
 /**
@@ -155,6 +157,7 @@ export function emailMessage(init: TestingEmailInit): TestingEmailMessage {
     to: init.to,
     headers,
     rawSize: bytes.byteLength,
+    canBeForwarded: init.canBeForwarded ?? true,
     raw: new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(bytes.slice());

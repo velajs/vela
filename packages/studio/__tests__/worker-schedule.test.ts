@@ -37,7 +37,6 @@ beforeAll(async () => {
       {
         config: {
           name: 'studio-schedule',
-          type: 'worker',
           compatibilityDate: '2026-09-20',
           manifest: { mainModule: 'schedule-worker.js', modules },
           env: { VELA_STUDIO_TOKEN: { type: 'text', value: 'worker-schedule-token' } },

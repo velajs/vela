@@ -38,7 +38,6 @@ beforeAll(async () => {
       {
         config: {
           name: 'studio-env',
-          type: 'worker',
           compatibilityDate: '2026-09-20',
           manifest: { mainModule: 'env-worker.js', modules },
           env: { VELA_STUDIO_TOKEN: { type: 'text', value: 'worker-env-token' } },

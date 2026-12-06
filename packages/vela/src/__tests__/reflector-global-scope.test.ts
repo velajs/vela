@@ -42,7 +42,6 @@ it('creates typed decorators in workerd global scope', async () => {
         {
           config: {
             name: 'module-scope-decorator',
-            type: 'worker',
             compatibilityDate: '2026-05-01',
             manifest: { mainModule: 'module-scope-decorator.worker.js', modules },
           },

@@ -117,19 +117,19 @@ Type conditions: `types`
 Declaration entry: `./dist/index.d.ts`
 
 ```ts
-import { Et as defineProvider, Ft as VelaHonoEnv, G as ENV, It as VelaMiddlewareHandler, K as InjectEnv, Mt as Scope, Nt as VelaContext, Ot as forwardRef, Pt as VelaHono, Q as DependencyToken, a as ExecutionContext, at as InjectableOptions, bt as TypedProviderLiteral, c as HttpExecutionContext, d as PipeTransform, ht as ProviderLiteral, i as ExceptionFilter, l as NestInterceptor, mt as ProviderDefinition, n as CallHandler, o as HandlerFunction, ot as InjectionToken, pt as Provider, q as VelaEnv, r as CanActivate, s as HttpArgumentsHost, t as ArgumentMetadata, tt as ForwardRef, u as NestMiddleware, vt as Token, xt as TypedToken, yt as Type } from "<internal:types-http-hono.types.d.ts>";
+import { Et as defineProvider, Ft as VelaHonoEnv, G as ENV, It as VelaMiddlewareHandler, K as InjectEnv, Mt as Scope, Nt as VelaContext, Ot as forwardRef, Pt as VelaHono, Q as DependencyToken, a as ExecutionContext, at as InjectableOptions, bt as TypedProviderLiteral, c as HttpExecutionContext, d as PipeTransform, ht as ProviderLiteral, i as ExceptionFilter, l as NestInterceptor, mt as ProviderDefinition, n as CallHandler, o as HandlerFunction, ot as InjectionToken, pt as Provider, q as VelaEnv, r as CanActivate, s as HttpArgumentsHost, t as ArgumentMetadata, tt as ForwardRef, u as NestMiddleware, vt as Token, xt as TypedToken, yt as Type } from "<internal:types-unknown-2.d.ts>";
 import { A as ModuleRefContext, C as matchesAny, S as ExceptionHandler, T as VelaApplicationContext, b as ErrorMatcher, j as ModuleRefLookupOptions, k as ModuleRef, t as VelaApplication, w as ApplicationContextLookupOptions, x as ErrorReportContext } from "<internal:application.d.ts>";
-import { b as VERSION_NEUTRAL, f as ModuleOptions, i as DynamicModule, t as AsyncModuleOptions, u as ModuleImport, x as VersionValue, y as RouteVersion } from "<internal:types-http-version.d.ts>";
-import { a as RouteHandlerResult, c as RouteResponseFormat, i as RouteFormBody, l as RouteResponseOptions, n as RouteBodyOptions, o as RouteJsonBody, s as RouteMultipartBody, t as RouteBinaryBody, u as RouteSchemaResult } from "<internal:route-contract-http-route-contract.d.ts>";
+import { b as VERSION_NEUTRAL, f as ModuleOptions, i as DynamicModule, t as AsyncModuleOptions, u as ModuleImport, x as VersionValue, y as RouteVersion } from "<internal:types-unknown.d.ts>";
+import { a as RouteHandlerResult, c as RouteResponseFormat, i as RouteFormBody, l as RouteResponseOptions, n as RouteBodyOptions, o as RouteJsonBody, s as RouteMultipartBody, t as RouteBinaryBody, u as RouteSchemaResult } from "<internal:route-contract-unknown.d.ts>";
 import { C as CorsOptions, S as RouteInfo, _ as RoutePathOptions, d as VelaQuerySecurityOptions, f as VelaSecurityOptions, g as GlobalPrefixOptions, l as VelaBodyLimitOverride, u as VelaBodySecurityOptions, v as VersioningOptions, x as NestModule, y as MiddlewareConsumer } from "<internal:route.manager.d.ts>";
-import { c as RouteParams, l as VelaRouteMap, s as RouteName } from "<internal:types-http-route-map.d.ts>";
+import { c as RouteParams, l as VelaRouteMap, s as RouteName } from "<internal:types-unknown-3.d.ts>";
 import { i as RequestContextKeyOptions, n as RequestContext, r as RequestContextKey, t as REQUEST_CONTEXT } from "<internal:request-context.d.ts>";
-import { $t as Sse, A as RequiredPipe, At as ConfigurableModuleClassType, B as Reflector, Bt as LoggerLevelName, C as ParseArrayPipeOptions, D as ParseIntPipe, Dt as ConfigModule, E as ParseFloatPipe, Et as ConfigService, F as APP_MIDDLEWARE, Ft as ModuleFactoryOptions, G as UseFilters, H as ReflectorTarget, Ht as Writer, I as APP_PIPE, It as ModuleRegistrationOptions, J as UseMiddleware, Jt as SignedUrlGuard, K as UseGuards, Kt as URL_SIGNING_SECRET, L as ERROR_CATALOG, Lt as ContextProvider, M as APP_FILTER, Mt as ConfigurableModuleExtrasTransform, N as APP_GUARD, Nt as ConfigurableModuleHost, O as ParseUUIDPipe, Ot as ConfigurableModuleAsyncOptions, P as APP_INTERCEPTOR, Pt as ConfigurableModuleOptionsFactory, Qt as MessageEvent, R as CreateDecoratorOptions, Rt as LogLevel, S as ParseArrayPipe, St as defineModule, T as ParseEnumPipe, U as SetMetadata, V as ReflectorContext, Vt as LoggerService, W as Catch, Y as UsePipes, _t as ConfigurableModuleBuilder, a as VelaError, an as Inject, b as ErrorsModuleOptions, bt as ModuleContributions, c as defineErrorCatalog, cn as VelaApplicationContextOptions, d as SerializerDefinition, en as SseResult, f as defineSerializer, g as renderHttpError, h as getErrorStatus, i as ErrorCatalogEntry, in as mixin, j as APP_EXCEPTION_HANDLER, jt as ConfigurableModuleExtras, k as ParseUUIDPipeOptions, kt as ConfigurableModuleBuilderOptions, l as isVelaError, ln as VelaCreateOptions, m as RenderedHttpError, n as Catalog, o as VelaErrorOptions, on as Injectable, ot as EXECUTION_LIFETIME, p as RenderHttpErrorOptions, q as UseInterceptors, qt as SignedUrl, r as ErrorBodyResult, s as composeCatalogs, sn as Optional, st as ExecutionLifetime, t as CORE_CATALOG, tn as GuardPhase, u as toErrorBody, un as VelaFactory, vt as DefineModuleSpec, w as ParseBoolPipe, x as DefaultValuePipe, xt as ModuleSetupContext, y as ErrorsModule, yt as GlobalComponentSlot, z as ReflectableDecorator, zt as Logger } from "<internal:index-factory.d.ts>";
+import { A as RequiredPipe, At as ConfigurableModuleAsyncOptions, B as Reflector, Bt as LogLevel, C as ParseArrayPipeOptions, D as ParseIntPipe, E as ParseFloatPipe, F as APP_MIDDLEWARE, Ft as ConfigurableModuleHost, G as UseFilters, H as ReflectorTarget, Ht as LoggerLevelName, I as APP_PIPE, It as ConfigurableModuleOptionsFactory, J as UseMiddleware, Jt as URL_SIGNING_SECRET, K as UseGuards, L as ERROR_CATALOG, Lt as ModuleFactoryOptions, M as APP_FILTER, Mt as ConfigurableModuleClassType, N as APP_GUARD, Nt as ConfigurableModuleExtras, O as ParseUUIDPipe, Ot as ConfigService, P as APP_INTERCEPTOR, Pt as ConfigurableModuleExtrasTransform, R as CreateDecoratorOptions, Rt as ModuleRegistrationOptions, S as ParseArrayPipe, St as defineModule, T as ParseEnumPipe, U as SetMetadata, Ut as LoggerService, V as ReflectorContext, Vt as Logger, W as Catch, Wt as Writer, Xt as SignedUrlGuard, Y as UsePipes, Yt as SignedUrl, _t as ConfigurableModuleBuilder, a as VelaError, b as ErrorsModuleOptions, bt as ModuleContributions, c as defineErrorCatalog, cn as Injectable, d as SerializerDefinition, dn as VelaCreateOptions, en as MessageEvent, f as defineSerializer, fn as VelaFactory, g as renderHttpError, h as getErrorStatus, i as ErrorCatalogEntry, j as APP_EXCEPTION_HANDLER, jt as ConfigurableModuleBuilderOptions, k as ParseUUIDPipeOptions, kt as ConfigModule, l as isVelaError, ln as Optional, m as RenderedHttpError, n as Catalog, nn as SseResult, o as VelaErrorOptions, on as mixin, ot as EXECUTION_LIFETIME, p as RenderHttpErrorOptions, q as UseInterceptors, r as ErrorBodyResult, rn as GuardPhase, s as composeCatalogs, sn as Inject, st as ExecutionLifetime, t as CORE_CATALOG, tn as Sse, u as toErrorBody, un as VelaApplicationContextOptions, vt as DefineModuleSpec, w as ParseBoolPipe, x as DefaultValuePipe, xt as ModuleSetupContext, y as ErrorsModule, yt as GlobalComponentSlot, z as ReflectableDecorator, zt as ContextProvider } from "<internal:index-unknown.d.ts>";
 import { A as createParamDecorator, C as Req, D as SchemaParamDecorator, E as RouteOptions, O as Version, S as Redirect, T as RouteMethodDecorator, _ as Patch, a as Cookies, b as Query, c as Get, d as Headers, f as HttpCode, g as Param, h as Options, i as Cookie, k as applyDecorators, l as Head, m as Ip, n as Body, o as Ctx, p as HttpMethodDecorator, r as Controller, s as Delete, t as All, u as Header, v as Post, w as Res, x as RawBody, y as Put } from "<internal:decorators.d.ts>";
 import { n as UrlForOptions, r as UrlGeneratorService, t as SignedUrlGenerateOptions } from "<internal:url-generator.service.d.ts>";
-import { c as ConfigModuleOptions, d as ConfigSchema, f as AnyConfigNamespace, g as registerAs, h as ConfigType, i as ModuleDecoratorOptions, l as ConfigPath, m as ConfigShape, n as Global, p as ConfigNamespace, r as Module, u as ConfigPathValue } from "<internal:component.manager.d.ts>";
+import { _ as registerAs, d as ConfigPathValue, f as ConfigSchema, g as ConfigType, h as ConfigShape, i as ModuleDecoratorOptions, l as ConfigModuleOptions, m as ConfigNamespace, n as Global, p as AnyConfigNamespace, r as Module, u as ConfigPath } from "<internal:component.manager.d.ts>";
 import { S as UnsupportedMediaTypeException, _ as RequestTimeoutException, a as ForbiddenException, b as UnauthorizedException, c as HttpErrorResponse, d as InternalServerErrorException, f as MethodNotAllowedException, g as PayloadTooLargeException, h as NotImplementedException, i as ExceptionResponse, l as HttpException, m as NotFoundException, n as BadRequestException, o as GatewayTimeoutException, p as NotAcceptableException, r as ConflictException, s as GoneException, t as BadGatewayException, u as HttpExceptionOptions, v as ServiceUnavailableException, x as UnprocessableEntityException, y as TooManyRequestsException } from "<internal:http-exception.d.ts>";
-import { a as OnModuleInit, i as OnModuleDestroy, n as OnApplicationBootstrap, r as OnApplicationShutdown, t as BeforeApplicationShutdown } from "<internal:index-lifecycle-index.d.ts>";
+import { a as OnModuleInit, i as OnModuleDestroy, n as OnApplicationBootstrap, r as OnApplicationShutdown, t as BeforeApplicationShutdown } from "<internal:index-unknown-2.d.ts>";
 export { APP_EXCEPTION_HANDLER, APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_MIDDLEWARE, APP_PIPE, All, type AnyConfigNamespace, type ApplicationContextLookupOptions, type ArgumentMetadata, type AsyncModuleOptions, BadGatewayException, BadRequestException, type BeforeApplicationShutdown, Body, CORE_CATALOG, type CallHandler, type CanActivate, type Catalog, Catch, ConfigModule, type ConfigModuleOptions, type ConfigNamespace, type ConfigPath, type ConfigPathValue, type ConfigSchema, ConfigService, type ConfigShape, type ConfigType, type ConfigurableModuleAsyncOptions, ConfigurableModuleBuilder, type ConfigurableModuleBuilderOptions, type ConfigurableModuleClassType, type ConfigurableModuleExtras, type ConfigurableModuleExtrasTransform, type ConfigurableModuleHost, type ConfigurableModuleOptionsFactory, ConflictException, type ContextProvider, Controller, Cookie, Cookies, type CorsOptions, type CreateDecoratorOptions, Ctx, DefaultValuePipe, type DefineModuleSpec, Delete, type DependencyToken, type DynamicModule, ENV, ERROR_CATALOG, EXECUTION_LIFETIME, type ErrorBodyResult, type ErrorCatalogEntry, type ErrorMatcher, type ErrorReportContext, ErrorsModule, type ErrorsModuleOptions, type ExceptionFilter, type ExceptionHandler, type ExceptionResponse, type ExecutionContext, type ExecutionLifetime, ForbiddenException, ForwardRef, GatewayTimeoutException, Get, Global, type GlobalComponentSlot, type GlobalPrefixOptions, GoneException, type GuardPhase, type HandlerFunction, Head, Header, Headers, type HttpArgumentsHost, HttpCode, type HttpErrorResponse, HttpException, type HttpExceptionOptions, type HttpExecutionContext, type HttpMethodDecorator, Inject, InjectEnv, Injectable, type InjectableOptions, InjectionToken, InternalServerErrorException, Ip, LogLevel, Logger, type LoggerLevelName, type LoggerService, type MessageEvent, MethodNotAllowedException, type MiddlewareConsumer, Module, type ModuleContributions, type ModuleDecoratorOptions, type ModuleFactoryOptions, type ModuleImport, type ModuleOptions, ModuleRef, type ModuleRefContext, type ModuleRefLookupOptions, type ModuleRegistrationOptions, type ModuleSetupContext, type NestInterceptor, type NestMiddleware, type NestModule, NotAcceptableException, NotFoundException, NotImplementedException, type OnApplicationBootstrap, type OnApplicationShutdown, type OnModuleDestroy, type OnModuleInit, Optional, Options, Param, ParseArrayPipe, type ParseArrayPipeOptions, ParseBoolPipe, ParseEnumPipe, ParseFloatPipe, ParseIntPipe, ParseUUIDPipe, type ParseUUIDPipeOptions, Patch, PayloadTooLargeException, type PipeTransform, Post, type Provider, type ProviderDefinition, type ProviderLiteral, Put, Query, REQUEST_CONTEXT, RawBody, Redirect, type ReflectableDecorator, Reflector, type ReflectorContext, type ReflectorTarget, type RenderHttpErrorOptions, type RenderedHttpError, Req, type RequestContext, RequestContextKey, type RequestContextKeyOptions, RequestTimeoutException, RequiredPipe, Res, type RouteBinaryBody, type RouteBodyOptions, type RouteFormBody, type RouteHandlerResult, type RouteInfo, type RouteJsonBody, type RouteMethodDecorator, type RouteMultipartBody, type RouteName, type RouteOptions, type RouteParams, type RoutePathOptions, type RouteResponseFormat, type RouteResponseOptions, type RouteSchemaResult, type RouteVersion, type SchemaParamDecorator, Scope, type SerializerDefinition, ServiceUnavailableException, SetMetadata, SignedUrl, type SignedUrlGenerateOptions, SignedUrlGuard, Sse, type SseResult, type Token, TooManyRequestsException, type Type, type TypedProviderLiteral, type TypedToken, URL_SIGNING_SECRET, UnauthorizedException, UnprocessableEntityException, UnsupportedMediaTypeException, type UrlForOptions, UrlGeneratorService, UseFilters, UseGuards, UseInterceptors, UseMiddleware, UsePipes, VERSION_NEUTRAL, VelaApplication, VelaApplicationContext, type VelaApplicationContextOptions, type VelaBodyLimitOverride, type VelaBodySecurityOptions, type VelaContext, type VelaCreateOptions, type VelaEnv, VelaError, type VelaErrorOptions, VelaFactory, type VelaHono, type VelaHonoEnv, type VelaMiddlewareHandler, type VelaQuerySecurityOptions, type VelaRouteMap, type VelaSecurityOptions, Version, type VersionValue, type VersioningOptions, type Writer, applyDecorators, composeCatalogs, createParamDecorator, defineErrorCatalog, defineModule, defineProvider, defineSerializer, forwardRef, getErrorStatus, isVelaError, matchesAny, mixin, registerAs, renderHttpError, toErrorBody };
 ```
 
@@ -141,9 +141,9 @@ Declaration entry: `./dist/cache/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { J as Container, a as ExecutionContext, l as NestInterceptor, n as CallHandler, ot as InjectionToken, q as VelaEnv } from "<internal:types-http-hono.types.d.ts>";
-import { At as ConfigurableModuleClassType, B as Reflector } from "<internal:index-factory.d.ts>";
+import { B as Reflector, Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
 import { i as EnvFactory } from "<internal:binding.d.ts>";
+import { J as Container, a as ExecutionContext, l as NestInterceptor, n as CallHandler, ot as InjectionToken, q as VelaEnv } from "<internal:types-unknown-2.d.ts>";
 
 type Awaitable<T> = T | Promise<T>;
 
@@ -233,7 +233,6 @@ interface ScopedCache {
   invalidateTags(tags: readonly string[]): Promise<CacheInvalidationResult>;
   invalidateAll(): Promise<CacheInvalidationResult>;
 }
-
 declare const ConfigurableModuleClass: ConfigurableModuleClassType<CacheModuleOptions, "forRoot", "create", {
   isGlobal?: boolean;
 }, never>;
@@ -278,9 +277,7 @@ export declare class CacheInterceptor implements NestInterceptor {
   constructor(cache: CacheService, reflector: Reflector);
   intercept(context: ExecutionContext, next: CallHandler): Promise<unknown>;
 }
-
 export declare const CACHE_MODULE_OPTIONS: InjectionToken<CacheModuleOptions>;
-
 export declare class MemoryCacheStore implements CacheStore {
   private store;
   private defaultTtl;
@@ -320,7 +317,6 @@ export declare class MemoryCacheInvalidationStore implements CacheInvalidationSt
   getVersion(key: string): string;
   invalidate(key: string): void;
 }
-
 export type { Awaitable, CacheEntry, CacheEntryOptions, CacheEntryReader, CacheEntryWriter, CacheInvalidationResult, CacheInvalidationStore, CacheModuleOptions, CacheResponseOptions, CacheScope, CacheStore, ResolvedCacheOptions, ScopedCache };
 ```
 
@@ -331,12 +327,11 @@ Type conditions: `types`
 Declaration entry: `./dist/contract/index.d.ts`
 
 ```ts
-import { n as SchemaOutput, r as ValidationSchema, t as SchemaInput } from "<internal:parse-schema.d.ts>";
-import { a as defineRoute, i as contractFormEncodings, n as RouteContract, r as RouteContractMethod, t as ContractFormEncoding } from "<internal:route-contract-contract-route-contract.d.ts>";
+import { a as defineRoute, i as contractFormEncodings, n as RouteContract, r as RouteContractMethod, t as ContractFormEncoding } from "<internal:route-contract-unknown-2.d.ts>";
 import { Hono } from "hono";
 import { BlankEnv } from "hono/types";
 import { JSONParsed } from "hono/utils/types";
-
+import { n as SchemaOutput, r as ValidationSchema, t as SchemaInput } from "<internal:parse-schema.d.ts>";
 type Simplify<T> = { [K in keyof T]: T[K]; } & {};
 type Wire<T> = [T] extends [string] ? T : string;
 type FormField<T> = [T] extends [Blob] ? File | Blob : Wire<T>;
@@ -423,7 +418,6 @@ type ContractParams<C extends RouteContract> = C extends {
 type ContractResponse<C extends RouteContract> = C extends {
   readonly response: infer S extends ValidationSchema;
 } ? SchemaOutput<S> : unknown;
-
 export { type ContractApp, type ContractBody, type ContractEndpoint, type ContractFormEncoding, type ContractInput, type ContractOutput, type ContractParams, type ContractQuery, type ContractResponse, type ContractSchema, type ContractStatus, type RouteContract, type RouteContractMethod, contractFormEncodings, defineRoute };
 ```
 
@@ -435,10 +429,10 @@ Declaration entry: `./dist/dispatch/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { a as ExecutionContext, q as VelaEnv, r as CanActivate } from "<internal:types-http-hono.types.d.ts>";
-import { a as NonceStore, i as InvocationTransport, n as InvocationRouteTarget, o as RunInit, r as InvocationTarget, t as InvocationPathTarget } from "<internal:types-http-route-map.d.ts>";
-import { k as applyDecorators } from "<internal:decorators.d.ts>";
 import { t as InternalDispatcher } from "<internal:internal-dispatcher.d.ts>";
+import { a as ExecutionContext, q as VelaEnv, r as CanActivate } from "<internal:types-unknown-2.d.ts>";
+import { k as applyDecorators } from "<internal:decorators.d.ts>";
+import { a as NonceStore, i as InvocationTransport, n as InvocationRouteTarget, o as RunInit, r as InvocationTarget, t as InvocationPathTarget } from "<internal:types-unknown-3.d.ts>";
 import { t as INVOCATION_SIGNING_SECRET } from "<internal:tokens.d.ts>";
 
 export declare class SignedInvocationGuard implements CanActivate {
@@ -478,7 +472,6 @@ interface VerifyInvocationOptions {
 export declare function signInvocation(claim: InvocationClaim, secret: string): Promise<string>;
 
 export declare function verifyInvocation(token: string, secret: string, opts?: VerifyInvocationOptions): Promise<InvocationClaim | null>;
-
 export { INVOCATION_SIGNING_SECRET, InternalDispatcher, type InvocationClaim, type InvocationPathTarget, type InvocationRouteTarget, type InvocationTarget, type InvocationTransport, type RunInit, type VerifyInvocationOptions };
 ```
 
@@ -490,10 +483,9 @@ Declaration entry: `./dist/event-emitter/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { J as Container } from "<internal:types-http-hono.types.d.ts>";
 import { n as SchemaOutput, r as ValidationSchema, t as SchemaInput } from "<internal:parse-schema.d.ts>";
+import { J as Container } from "<internal:types-unknown-2.d.ts>";
 import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
-
 export declare class EventEmitterModule {}
 
 interface EventDefinition<Name extends string = string, Schema extends ValidationSchema = ValidationSchema> {
@@ -506,9 +498,7 @@ export declare function defineEvent<const Name extends string, Schema extends Va
 type EventVocabulary<Schemas extends Record<string, ValidationSchema>> = { readonly [Name in keyof Schemas & string]: EventDefinition<Name, Schemas[Name]>; };
 
 export declare function defineEventVocabulary<const Schemas extends Record<string, ValidationSchema>>(schemas: Schemas): EventVocabulary<Schemas>;
-
 type EventHandler = (...args: unknown[]) => void | Promise<void>;
-
 export declare class EventEmitter {
   #private;
   on(event: string, handler: EventHandler): this;
@@ -519,7 +509,6 @@ export declare class EventEmitter {
   removeAllListeners(event?: string): this;
   listenerCount(event: string): number;
 }
-
 type EventListenerDecorator<Payload> = <Handler extends (payload: Payload) => unknown>(target: object, propertyKey: string | symbol, descriptor: TypedPropertyDescriptor<Handler>) => void;
 
 export declare function OnEvent<Event extends EventDefinition>(event: Event): EventListenerDecorator<EventPayload<Event>>;
@@ -540,7 +529,6 @@ interface ScopedEventDispatcher {
 
   defer<Event extends EventDefinition>(event: Event, input: EventInput<NoInfer<Event>>): void;
 }
-
 export type { EventDefinition, EventHandler, EventInput, EventListenerDecorator, EventPayload, EventVocabulary, ScopedEventDispatcher };
 ```
 
@@ -553,10 +541,8 @@ Declaration entry: `./dist/health/index.d.ts`
 ```ts
 import "<internal:metadata.d.ts>";
 import { v as ServiceUnavailableException } from "<internal:http-exception.d.ts>";
-import { t as BeforeApplicationShutdown } from "<internal:index-lifecycle-index.d.ts>";
-
+import { t as BeforeApplicationShutdown } from "<internal:index-unknown-2.d.ts>";
 export declare class HealthModule {}
-
 type HealthCheckStatus = 'ok' | 'error' | 'shutting_down';
 interface HealthIndicatorResult {
   [key: string]: {
@@ -582,7 +568,6 @@ export declare class HealthCheckService implements BeforeApplicationShutdown {
   beforeApplicationShutdown(): void;
   check(indicators: HealthIndicatorFunction[]): Promise<HealthCheckResult>;
 }
-
 interface HealthIndicatorBuilder {
   up(data?: Record<string, unknown>): HealthIndicatorResult;
   down(data?: Record<string, unknown>): HealthIndicatorResult;
@@ -590,7 +575,6 @@ interface HealthIndicatorBuilder {
 export declare class HealthIndicatorService {
   check(key: string): HealthIndicatorBuilder;
 }
-
 interface HttpPingOptions {
   method?: string;
   headers?: Record<string, string>;
@@ -603,7 +587,6 @@ export declare class HttpHealthIndicator {
   pingCheck(key: string, url: string, options?: HttpPingOptions): Promise<HealthIndicatorResult>;
   responseCheck(key: string, url: string, callback: ResponseCheckCallback, options?: HttpPingOptions): Promise<HealthIndicatorResult>;
 }
-
 export type { HealthCheckResult, HealthCheckStatus, HealthIndicatorFunction, HealthIndicatorResult, HttpPingOptions, ResponseCheckCallback };
 ```
 
@@ -615,9 +598,9 @@ Declaration entry: `./dist/fetch/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { ot as InjectionToken } from "<internal:types-http-hono.types.d.ts>";
+import { ot as InjectionToken } from "<internal:types-unknown-2.d.ts>";
+import { Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
 import { n as SchemaOutput, r as ValidationSchema } from "<internal:parse-schema.d.ts>";
-import { At as ConfigurableModuleClassType } from "<internal:index-factory.d.ts>";
 
 type HttpFetch = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -680,12 +663,10 @@ interface HttpResponse<T = unknown> {
   statusText: string;
   headers: Headers;
 }
-
 declare const ConfigurableModuleClass: ConfigurableModuleClassType<HttpModuleOptions, "register", "create", {
   isGlobal?: boolean;
 }, never>;
 export declare class HttpModule extends ConfigurableModuleClass {}
-
 export declare const HTTP_MODULE_OPTIONS: InjectionToken<HttpModuleOptions>;
 export declare class HttpRequestException extends Error {
   readonly status: number;
@@ -725,13 +706,11 @@ export declare class HttpService {
   private execute;
   private buildUrl;
 }
-
 export declare class HttpResponseSizeException extends Error {
   readonly maxResponseBytes: number;
   readonly receivedBytes: number;
   constructor(maxResponseBytes: number, receivedBytes: number);
 }
-
 export type { HttpClientObserver, HttpClientRequest, HttpClientRequestObserver, HttpClientResponse, HttpFetch, HttpModuleOptions, HttpRequestConfig, HttpResponse, HttpTransport, RequestConfig };
 ```
 
@@ -743,12 +722,12 @@ Declaration entry: `./dist/i18n/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { ot as InjectionToken, u as NestMiddleware } from "<internal:types-http-hono.types.d.ts>";
-import { i as DynamicModule } from "<internal:types-http-version.d.ts>";
-import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
+import { Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
+import { i as DynamicModule } from "<internal:types-unknown.d.ts>";
 import { n as RequestContext, r as RequestContextKey } from "<internal:request-context.d.ts>";
-import { At as ConfigurableModuleClassType } from "<internal:index-factory.d.ts>";
+import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
 import { Context, Next } from "hono";
+import { ot as InjectionToken, u as NestMiddleware } from "<internal:types-unknown-2.d.ts>";
 
 type DetectionStrategy = 'header' | 'query' | 'cookie';
 interface I18nModuleOptions {
@@ -779,7 +758,6 @@ interface ResolvedI18nOptions {
   };
 }
 export declare function resolveI18nOptions(options?: I18nModuleOptions): ResolvedI18nOptions;
-
 declare const ConfigurableModuleClass: ConfigurableModuleClassType<I18nModuleOptions, "forRoot", "create", {
   isGlobal?: boolean;
 }, never>;
@@ -787,7 +765,6 @@ export declare class I18nModule extends ConfigurableModuleClass {
 
   static forFeature(messages: Record<string, Record<string, unknown>>): DynamicModule;
 }
-
 interface II18nService {
 
   t(key: string, params?: Record<string, unknown>): string;
@@ -836,7 +813,6 @@ export declare const I18N_OPTIONS: InjectionToken<I18nModuleOptions>;
 export declare const I18N_LOCALE_KEY: RequestContextKey<string>;
 
 export declare function deepMerge(target: Record<string, unknown>, source: Record<string, unknown>): Record<string, unknown>;
-
 export type { DetectionStrategy, I18nModuleOptions, II18nService, ResolvedI18nOptions };
 ```
 
@@ -848,23 +824,20 @@ Declaration entry: `./dist/internal.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { $ as Diagnostics, J as Container, Z as ContainerOptions, _t as ROOT_MODULE_ID, gt as ProviderSnapshot, ot as InjectionToken, ut as ModuleScope } from "<internal:types-http-hono.types.d.ts>";
+import { $ as Diagnostics, J as Container, Z as ContainerOptions, _t as ROOT_MODULE_ID, gt as ProviderSnapshot, ut as ModuleScope } from "<internal:types-unknown-2.d.ts>";
+import { i as countRegisteredClasses, n as setRequestContainer } from "<internal:request-container.d.ts>";
+import { a as createRequestContext, c as applyRuntimeAdapters, d as BootstrapResult, f as bootstrap, l as BootstrapInternals, m as ModuleOverrides, p as ModuleLoader, s as RuntimeAdapter, u as BootstrapOptions } from "<internal:request-context.d.ts>";
 import { T as VelaApplicationContext, t as VelaApplication } from "<internal:application.d.ts>";
 import { i as RouteManagerOptions, r as RouteManager } from "<internal:route.manager.d.ts>";
-import { a as createRequestContext, c as applyRuntimeAdapters, d as BootstrapResult, f as bootstrap, l as BootstrapInternals, m as ModuleOverrides, p as ModuleLoader, s as RuntimeAdapter, u as BootstrapOptions } from "<internal:request-context.d.ts>";
-import { a as getModuleMetadata, o as isModule, s as ConfigStore, t as ComponentManager } from "<internal:component.manager.d.ts>";
+import { a as getModuleMetadata, c as ConfigStore, o as isModule, s as CONFIG_OPTIONS, t as ComponentManager } from "<internal:component.manager.d.ts>";
 import { n as INVOCATION_TRANSPORT } from "<internal:tokens.d.ts>";
-import { i as countRegisteredClasses, n as setRequestContainer } from "<internal:request-container.d.ts>";
-
-export declare const CONFIG_OPTIONS: InjectionToken<Record<string, unknown>>;
 
 export declare function finalizeApplicationContext({ container, loader }: BootstrapResult, context?: VelaApplicationContext): Promise<VelaApplicationContext>;
 
 export declare function finalizeApplication(prepared: BootstrapResult, adapters?: readonly RuntimeAdapter[]): Promise<VelaApplication>;
 
 export declare function bindAppProviders(routeManager: RouteManager, container: Container, loader: ModuleLoader): void;
-
-export { type BootstrapInternals, type BootstrapOptions, type BootstrapResult, ComponentManager, ConfigStore, type ContainerOptions, type Diagnostics, INVOCATION_TRANSPORT, ModuleLoader, type ModuleOverrides, type ModuleScope, type ProviderSnapshot, ROOT_MODULE_ID, RouteManager, type RouteManagerOptions, applyRuntimeAdapters, bootstrap, countRegisteredClasses, createRequestContext, getModuleMetadata, isModule, setRequestContainer };
+export { type BootstrapInternals, type BootstrapOptions, type BootstrapResult, CONFIG_OPTIONS, ComponentManager, ConfigStore, type ContainerOptions, type Diagnostics, INVOCATION_TRANSPORT, ModuleLoader, type ModuleOverrides, type ModuleScope, type ProviderSnapshot, ROOT_MODULE_ID, RouteManager, type RouteManagerOptions, applyRuntimeAdapters, bootstrap, countRegisteredClasses, createRequestContext, getModuleMetadata, isModule, setRequestContainer };
 ```
 
 ## `./live`
@@ -874,7 +847,7 @@ Type conditions: `types`
 Declaration entry: `./dist/live/index.d.ts`
 
 ```ts
-import { $ as LiveInspection, A as LiveInvalidatesTags, B as PresenceService, C as LIVE_PLATFORM, D as LiveInspector, E as InMemoryCursorLog, F as LiveEngine, G as LiveModule, H as LiveQuery, I as readPersistedLiveSubscriptions, J as InvalidationCommand, K as CommitStamp, L as PRESENCE_ROSTER_QUERY, M as localLive, N as stampCommitHeaders, O as LiveInvalidates, P as LIVE_SUBS_DATA_KEY, Q as LiveIdentity, R as PresenceMember, S as LIVE_MODULE_OPTIONS, T as encodeSubscriptionUpdate, U as LiveResolver, V as presenceTag, W as getLiveQueries, X as LiveDriver, Y as LiveDeliveryAuthorizationContext, Z as LiveEntrypointMeta, _ as isClientLiveFrame, a as LIVE_ERROR_CODES, at as LiveQueryMetadata, b as LIVE_CURSOR_LOG, c as LiveFrame, ct as PreparedLiveQuery, d as ServerLiveFrame, et as LiveInvalidationSink, f as applyListDelta, g as encodeLiveFrame, h as encodeLiveEnvelope, i as DEFAULT_KEY_FIELD, it as LiveQueryContext, j as LiveInvalidation, k as LiveInvalidatesOptions, l as LiveQueryDefinition, lt as ResumeVerdict, m as encodeListDelta, n as COMMIT_EPOCH_HEADER, nt as LivePlatform, o as LIVE_EVENT, ot as LiveQueryOptions, p as defineLiveQuery, q as CursorLog, r as ClientLiveFrame, rt as LivePresenceOptions, s as LIVE_PROTOCOL, st as LiveResolverMetadata, t as COMMIT_CURSOR_HEADER, tt as LiveModuleOptions, u as RowOp, ut as SubscriptionRecord, v as isServerLiveFrame, w as LIVE_RESOLVER_METADATA, x as LIVE_DRIVER, y as readLiveEnvelope, z as PresenceResolver } from "<internal:index-live-live.types.d.ts>";
+import { $ as LiveInspection, A as LiveInvalidatesTags, B as PresenceService, C as LIVE_PLATFORM, D as LiveInspector, E as InMemoryCursorLog, F as LiveEngine, G as LiveModule, H as LiveQuery, I as readPersistedLiveSubscriptions, J as InvalidationCommand, K as CommitStamp, L as PRESENCE_ROSTER_QUERY, M as localLive, N as stampCommitHeaders, O as LiveInvalidates, P as LIVE_SUBS_DATA_KEY, Q as LiveIdentity, R as PresenceMember, S as LIVE_MODULE_OPTIONS, T as encodeSubscriptionUpdate, U as LiveResolver, V as presenceTag, W as getLiveQueries, X as LiveDriver, Y as LiveDeliveryAuthorizationContext, Z as LiveEntrypointMeta, _ as isClientLiveFrame, a as LIVE_ERROR_CODES, at as LiveQueryMetadata, b as LIVE_CURSOR_LOG, c as LiveFrame, ct as PreparedLiveQuery, d as ServerLiveFrame, et as LiveInvalidationSink, f as applyListDelta, g as encodeLiveFrame, h as encodeLiveEnvelope, i as DEFAULT_KEY_FIELD, it as LiveQueryContext, j as LiveInvalidation, k as LiveInvalidatesOptions, l as LiveQueryDefinition, lt as ResumeVerdict, m as encodeListDelta, n as COMMIT_EPOCH_HEADER, nt as LivePlatform, o as LIVE_EVENT, ot as LiveQueryOptions, p as defineLiveQuery, q as CursorLog, r as ClientLiveFrame, rt as LivePresenceOptions, s as LIVE_PROTOCOL, st as LiveResolverMetadata, t as COMMIT_CURSOR_HEADER, tt as LiveModuleOptions, u as RowOp, ut as SubscriptionRecord, v as isServerLiveFrame, w as LIVE_RESOLVER_METADATA, x as LIVE_DRIVER, y as readLiveEnvelope, z as PresenceResolver } from "<internal:index-unknown-3.d.ts>";
 export { COMMIT_CURSOR_HEADER, COMMIT_EPOCH_HEADER, type ClientLiveFrame, type CommitStamp, type CursorLog, DEFAULT_KEY_FIELD, InMemoryCursorLog, type InvalidationCommand, LIVE_CURSOR_LOG, LIVE_DRIVER, LIVE_ERROR_CODES, LIVE_EVENT, LIVE_MODULE_OPTIONS, LIVE_PLATFORM, LIVE_PROTOCOL, LIVE_RESOLVER_METADATA, LIVE_SUBS_DATA_KEY, type LiveDeliveryAuthorizationContext, type LiveDriver, LiveEngine, type LiveEntrypointMeta, type LiveFrame, type LiveIdentity, type LiveInspection, LiveInspector, LiveInvalidates, type LiveInvalidatesOptions, type LiveInvalidatesTags, LiveInvalidation, type LiveInvalidationSink, LiveModule, type LiveModuleOptions, type LivePlatform, type LivePresenceOptions, LiveQuery, type LiveQueryContext, type LiveQueryDefinition, type LiveQueryMetadata, type LiveQueryOptions, LiveResolver, type LiveResolverMetadata, PRESENCE_ROSTER_QUERY, type PreparedLiveQuery, type PresenceMember, PresenceResolver, PresenceService, type ResumeVerdict, type RowOp, type ServerLiveFrame, type SubscriptionRecord, applyListDelta, defineLiveQuery, encodeListDelta, encodeLiveEnvelope, encodeLiveFrame, encodeSubscriptionUpdate, getLiveQueries, isClientLiveFrame, isServerLiveFrame, localLive, presenceTag, readLiveEnvelope, readPersistedLiveSubscriptions, stampCommitHeaders };
 ```
 
@@ -886,9 +859,8 @@ Declaration entry: `./dist/logging/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { J as Container, ot as InjectionToken } from "<internal:types-http-hono.types.d.ts>";
-import { At as ConfigurableModuleClassType, Bt as LoggerLevelName, Rt as LogLevel, Vt as LoggerService } from "<internal:index-factory.d.ts>";
-
+import { Bt as LogLevel, Ht as LoggerLevelName, Mt as ConfigurableModuleClassType, Ut as LoggerService } from "<internal:index-unknown.d.ts>";
+import { J as Container, ot as InjectionToken } from "<internal:types-unknown-2.d.ts>";
 type LogValue = null | boolean | number | string | readonly LogValue[] | {
   readonly [key: string]: LogValue;
 };
@@ -970,9 +942,7 @@ export declare class ApplicationLogger {
   dispose(): Promise<void>;
   onModuleDestroy(): Promise<void>;
 }
-
 export declare const APP_LOGGER: InjectionToken<ApplicationLogger>;
-
 declare const ConfigurableModuleClass: ConfigurableModuleClassType<ApplicationLoggerOptions, "forRoot", "create", {
   isGlobal?: boolean;
 }, never>;
@@ -980,7 +950,6 @@ declare const ConfigurableModuleClass: ConfigurableModuleClassType<ApplicationLo
 export declare class LoggingModule extends ConfigurableModuleClass {}
 
 export declare function serializeLogValue(value: unknown, options?: LogSerializationOptions): LogValue;
-
 interface LogThresholds {
   readonly level: LogLevel;
   readonly categories: ReadonlyMap<string, LogLevel>;
@@ -992,7 +961,6 @@ export declare function parseLogDirective(directive: string, defaults?: {
 }): LogThresholds;
 
 export declare function loggerForScope(container: Container, category?: string, fields?: LogFields): StructuredLogger;
-
 export type { ApplicationLoggerOptions, LogDeliveryContext, LogFields, LogRecord, LogSerializationOptions, LogSink, LogThresholds, LogValue };
 ```
 
@@ -1004,23 +972,19 @@ Declaration entry: `./dist/module-kit.d.ts`
 
 ```ts
 import { n as getMetadata, t as defineMetadata } from "<internal:metadata.d.ts>";
-import { At as METADATA_KEYS, Ct as UnresolvedDependencyError, Dt as describeToken, J as Container, Pt as VelaHono, St as UnresolvedDependency, Tt as assertFactoryInject, X as Constructor, Y as CheckedProviders, a as ExecutionContext, c as HttpExecutionContext, ct as MissingInjectionMetadataReason, dt as ModuleVisibilityError, et as FactoryInject, ft as MultipleProvidersFoundError, jt as ParamType, kt as HttpMethod, lt as ModuleDescription, nt as InferToken, r as CanActivate, rt as InferTokens, st as MissingInjectionMetadataError, vt as Token, wt as UnresolvedDependencyReason, yt as Type } from "<internal:types-http-hono.types.d.ts>";
-import { D as getEntrypointKinds, E as EntrypointRegistry, O as registerEntrypointKind, m as OpenApiPathItem } from "<internal:application.d.ts>";
-import { a as FilterType, c as InterceptorType, h as PipeType, l as MiddlewareType, o as GuardType } from "<internal:types-http-version.d.ts>";
-import { a as CreateDiscoverableDecoratorOptions, i as DiscoveryService, n as DiscoveredRegistration, o as DiscoverableDecorator, r as DiscoveryFilter, s as createDiscoverableDecorator, t as DiscoveredRegisteredMethodMeta } from "<internal:discovery.service.d.ts>";
-import { i as contributesEntrypoints, n as Entrypoint, r as EntrypointKind, t as ContributesEntrypoints } from "<internal:entrypoint.types.d.ts>";
-import { _ as RoutePathOptions, a as trackResponseStream, c as DEFAULT_QUERY_PARAMETER_LIMIT, n as RouteDescription, o as DEFAULT_QUERY_BYTES_LIMIT, r as RouteManager, s as DEFAULT_QUERY_DEPTH_LIMIT, t as DEFAULT_BODY_LIMIT_BYTES } from "<internal:route.manager.d.ts>";
-import { o as AdapterContext, r as RequestContextKey, s as RuntimeAdapter } from "<internal:request-context.d.ts>";
-import { $ as ResolvedComponentMap, Ct as ModuleEntryList, Gt as getCurrentRequestContext, Q as PipelineComponentEntry, Tt as ROOT_MODULE, Ut as enableAmbientContainer, Wt as getCurrentContainer, X as getCatchTypes, Xt as readJsonBody, Yt as ReadJsonBodyOptions, Z as shouldFilterCatch, Zt as createLazyParamDecorator, _ as ErrorReporter, at as PipelineRunner, ct as ExecutionScope, dt as finishExecutionScope, et as getScopedComponents, ft as getExecutionLifetime, gt as sideEffectModule, ht as lazyProvider, it as PipelineRunOptions, lt as ExecutionScopeOptions, mt as LazyProviderSpec, nn as SkippableGuardPhase, nt as resolveScopedComponents, pt as runInEntrypointScope, rn as orderGuardsByPhase, rt as resolveScopedComponentsAsync, tt as resolvePipelineComponents, ut as createExecutionScope, v as resolveErrorReporter, wt as UndefinedModuleError, z as ReflectableDecorator } from "<internal:index-factory.d.ts>";
-import { a as defineBinding, i as EnvFactory, n as BindingKind, o as readEnv, r as BindingRef, s as resolveBinding, t as Binding } from "<internal:binding.d.ts>";
 import { r as MetadataRegistry, t as getRequestContainer } from "<internal:request-container.d.ts>";
+import { At as METADATA_KEYS, Ct as UnresolvedDependencyError, Dt as describeToken, J as Container, Pt as VelaHono, St as UnresolvedDependency, Tt as assertFactoryInject, X as Constructor, Y as CheckedProviders, a as ExecutionContext, c as HttpExecutionContext, ct as MissingInjectionMetadataReason, dt as ModuleVisibilityError, et as FactoryInject, ft as MultipleProvidersFoundError, jt as ParamType, kt as HttpMethod, lt as ModuleDescription, nt as InferToken, r as CanActivate, rt as InferTokens, st as MissingInjectionMetadataError, vt as Token, wt as UnresolvedDependencyReason, yt as Type } from "<internal:types-unknown-2.d.ts>";
+import { $ as ResolvedComponentMap, $t as createLazyParamDecorator, Ct as ModuleEntryList, Dt as stableHash, Et as referenceKey, Gt as enableAmbientContainer, Kt as getCurrentContainer, Q as PipelineComponentEntry, Qt as readJsonBody, Tt as ROOT_MODULE, X as getCatchTypes, Z as shouldFilterCatch, Zt as ReadJsonBodyOptions, _ as ErrorReporter, an as orderGuardsByPhase, at as PipelineRunner, ct as ExecutionScope, dt as finishExecutionScope, et as getScopedComponents, ft as getExecutionLifetime, gt as sideEffectModule, ht as lazyProvider, in as SkippableGuardPhase, it as PipelineRunOptions, lt as ExecutionScopeOptions, mt as LazyProviderSpec, nt as resolveScopedComponents, pt as runInEntrypointScope, qt as getCurrentRequestContext, rt as resolveScopedComponentsAsync, tt as resolvePipelineComponents, ut as createExecutionScope, v as resolveErrorReporter, wt as UndefinedModuleError, z as ReflectableDecorator } from "<internal:index-unknown.d.ts>";
+import { a as defineBinding, i as EnvFactory, n as BindingKind, o as readEnv, r as BindingRef, s as resolveBinding, t as Binding } from "<internal:binding.d.ts>";
+import { a as CreateDiscoverableDecoratorOptions, i as DiscoveryService, n as DiscoveredRegistration, o as DiscoverableDecorator, r as DiscoveryFilter, s as createDiscoverableDecorator, t as DiscoveredRegisteredMethodMeta } from "<internal:discovery.service.d.ts>";
+import { D as getEntrypointKinds, E as EntrypointRegistry, O as registerEntrypointKind, m as OpenApiPathItem } from "<internal:application.d.ts>";
+import { i as contributesEntrypoints, n as Entrypoint, r as EntrypointKind, t as ContributesEntrypoints } from "<internal:entrypoint.types.d.ts>";
+import { o as AdapterContext, r as RequestContextKey, s as RuntimeAdapter } from "<internal:request-context.d.ts>";
 import { c as ScheduleInvocationSeed, i as IntervalMetadata, n as CronMetadata, s as ScheduleInvocation } from "<internal:schedule.types.d.ts>";
 import { i as SCHEDULE_INVOCATION_SEED } from "<internal:schedule.tokens.d.ts>";
+import { _ as RoutePathOptions, a as trackResponseStream, c as DEFAULT_QUERY_PARAMETER_LIMIT, n as RouteDescription, o as DEFAULT_QUERY_BYTES_LIMIT, r as RouteManager, s as DEFAULT_QUERY_DEPTH_LIMIT, t as DEFAULT_BODY_LIMIT_BYTES } from "<internal:route.manager.d.ts>";
 import { Context } from "hono";
-
-export declare function stableHash(value: unknown): string;
-
-export declare function referenceKey(...values: readonly unknown[]): string;
+import { a as FilterType, c as InterceptorType, h as PipeType, l as MiddlewareType, o as GuardType } from "<internal:types-unknown.d.ts>";
 
 interface EntrypointExecutionContext<Kind extends string = string> extends ExecutionContext {
   getType(): Kind;
@@ -1043,7 +1007,6 @@ export declare function resolveEntrypoint<K extends Token>(container: Container,
   readonly token: K;
   readonly moduleId: string;
 }): Promise<InferToken<K>>;
-
 interface InvokeScheduledJobOptions {
 
   readonly seed?: (scope: Container) => void;
@@ -1103,7 +1066,6 @@ interface RouteContributor {
 export declare function registerRouteContributor(contributor: RouteContributor): void;
 
 export declare function getRouteContributors(): RouteContributor[];
-
 declare function buildExecutionContext(c: Context, controller: Type, handlerName: string | symbol, moduleId?: string): HttpExecutionContext;
 
 interface TrustedRequestPrincipal {
@@ -1154,8 +1116,7 @@ interface TrustedRequestIdentityStore<T> {
 export declare function createTrustedRequestIdentityStore<T>(): TrustedRequestIdentityStore<T>;
 
 export declare const SkipGuardPhases: ReflectableDecorator<readonly SkippableGuardPhase[], readonly SkippableGuardPhase[]>;
-
-export { type AdapterContext, type Binding, type BindingKind, type BindingRef, type CheckedProviders, type Constructor, Container, type ContributesEntrypoints, type CreateDiscoverableDecoratorOptions, DEFAULT_BODY_LIMIT_BYTES, DEFAULT_QUERY_BYTES_LIMIT, DEFAULT_QUERY_DEPTH_LIMIT, DEFAULT_QUERY_PARAMETER_LIMIT, type DiscoverableDecorator, type DiscoveredRegisteredMethodMeta, type DiscoveredRegistration, type DiscoveryFilter, DiscoveryService, type Entrypoint, type EntrypointExecutionContext, type EntrypointKind, EntrypointRegistry, type EnvFactory, type ErrorReporter, type ExecutionScope, type ExecutionScopeOptions, type FactoryInject, type FilterType, type GuardType, HttpMethod, type InferToken, type InferTokens, type InterceptorType, type InvokeScheduledJobOptions, type LazyProviderSpec, METADATA_KEYS, MetadataRegistry, type MiddlewareType, MissingInjectionMetadataError, type MissingInjectionMetadataReason, type ModuleDescription, type ModuleEntryList, ModuleVisibilityError, MultipleProvidersFoundError, ParamType, type PipeType, type PipelineComponentEntry, type PipelineRunOptions, PipelineRunner, ROOT_MODULE, type ReadJsonBodyOptions, type ResolvedComponentMap, type RouteContributor, type RouteContributorContext, type RouteContributorOpenApiContext, type RouteDescription, type RuntimeAdapter, SCHEDULE_INVOCATION_SEED, type ScheduleInvocationSeed, type SkippableGuardPhase, type TrustedRequestIdentity, type TrustedRequestIdentityStore, type TrustedRequestPrincipal, UndefinedModuleError, type UnresolvedDependency, UnresolvedDependencyError, type UnresolvedDependencyReason, assertFactoryInject, buildExecutionContext as buildHttpExecutionContext, contributesEntrypoints, createDiscoverableDecorator, createExecutionScope, createLazyParamDecorator, defineBinding, defineMetadata, describeToken, enableAmbientContainer, finishExecutionScope, getCatchTypes, getCurrentContainer, getCurrentRequestContext, getEntrypointKinds, getExecutionLifetime, getMetadata, getRequestContainer, getScopedComponents, lazyProvider, orderGuardsByPhase, readEnv, readJsonBody, registerEntrypointKind, resolveBinding, resolveErrorReporter, resolvePipelineComponents, resolveScopedComponents, resolveScopedComponentsAsync, runInEntrypointScope, shouldFilterCatch, sideEffectModule, trackResponseStream };
+export { type AdapterContext, type Binding, type BindingKind, type BindingRef, type CheckedProviders, type Constructor, Container, type ContributesEntrypoints, type CreateDiscoverableDecoratorOptions, DEFAULT_BODY_LIMIT_BYTES, DEFAULT_QUERY_BYTES_LIMIT, DEFAULT_QUERY_DEPTH_LIMIT, DEFAULT_QUERY_PARAMETER_LIMIT, type DiscoverableDecorator, type DiscoveredRegisteredMethodMeta, type DiscoveredRegistration, type DiscoveryFilter, DiscoveryService, type Entrypoint, type EntrypointExecutionContext, type EntrypointKind, EntrypointRegistry, type EnvFactory, type ErrorReporter, type ExecutionScope, type ExecutionScopeOptions, type FactoryInject, type FilterType, type GuardType, HttpMethod, type InferToken, type InferTokens, type InterceptorType, type InvokeScheduledJobOptions, type LazyProviderSpec, METADATA_KEYS, MetadataRegistry, type MiddlewareType, MissingInjectionMetadataError, type MissingInjectionMetadataReason, type ModuleDescription, type ModuleEntryList, ModuleVisibilityError, MultipleProvidersFoundError, ParamType, type PipeType, type PipelineComponentEntry, type PipelineRunOptions, PipelineRunner, ROOT_MODULE, type ReadJsonBodyOptions, type ResolvedComponentMap, type RouteContributor, type RouteContributorContext, type RouteContributorOpenApiContext, type RouteDescription, type RuntimeAdapter, SCHEDULE_INVOCATION_SEED, type ScheduleInvocationSeed, type SkippableGuardPhase, type TrustedRequestIdentity, type TrustedRequestIdentityStore, type TrustedRequestPrincipal, UndefinedModuleError, type UnresolvedDependency, UnresolvedDependencyError, type UnresolvedDependencyReason, assertFactoryInject, buildExecutionContext as buildHttpExecutionContext, contributesEntrypoints, createDiscoverableDecorator, createExecutionScope, createLazyParamDecorator, defineBinding, defineMetadata, describeToken, enableAmbientContainer, finishExecutionScope, getCatchTypes, getCurrentContainer, getCurrentRequestContext, getEntrypointKinds, getExecutionLifetime, getMetadata, getRequestContainer, getScopedComponents, lazyProvider, orderGuardsByPhase, readEnv, readJsonBody, referenceKey, registerEntrypointKind, resolveBinding, resolveErrorReporter, resolvePipelineComponents, resolveScopedComponents, resolveScopedComponentsAsync, runInEntrypointScope, shouldFilterCatch, sideEffectModule, stableHash, trackResponseStream };
 ```
 
 ## `./observability`
@@ -1165,9 +1126,9 @@ Type conditions: `types`
 Declaration entry: `./dist/observability/index.d.ts`
 
 ```ts
-import { J as Container, ot as InjectionToken } from "<internal:types-http-hono.types.d.ts>";
-import { h as HttpRequestObserver, m as HttpRequestObservation, p as HttpRequestCompletion } from "<internal:route.manager.d.ts>";
+import { J as Container, ot as InjectionToken } from "<internal:types-unknown-2.d.ts>";
 import { n as RequestContext, s as RuntimeAdapter } from "<internal:request-context.d.ts>";
+import { h as HttpRequestObserver, m as HttpRequestObservation, p as HttpRequestCompletion } from "<internal:route.manager.d.ts>";
 
 interface TraceContext {
   readonly traceId: string;
@@ -1217,13 +1178,11 @@ export declare function validateTraceContext(value: unknown): TraceContext | und
 export declare function extractTraceContext(headers: Headers): TraceContext | undefined;
 
 export declare function injectTraceContext(headers: Headers, context: TraceContext | undefined): void;
-
 export declare const noopSpan: TelemetrySpan;
 export declare const noopTelemetry: Telemetry;
 export declare const noopScopedTelemetry: ScopedTelemetry;
 
 export declare function safeTelemetry(telemetry?: Telemetry): Telemetry;
-
 export declare const REQUEST_TELEMETRY: InjectionToken<ScopedTelemetry>;
 
 export declare function telemetryForScope(container: Container): ScopedTelemetry;
@@ -1235,7 +1194,6 @@ interface ObservabilityOptions {
 }
 
 export declare function observabilityAdapter(options?: ObservabilityOptions): RuntimeAdapter;
-
 interface HttpClientTelemetryOptions {
   readonly telemetry?: Telemetry;
 
@@ -1291,7 +1249,6 @@ interface OpenTelemetryOptions<Context> {
 }
 
 export declare function createOpenTelemetry<Context>(options: OpenTelemetryOptions<Context>): Telemetry;
-
 interface ExecutionTelemetryOptions {
   readonly telemetry?: Telemetry;
 
@@ -1306,7 +1263,6 @@ interface ExecutionTelemetryObserver {
 }
 
 export declare function createExecutionTelemetryObserver(options: ExecutionTelemetryOptions): ExecutionTelemetryObserver;
-
 export type { ExecutionTelemetryObserver, ExecutionTelemetryOptions, HttpClientTelemetryObserver, HttpClientTelemetryOptions, HttpRequestCompletion, HttpRequestObservation, HttpRequestObserver, ObservabilityOptions, OpenTelemetryOptions, OpenTelemetrySpan, ScopedTelemetry, Telemetry, TelemetryAttributes, TelemetryCounter, TelemetryHistogram, TelemetryMetricOptions, TelemetryOutcome, TelemetrySpan, TelemetrySpanKind, TelemetrySpanOptions, TraceContext };
 ```
 
@@ -1318,14 +1274,12 @@ Declaration entry: `./dist/openapi/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { yt as Type } from "<internal:types-http-hono.types.d.ts>";
+import { yt as Type } from "<internal:types-unknown-2.d.ts>";
+import { i as DynamicModule } from "<internal:types-unknown.d.ts>";
 import { _ as OpenApiUi, a as CreateOpenApiDocumentOptions, c as MountOpenApiOptions, d as OpenApiModuleOptions, f as OpenApiOperation, g as OpenApiResponse, h as OpenApiRequestBody, i as ApiResponseOptions, l as OpenApiDocument, m as OpenApiPathItem, n as ApiDocMetadata, o as HttpVerb, p as OpenApiParameter, r as ApiResponseEntry, s as JsonSchema, u as OpenApiInfo, v as OpenApiUiOptions, y as RenderOpenApiUiOptions } from "<internal:application.d.ts>";
-import { i as DynamicModule } from "<internal:types-http-version.d.ts>";
+import { Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
 import { r as RouteManager } from "<internal:route.manager.d.ts>";
-import { At as ConfigurableModuleClassType } from "<internal:index-factory.d.ts>";
-
 export declare function createOpenApiDocument(rootModule: Type | DynamicModule, options?: CreateOpenApiDocumentOptions): OpenApiDocument;
-
 type StructuralOptions = 'path' | 'ui' | 'uiPath' | 'mount' | 'decorators';
 
 declare const ConfigurableModuleClass: ConfigurableModuleClassType<OpenApiModuleOptions, "forRoot", "create", {
@@ -1358,9 +1312,7 @@ export declare function ApiDoc(metadata: ApiDocMetadata): MethodDecorator & Clas
 export declare function ApiTags(...tags: string[]): MethodDecorator & ClassDecorator;
 
 export declare function ApiResponse(options: ApiResponseOptions): MethodDecorator;
-
 export declare function zodToJsonSchema(schema: unknown, direction?: 'input' | 'output', libraryOptions?: Record<string, unknown>): JsonSchema;
-
 export type { ApiDocMetadata, ApiResponseEntry, ApiResponseOptions, CreateOpenApiDocumentOptions, HttpVerb, JsonSchema, MountOpenApiOptions, OpenApiDocument, OpenApiInfo, OpenApiModuleOptions, OpenApiOperation, OpenApiParameter, OpenApiPathItem, OpenApiRequestBody, OpenApiResponse, OpenApiUi, OpenApiUiOptions, RenderOpenApiUiOptions };
 ```
 
@@ -1372,13 +1324,13 @@ Declaration entry: `./dist/queue/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { J as Container, ot as InjectionToken, q as VelaEnv, vt as Token } from "<internal:types-http-hono.types.d.ts>";
-import { E as EntrypointRegistry } from "<internal:application.d.ts>";
-import { i as DynamicModule } from "<internal:types-http-version.d.ts>";
+import { At as ConfigurableModuleAsyncOptions, Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
+import { i as DynamicModule } from "<internal:types-unknown.d.ts>";
+import { J as Container, ot as InjectionToken, q as VelaEnv, vt as Token } from "<internal:types-unknown-2.d.ts>";
+import { r as InvocationTarget } from "<internal:types-unknown-3.d.ts>";
 import { l as StandardSchemaV1 } from "<internal:parse-schema.d.ts>";
 import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
-import { r as InvocationTarget } from "<internal:types-http-route-map.d.ts>";
-import { At as ConfigurableModuleClassType, Ot as ConfigurableModuleAsyncOptions } from "<internal:index-factory.d.ts>";
+import { E as EntrypointRegistry } from "<internal:application.d.ts>";
 
 export declare class QueueRegistry {
   #private;
@@ -1489,7 +1441,6 @@ interface ProcessMetadata {
   schema?: StandardSchemaV1;
   methodName: string | symbol;
 }
-
 declare const ConfigurableModuleClass: ConfigurableModuleClassType<QueueModuleOptions, "forRoot", "create", Record<never, never>, never>, MODULE_OPTIONS_TOKEN: InjectionToken<QueueModuleOptions>;
 
 export declare class QueueModule extends ConfigurableModuleClass {
@@ -1557,7 +1508,6 @@ export declare class QueueClient {
 
   addBulk<J extends readonly QueueBulkEntry[] | []>(jobs: J & { readonly [K in keyof J]: CheckedBulkEntry<J[K]>; }): Promise<{ -readonly [K in keyof J]: BulkEntryResult<J[K]>; }>;
 }
-
 export declare const PROCESSOR_METADATA = "vela:queue:processor";
 export declare const PROCESS_METADATA = "vela:queue:process";
 
@@ -1573,7 +1523,6 @@ export declare class QueueBatchError extends Error {
   readonly rejected: readonly string[];
   constructor(accepted: readonly string[], rejected: readonly string[], cause: unknown);
 }
-
 interface QueueDispatchOptions {
 
   unhandled?: 'ignore' | 'error';
@@ -1598,7 +1547,6 @@ export declare class QueueDispatchBinding {
 }
 
 export declare function dispatchQueueJob(container: Container, entrypoints: EntrypointRegistry, job: QueueJob, options?: QueueDispatchOptions): Promise<QueueDispatchResult>;
-
 interface InlineQueueOptions {
 
   mode?: 'immediate' | 'manual';
@@ -1672,7 +1620,6 @@ export declare function observeMessage<Body = unknown>(message: QueueMessageLike
 export declare function observeBatch<Body = unknown>(messages: readonly QueueMessageLike<Body>[], options?: ObserveMessageOptions): ObservedBatch<Body>;
 
 export declare function parseQueueJob(value: unknown, deliveryAttempt?: number): QueueJob;
-
 export { type AddJobOptions, type BatchDisposition, type InlineQueueDriver, type InlineQueueOptions, type MessageDisposition, type MessageOutcome, type ObserveMessageOptions, type ObservedBatch, type ObservedMessage, type ProcessMetadata, type ProcessorMetadata, MODULE_OPTIONS_TOKEN as QUEUE_MODULE_OPTIONS, type QueueBulkEntry, type QueueBulkJob, type QueueBulkNamedJob, type QueueDispatchFn, type QueueDispatchMode, type QueueDispatchOptions, type QueueDispatchResult, type QueueDriver, type QueueDriverBindHooks, type QueueDriverContext, type QueueDriverEntrypoint, type QueueDriverFactory, type QueueEnqueueRequest, type QueueEntry, type QueueJob, type QueueJobDefinition, type QueueJobInput, type QueueJobOutput, type QueueMessageLike, type QueueModuleOptions, type QueueProcessDecorator, type QueueRegistration, type RegisteredQueue };
 ```
 
@@ -1684,10 +1631,10 @@ Declaration entry: `./dist/schedule/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { At as ConfigurableModuleClassType } from "<internal:index-factory.d.ts>";
+import { Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
 import { a as ScheduleDecorator, d as CronOptions, f as parseCron, i as IntervalMetadata, l as ScheduleJobRef, n as CronMetadata, o as ScheduleDispatchMode, r as IntervalInvocation, s as ScheduleInvocation, t as CronInvocation, u as CronMatcher } from "<internal:schedule.types.d.ts>";
-import { n as INTERVAL_METADATA, r as SCHEDULE_DISPATCH, t as CRON_METADATA } from "<internal:schedule.tokens.d.ts>";
 import { t as ScheduleRegistry } from "<internal:schedule.registry.d.ts>";
+import { n as INTERVAL_METADATA, r as SCHEDULE_DISPATCH, t as CRON_METADATA } from "<internal:schedule.tokens.d.ts>";
 
 interface ScheduleModuleOptions {
 
@@ -1702,7 +1649,6 @@ export declare class ScheduleModule extends ConfigurableModuleClass {}
 export declare function Cron(expression: string, options?: CronOptions): ScheduleDecorator<CronInvocation>;
 
 export declare function Interval(ms: number): ScheduleDecorator<IntervalInvocation>;
-
 export { CRON_METADATA, type CronInvocation, type CronMatcher, type CronMetadata, type CronOptions, INTERVAL_METADATA, type IntervalInvocation, type IntervalMetadata, SCHEDULE_DISPATCH, type ScheduleDecorator, type ScheduleDispatchMode, type ScheduleInvocation, type ScheduleJobRef, type ScheduleModuleOptions, ScheduleRegistry, parseCron };
 ```
 
@@ -1714,14 +1660,13 @@ Declaration entry: `./dist/schedule-node/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { J as Container } from "<internal:types-http-hono.types.d.ts>";
-import { i as OnModuleDestroy, n as OnApplicationBootstrap, t as BeforeApplicationShutdown } from "<internal:index-lifecycle-index.d.ts>";
+import { J as Container } from "<internal:types-unknown-2.d.ts>";
 import { t as InternalDispatcher } from "<internal:internal-dispatcher.d.ts>";
-import { o as ScheduleDispatchMode } from "<internal:schedule.types.d.ts>";
+import { i as OnModuleDestroy, n as OnApplicationBootstrap, t as BeforeApplicationShutdown } from "<internal:index-unknown-2.d.ts>";
 import { t as ScheduleRegistry } from "<internal:schedule.registry.d.ts>";
+import { o as ScheduleDispatchMode } from "<internal:schedule.types.d.ts>";
 
 export declare class ScheduleNodeModule {}
-
 export declare class ScheduleExecutor implements OnApplicationBootstrap, BeforeApplicationShutdown, OnModuleDestroy {
   #private;
   constructor(registry: ScheduleRegistry, container: Container, dispatch?: ScheduleDispatchMode, dispatcher?: InternalDispatcher);
@@ -1740,11 +1685,10 @@ Declaration entry: `./dist/security/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { ot as InjectionToken, u as NestMiddleware } from "<internal:types-http-hono.types.d.ts>";
-import { i as DynamicModule } from "<internal:types-http-version.d.ts>";
-import { a as NonceStore } from "<internal:types-http-route-map.d.ts>";
-import { At as ConfigurableModuleClassType } from "<internal:index-factory.d.ts>";
-
+import { Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
+import { i as DynamicModule } from "<internal:types-unknown.d.ts>";
+import { ot as InjectionToken, u as NestMiddleware } from "<internal:types-unknown-2.d.ts>";
+import { a as NonceStore } from "<internal:types-unknown-3.d.ts>";
 interface SecurityCorsOptions {
 
   allowMethods?: string[];
@@ -1782,7 +1726,6 @@ interface SecurityModuleOptions {
 
   headers?: SecurityHeadersOptions;
 }
-
 declare const ConfigurableModuleClass: ConfigurableModuleClassType<SecurityModuleOptions, "forRoot", "create", {
   isGlobal?: boolean;
 }, never>;
@@ -1801,14 +1744,11 @@ export declare class Secret<T> {
   toJSON(): string;
   toString(): string;
 }
-
 export declare const SECURITY_OPTIONS: InjectionToken<SecurityModuleOptions>;
-
 type PrioritizedMiddleware = NestMiddleware & {
   priority: number;
 };
 export declare function buildSecurityMiddleware(options: SecurityModuleOptions): PrioritizedMiddleware;
-
 interface SignedUrlOptions {
 
   expiresIn: number;
@@ -1832,7 +1772,6 @@ export declare class MemoryNonceStore implements NonceStore {
 
   private prune;
 }
-
 export type { NonceStore, OriginProtectionOptions, SecurityCorsOptions, SecurityHeadersOptions, SecurityModuleOptions, SignedUrlOptions, VerifySignedUrlOptions };
 ```
 
@@ -1844,10 +1783,10 @@ Declaration entry: `./dist/seeder/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { J as Container, yt as Type } from "<internal:types-http-hono.types.d.ts>";
+import { J as Container, yt as Type } from "<internal:types-unknown-2.d.ts>";
+import { n as OnApplicationBootstrap } from "<internal:index-unknown-2.d.ts>";
 import { t as VelaApplication } from "<internal:application.d.ts>";
-import { i as DynamicModule } from "<internal:types-http-version.d.ts>";
-import { n as OnApplicationBootstrap } from "<internal:index-lifecycle-index.d.ts>";
+import { i as DynamicModule } from "<internal:types-unknown.d.ts>";
 
 interface Seeder {
   run(): void | Promise<void>;
@@ -1884,7 +1823,6 @@ export declare class SeederRegistry implements OnApplicationBootstrap {
     stopOnError?: boolean;
   }): Promise<SeederResult[]>;
 }
-
 export declare class SeederModule {
 
   static forFeature(seeders: readonly Type[]): DynamicModule;
@@ -1895,7 +1833,6 @@ export declare function runSeeders(app: VelaApplication, options?: {
 }): Promise<SeederResult[]>;
 
 export declare const SEEDER_METADATA = "vela:seeder";
-
 export { type Seeder as ISeeder, type RegisteredSeeder, Seeder$1 as Seeder, type SeederMetadata, type SeederResult };
 ```
 
@@ -1918,11 +1855,11 @@ Declaration entry: `./dist/throttler/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { a as ExecutionContext, ot as InjectionToken, r as CanActivate } from "<internal:types-http-hono.types.d.ts>";
+import { B as Reflector, Mt as ConfigurableModuleClassType, rn as GuardPhase } from "<internal:index-unknown.d.ts>";
+import { i as EnvFactory } from "<internal:binding.d.ts>";
+import { a as ExecutionContext, ot as InjectionToken, r as CanActivate } from "<internal:types-unknown-2.d.ts>";
 import { r as RouteManager } from "<internal:route.manager.d.ts>";
 import { r as RequestContextKey } from "<internal:request-context.d.ts>";
-import { At as ConfigurableModuleClassType, B as Reflector, tn as GuardPhase } from "<internal:index-factory.d.ts>";
-import { i as EnvFactory } from "<internal:binding.d.ts>";
 
 interface ThrottlerOptions {
 
@@ -1969,12 +1906,10 @@ interface ThrottlerModuleOptions {
 
   generateKey?: (context: ExecutionContext, tracker: string, throttlerName: string) => string;
 }
-
 declare const ConfigurableModuleClass: ConfigurableModuleClassType<ThrottlerModuleOptions, "forRoot", "create", {
   isGlobal?: boolean;
 }, never>;
 export declare class ThrottlerModule extends ConfigurableModuleClass {}
-
 export declare class ThrottlerGuard implements CanActivate {
   #private;
   private options;
@@ -1987,7 +1922,6 @@ export declare class ThrottlerGuard implements CanActivate {
   canActivate(context: ExecutionContext): Promise<boolean>;
   private tracker;
 }
-
 interface ThrottlerStorageOptions {
 
   maxKeys?: number;
@@ -2003,7 +1937,6 @@ export declare class ThrottlerStorage implements ThrottlerStore {
 export declare const Throttle: (overrides: Record<string, ThrottleConfig>) => (target: object, propertyKey?: string | symbol, descriptor?: PropertyDescriptor) => void;
 
 export declare const SkipThrottle: (skip?: Record<string, boolean>) => (target: object, propertyKey?: string | symbol, descriptor?: PropertyDescriptor) => void;
-
 export declare const THROTTLER_OPTIONS: InjectionToken<ThrottlerModuleOptions>;
 export declare const THROTTLER_STORAGE: InjectionToken<ThrottlerStore>;
 
@@ -2012,7 +1945,6 @@ export declare const RATE_LIMIT: RequestContextKey<Readonly<Record<string, RateL
 export declare const THROTTLE_METADATA = "vela:throttle";
 
 export declare const SKIP_THROTTLE_METADATA = "vela:skip-throttle";
-
 export type { RateLimitInfo, ThrottleConfig, ThrottlerModuleOptions, ThrottlerOptions, ThrottlerStorageOptions, ThrottlerStorageRecord, ThrottlerStore };
 ```
 
@@ -2024,9 +1956,8 @@ Declaration entry: `./dist/validation/index.d.ts`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { d as PipeTransform, t as ArgumentMetadata } from "<internal:types-http-hono.types.d.ts>";
 import { a as parseSchema, c as StandardJSONSchemaV1, d as isStandardSchema, f as standardJsonSchema, i as isValidationSchema, l as StandardSchemaV1, n as SchemaOutput, o as parseSchemaAsync, p as validateSchema, r as ValidationSchema, s as SchemaValidationError, t as SchemaInput, u as ValidationIssue } from "<internal:parse-schema.d.ts>";
-
+import { d as PipeTransform, t as ArgumentMetadata } from "<internal:types-unknown-2.d.ts>";
 interface DtoOptions {
 
   name?: string;
@@ -2042,7 +1973,6 @@ interface DtoDefinition<S extends StandardSchemaV1 = StandardSchemaV1> {
   toJSONSchema(direction?: 'input' | 'output'): unknown;
 }
 export declare function defineDto<S extends StandardSchemaV1>(schema: S, options?: DtoOptions): DtoDefinition<S>;
-
 export declare class ValidationPipe implements PipeTransform {
   #private;
   readonly parser?: ValidationSchema | undefined;
@@ -2051,7 +1981,6 @@ export declare class ValidationPipe implements PipeTransform {
   transformAsync(value: unknown, metadata: ArgumentMetadata): Promise<unknown>;
   transform(value: unknown, metadata: ArgumentMetadata): unknown;
 }
-
 export { type DtoDefinition, type DtoOptions, type SchemaInput, type SchemaOutput, SchemaValidationError, type StandardJSONSchemaV1, type StandardSchemaV1, type ValidationIssue, type ValidationSchema, isStandardSchema, isValidationSchema, parseSchema, parseSchemaAsync, standardJsonSchema, validateSchema };
 ```
 
@@ -2062,8 +1991,8 @@ Type conditions: `types`
 Declaration entry: `./dist/websocket/index.d.ts`
 
 ```ts
-import { A as WebSocketUpgradeAuthenticationContext, B as SyncDriver, C as ReservedWsEventHandler, D as WebSocketGatewayOptions, E as UpgradeAuthenticator, F as WsResponse, H as broadcastCommandFits, I as WsServer, L as InMemoryRoomRegistry, M as WsClient, N as WsExecutionContext, O as WebSocketPrincipal, P as WsMessage, R as MAX_WS_SYNC_ENVELOPE_OVERHEAD_BYTES, S as OnGatewayInit, T as SubscribeMessageMetadata, U as local, V as assertBroadcastCommandFits, W as webSocketSyncEnvelopeFits, _ as GatewayDelivery, b as OnGatewayConnection, f as WsArgumentsHost, g as GatewayBroadcastOperator, h as ForwardedWebSocketUpgrade, j as WebSocketUpgradeIdentity, k as WebSocketTransport, m as BroadcastOperator, p as BroadcastCommand, v as GatewayEventArgs, w as ReservedWsEventMetadata, x as OnGatewayDisconnect, y as GatewayServer, z as RoomRegistry } from "<internal:types-http-hono.types.d.ts>";
-import { $ as WebSocketModuleOptions, A as WebSocketTicketPrincipal, B as assertWebSocketRoomId, C as IssueWebSocketTicketOptions, D as WEBSOCKET_TICKET_PURPOSE, E as WEBSOCKET_TICKET_MAX_TTL_MS, F as DEFAULT_WS_MAX_FRAME_BYTES, G as resolveGatewayRoomParam, H as isWebSocketOriginAllowed, I as DEFAULT_WS_MAX_JOINED_ROOMS, J as WsDispatcher, K as resolveMaxFrameBytes, L as DEFAULT_WS_MAX_ROOM_ID_BYTES, M as issueWebSocketTicket, N as verifyAndConsumeWebSocketTicket, O as WebSocketTicketClaim, P as AuthenticatedWebSocketUpgrade, Q as WebSocketModule, R as WebSocketUpgradeGate, S as WsServerImpl, T as WEBSOCKET_TICKET_AUDIENCE, U as normalizeWebSocketUpgradeIdentity, V as createWebSocketUpgradeGate, W as resolveGatewayRoomId, X as readWsEntrypointMeta, Y as WsEntrypointMeta, Z as Gateways, _ as resolveWsArgs, a as WsMessageQueue, at as WebSocketServer, b as buildWsExecutionContext, c as WS_GATEWAY_METADATA, d as WS_ROOM_REGISTRY, et as ConnectedSocket, f as WS_SERVER, g as WsParamType, h as WS_TRANSPORT, i as readWebSocketEnvelope, it as WebSocketGateway, j as WebSocketTicketPrincipalType, k as WebSocketTicketNonceStore, l as WS_MODULE_OPTIONS, m as WS_SYNC_DRIVER, n as WebSocketSendPolicy, nt as ReservedWsEvent, o as trySendWebSocketFrame, p as WS_SUBSCRIBE_METADATA, q as webSocketFrameFits, r as WebSocketSendResult, rt as SubscribeMessage, s as RESERVED_WS_EVENT_PREFIX, t as WebSocketSendGate, tt as MessageBody, u as WS_RESERVED_METADATA, v as WsException, w as VerifyWebSocketTicketOptions, x as BroadcastOperatorImpl, y as toErrorFrame, z as WebSocketUpgradeGateway } from "<internal:index-websocket-websocket.decorators.d.ts>";
+import { A as WebSocketUpgradeAuthenticationContext, B as SyncDriver, C as ReservedWsEventHandler, D as WebSocketGatewayOptions, E as UpgradeAuthenticator, F as WsResponse, H as broadcastCommandFits, I as WsServer, L as InMemoryRoomRegistry, M as WsClient, N as WsExecutionContext, O as WebSocketPrincipal, P as WsMessage, R as MAX_WS_SYNC_ENVELOPE_OVERHEAD_BYTES, S as OnGatewayInit, T as SubscribeMessageMetadata, U as local, V as assertBroadcastCommandFits, W as webSocketSyncEnvelopeFits, _ as GatewayDelivery, b as OnGatewayConnection, f as WsArgumentsHost, g as GatewayBroadcastOperator, h as ForwardedWebSocketUpgrade, j as WebSocketUpgradeIdentity, k as WebSocketTransport, m as BroadcastOperator, p as BroadcastCommand, v as GatewayEventArgs, w as ReservedWsEventMetadata, x as OnGatewayDisconnect, y as GatewayServer, z as RoomRegistry } from "<internal:types-unknown-2.d.ts>";
+import { $ as WebSocketModuleOptions, A as WebSocketTicketPrincipal, B as assertWebSocketRoomId, C as IssueWebSocketTicketOptions, D as WEBSOCKET_TICKET_PURPOSE, E as WEBSOCKET_TICKET_MAX_TTL_MS, F as DEFAULT_WS_MAX_FRAME_BYTES, G as resolveGatewayRoomParam, H as isWebSocketOriginAllowed, I as DEFAULT_WS_MAX_JOINED_ROOMS, J as WsDispatcher, K as resolveMaxFrameBytes, L as DEFAULT_WS_MAX_ROOM_ID_BYTES, M as issueWebSocketTicket, N as verifyAndConsumeWebSocketTicket, O as WebSocketTicketClaim, P as AuthenticatedWebSocketUpgrade, Q as WebSocketModule, R as WebSocketUpgradeGate, S as WsServerImpl, T as WEBSOCKET_TICKET_AUDIENCE, U as normalizeWebSocketUpgradeIdentity, V as createWebSocketUpgradeGate, W as resolveGatewayRoomId, X as readWsEntrypointMeta, Y as WsEntrypointMeta, Z as Gateways, _ as resolveWsArgs, a as WsMessageQueue, at as WebSocketServer, b as buildWsExecutionContext, c as WS_GATEWAY_METADATA, d as WS_ROOM_REGISTRY, et as ConnectedSocket, f as WS_SERVER, g as WsParamType, h as WS_TRANSPORT, i as readWebSocketEnvelope, it as WebSocketGateway, j as WebSocketTicketPrincipalType, k as WebSocketTicketNonceStore, l as WS_MODULE_OPTIONS, m as WS_SYNC_DRIVER, n as WebSocketSendPolicy, nt as ReservedWsEvent, o as trySendWebSocketFrame, p as WS_SUBSCRIBE_METADATA, q as webSocketFrameFits, r as WebSocketSendResult, rt as SubscribeMessage, s as RESERVED_WS_EVENT_PREFIX, t as WebSocketSendGate, tt as MessageBody, u as WS_RESERVED_METADATA, v as WsException, w as VerifyWebSocketTicketOptions, x as BroadcastOperatorImpl, y as toErrorFrame, z as WebSocketUpgradeGateway } from "<internal:index-unknown-4.d.ts>";
 export { type AuthenticatedWebSocketUpgrade, type BroadcastCommand, type BroadcastOperator, BroadcastOperatorImpl, ConnectedSocket, DEFAULT_WS_MAX_FRAME_BYTES, DEFAULT_WS_MAX_JOINED_ROOMS, DEFAULT_WS_MAX_ROOM_ID_BYTES, type ForwardedWebSocketUpgrade, type GatewayBroadcastOperator, type GatewayDelivery, type GatewayEventArgs, type GatewayServer, Gateways, InMemoryRoomRegistry, type IssueWebSocketTicketOptions, MAX_WS_SYNC_ENVELOPE_OVERHEAD_BYTES, MessageBody, type OnGatewayConnection, type OnGatewayDisconnect, type OnGatewayInit, RESERVED_WS_EVENT_PREFIX, ReservedWsEvent, type ReservedWsEventHandler, type ReservedWsEventMetadata, type RoomRegistry, SubscribeMessage, type SubscribeMessageMetadata, type SyncDriver, type UpgradeAuthenticator, type VerifyWebSocketTicketOptions, WEBSOCKET_TICKET_AUDIENCE, WEBSOCKET_TICKET_MAX_TTL_MS, WEBSOCKET_TICKET_PURPOSE, WS_GATEWAY_METADATA, WS_MODULE_OPTIONS, WS_RESERVED_METADATA, WS_ROOM_REGISTRY, WS_SERVER, WS_SUBSCRIBE_METADATA, WS_SYNC_DRIVER, WS_TRANSPORT, WebSocketGateway, type WebSocketGatewayOptions, WebSocketModule, type WebSocketModuleOptions, type WebSocketPrincipal, WebSocketSendGate, type WebSocketSendPolicy, type WebSocketSendResult, WebSocketServer, type WebSocketTicketClaim, type WebSocketTicketNonceStore, type WebSocketTicketPrincipal, type WebSocketTicketPrincipalType, type WebSocketTransport, type WebSocketUpgradeAuthenticationContext, type WebSocketUpgradeGate, type WebSocketUpgradeGateway, type WebSocketUpgradeIdentity, type WsArgumentsHost, type WsClient, WsDispatcher, type WsEntrypointMeta, WsException, type WsExecutionContext, type WsMessage, WsMessageQueue, WsParamType, type WsResponse, type WsServer, WsServerImpl, assertBroadcastCommandFits, assertWebSocketRoomId, broadcastCommandFits, buildWsExecutionContext, createWebSocketUpgradeGate, isWebSocketOriginAllowed, issueWebSocketTicket, local, normalizeWebSocketUpgradeIdentity, readWebSocketEnvelope, readWsEntrypointMeta, resolveGatewayRoomId, resolveGatewayRoomParam, resolveMaxFrameBytes, resolveWsArgs, toErrorFrame, trySendWebSocketFrame, verifyAndConsumeWebSocketTicket, webSocketFrameFits, webSocketSyncEnvelopeFits };
 ```
 
@@ -2074,12 +2003,12 @@ Type conditions: `types`
 Declaration entry: `./dist/websocket-node/index.d.ts`
 
 ```ts
-import { B as SyncDriver, M as WsClient, z as RoomRegistry } from "<internal:types-http-hono.types.d.ts>";
-import { t as VelaApplication } from "<internal:application.d.ts>";
-import { X as LiveDriver } from "<internal:index-live-live.types.d.ts>";
-import "<internal:index-websocket-websocket.decorators.d.ts>";
+import { B as SyncDriver, M as WsClient, z as RoomRegistry } from "<internal:types-unknown-2.d.ts>";
 import { WebSocketSendPolicy, WebSocketSendResult } from "@velajs/live-protocol";
 import { UpgradeWebSocket, WSContext } from "hono/ws";
+import "<internal:index-unknown-4.d.ts>";
+import { t as VelaApplication } from "<internal:application.d.ts>";
+import { X as LiveDriver } from "<internal:index-unknown-3.d.ts>";
 
 export declare class NodeWsClient<TData extends Record<string, unknown> = Record<string, unknown>> implements WsClient<TData> {
   #private;
@@ -2121,7 +2050,6 @@ interface RedisSyncOptions {
 }
 
 export declare function redis(options: RedisSyncOptions): SyncDriver;
-
 interface RedisLiveOptions {
 
   pub: RedisPubSubClient;
@@ -2132,7 +2060,6 @@ interface RedisLiveOptions {
 }
 
 export declare function redisLive(options: RedisLiveOptions): LiveDriver;
-
 export type { RedisLiveOptions, RedisPubSubClient, RedisSyncOptions };
 ```
 
@@ -2141,15 +2068,14 @@ export type { RedisLiveOptions, RedisPubSubClient, RedisSyncOptions };
 ### `<internal:application.d.ts>`
 
 ```ts
-import { J as Container, Pt as VelaHono, a as ExecutionContext, nt as InferToken, vt as Token, yt as Type } from "<internal:types-http-hono.types.d.ts>";
-import { a as FilterType, c as InterceptorType, h as PipeType, i as DynamicModule, o as GuardType } from "<internal:types-http-version.d.ts>";
-import { r as ValidationSchema } from "<internal:parse-schema.d.ts>";
+import { J as Container, Pt as VelaHono, a as ExecutionContext, nt as InferToken, vt as Token, yt as Type } from "<internal:types-unknown-2.d.ts>";
+import { Context } from "hono";
 import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
 import { n as Entrypoint, r as EntrypointKind } from "<internal:entrypoint.types.d.ts>";
-import { C as CorsOptions, _ as RoutePathOptions, n as RouteDescription, r as RouteManager } from "<internal:route.manager.d.ts>";
-import { Context } from "hono";
+import { a as FilterType, c as InterceptorType, h as PipeType, i as DynamicModule, o as GuardType } from "<internal:types-unknown.d.ts>";
 import { ErrorBodyResult } from "@velajs/errors";
-
+import { C as CorsOptions, _ as RoutePathOptions, n as RouteDescription, r as RouteManager } from "<internal:route.manager.d.ts>";
+import { r as ValidationSchema } from "<internal:parse-schema.d.ts>";
 interface ModuleRefLookupOptions {
 
   readonly strict?: boolean;
@@ -2242,7 +2168,6 @@ interface ExceptionHandler {
 }
 
 declare const matchesAny: (matchers: ErrorMatcher[] | undefined, error: unknown) => boolean;
-
 interface OpenApiInfo {
   title: string;
   version: string;
@@ -2471,14 +2396,13 @@ declare class VelaApplication extends VelaApplicationContext {
 
   mountOpenApi(options: MountOpenApiOptions): this;
 }
-
 export { ModuleRefContext as A, matchesAny as C, getEntrypointKinds as D, EntrypointRegistry as E, registerEntrypointKind as O, ExceptionHandler as S, VelaApplicationContext as T, OpenApiUi as _, CreateOpenApiDocumentOptions as a, ErrorMatcher as b, MountOpenApiOptions as c, OpenApiModuleOptions as d, OpenApiOperation as f, OpenApiResponse as g, OpenApiRequestBody as h, ApiResponseOptions as i, ModuleRefLookupOptions as j, ModuleRef as k, OpenApiDocument as l, OpenApiPathItem as m, ApiDocMetadata as n, HttpVerb as o, OpenApiParameter as p, ApiResponseEntry as r, JsonSchema as s, VelaApplication as t, OpenApiInfo as u, OpenApiUiOptions as v, ApplicationContextLookupOptions as w, ErrorReportContext as x, RenderOpenApiUiOptions as y };
 ```
 
 ### `<internal:binding.d.ts>`
 
 ```ts
-import { J as Container, q as VelaEnv } from "<internal:types-http-hono.types.d.ts>";
+import { J as Container, q as VelaEnv } from "<internal:types-unknown-2.d.ts>";
 
 interface BindingRef {
   readonly binding: string;
@@ -2505,15 +2429,14 @@ declare function resolveBinding<T>(env: VelaEnv | undefined, ref: BindingRef, ki
 declare function defineBinding<T>(kind: BindingKind<T>): (ref: BindingRef) => Binding<T>;
 
 declare function readEnv(container: Container): VelaEnv;
-
 export { defineBinding as a, EnvFactory as i, BindingKind as n, readEnv as o, BindingRef as r, resolveBinding as s, Binding as t };
 ```
 
 ### `<internal:component.manager.d.ts>`
 
 ```ts
-import { J as Container, X as Constructor, Y as CheckedProviders, d as PipeTransform, i as ExceptionFilter, l as NestInterceptor, mt as ProviderDefinition, ot as InjectionToken, pt as Provider, q as VelaEnv, r as CanActivate, t as ArgumentMetadata, u as NestMiddleware, vt as Token, yt as Type } from "<internal:types-http-hono.types.d.ts>";
-import { a as FilterType, c as InterceptorType, d as ModuleMetadata, f as ModuleOptions, h as PipeType, l as MiddlewareType, n as ComponentType, o as GuardType, r as ComponentTypeMap } from "<internal:types-http-version.d.ts>";
+import { J as Container, X as Constructor, Y as CheckedProviders, d as PipeTransform, i as ExceptionFilter, l as NestInterceptor, mt as ProviderDefinition, ot as InjectionToken, pt as Provider, q as VelaEnv, r as CanActivate, t as ArgumentMetadata, u as NestMiddleware, vt as Token, yt as Type } from "<internal:types-unknown-2.d.ts>";
+import { a as FilterType, c as InterceptorType, d as ModuleMetadata, f as ModuleOptions, h as PipeType, l as MiddlewareType, n as ComponentType, o as GuardType, r as ComponentTypeMap } from "<internal:types-unknown.d.ts>";
 
 interface ConfigNamespace<TKey extends string = string, TConfig extends object = object> {
 
@@ -2589,6 +2512,7 @@ declare class ConfigStore {
 
   private ensureValidated;
 }
+declare const CONFIG_OPTIONS: InjectionToken<Record<string, unknown>>;
 
 declare function Global(): ClassDecorator;
 
@@ -2612,19 +2536,18 @@ declare class ComponentManager {
   static resolveFilters(items: FilterType[], container: Container): ExceptionFilter[];
   static executePipes(value: unknown, metadata: ArgumentMetadata, pipes: PipeTransform[]): Promise<unknown>;
 }
-
-export { getModuleMetadata as a, ConfigModuleOptions as c, ConfigSchema as d, AnyConfigNamespace as f, registerAs as g, ConfigType as h, ModuleDecoratorOptions as i, ConfigPath as l, ConfigShape as m, Global as n, isModule as o, ConfigNamespace as p, Module as r, ConfigStore as s, ComponentManager as t, ConfigPathValue as u };
+export { registerAs as _, getModuleMetadata as a, ConfigStore as c, ConfigPathValue as d, ConfigSchema as f, ConfigType as g, ConfigShape as h, ModuleDecoratorOptions as i, ConfigModuleOptions as l, ConfigNamespace as m, Global as n, isModule as o, AnyConfigNamespace as p, Module as r, CONFIG_OPTIONS as s, ComponentManager as t, ConfigPath as u };
 ```
 
 ### `<internal:decorators.d.ts>`
 
 ```ts
-import { a as ExecutionContext } from "<internal:types-http-hono.types.d.ts>";
-import { _ as ControllerOptions, h as PipeType, x as VersionValue } from "<internal:types-http-version.d.ts>";
-import { r as ValidationSchema } from "<internal:parse-schema.d.ts>";
-import { a as RouteHandlerResult, l as RouteResponseOptions, n as RouteBodyOptions } from "<internal:route-contract-http-route-contract.d.ts>";
-import { n as RouteContract } from "<internal:route-contract-contract-route-contract.d.ts>";
 import { RedirectStatusCode, StatusCode } from "hono/utils/http-status";
+import { _ as ControllerOptions, h as PipeType, x as VersionValue } from "<internal:types-unknown.d.ts>";
+import { n as RouteContract } from "<internal:route-contract-unknown-2.d.ts>";
+import { a as RouteHandlerResult, l as RouteResponseOptions, n as RouteBodyOptions } from "<internal:route-contract-unknown.d.ts>";
+import { a as ExecutionContext } from "<internal:types-unknown-2.d.ts>";
+import { r as ValidationSchema } from "<internal:parse-schema.d.ts>";
 
 declare function Controller(pathOrOptions?: string | ControllerOptions): ClassDecorator;
 
@@ -2695,15 +2618,14 @@ type ComposedDecorator = <T>(target: T, propertyKey?: string | symbol, descripto
 
 type ComposableDecorator = ClassDecorator | MethodDecorator | PropertyDecorator | ParameterDecorator | ((target: object, propertyKey: string | symbol, descriptor: TypedPropertyDescriptor<never>) => unknown);
 declare function applyDecorators(...decorators: ComposableDecorator[]): ComposedDecorator;
-
 export { createParamDecorator as A, Req as C, SchemaParamDecorator as D, RouteOptions as E, Version as O, Redirect as S, RouteMethodDecorator as T, Patch as _, Cookies as a, Query as b, Get as c, Headers as d, HttpCode as f, Param as g, Options as h, Cookie as i, applyDecorators as k, Head as l, Ip as m, Body as n, Ctx as o, HttpMethodDecorator as p, Controller as r, Delete as s, All as t, Header as u, Post as v, Res as w, RawBody as x, Put as y };
 ```
 
 ### `<internal:discovery.service.d.ts>`
 
 ```ts
-import { J as Container, Mt as Scope, vt as Token, yt as Type } from "<internal:types-http-hono.types.d.ts>";
-import "<internal:types-http-version.d.ts>";
+import { J as Container, Mt as Scope, vt as Token, yt as Type } from "<internal:types-unknown-2.d.ts>";
+import "<internal:types-unknown.d.ts>";
 
 interface DiscoverableDecorator<T> {
   (value: T): ClassDecorator & MethodDecorator;
@@ -2761,14 +2683,13 @@ declare class DiscoveryService {
   private buildEntries;
   private buildRegistration;
 }
-
 export { CreateDiscoverableDecoratorOptions as a, DiscoveryService as i, DiscoveredRegistration as n, DiscoverableDecorator as o, DiscoveryFilter as r, createDiscoverableDecorator as s, DiscoveredRegisteredMethodMeta as t };
 ```
 
 ### `<internal:entrypoint.types.d.ts>`
 
 ```ts
-import { vt as Token } from "<internal:types-http-hono.types.d.ts>";
+import { vt as Token } from "<internal:types-unknown-2.d.ts>";
 import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
 
 interface EntrypointKind {
@@ -2794,14 +2715,12 @@ interface ContributesEntrypoints {
   collectEntrypoints(discovery: DiscoveryService): Entrypoint[] | Promise<Entrypoint[]>;
 }
 declare function contributesEntrypoints(x: unknown): x is ContributesEntrypoints;
-
 export { contributesEntrypoints as i, Entrypoint as n, EntrypointKind as r, ContributesEntrypoints as t };
 ```
 
 ### `<internal:http-exception.d.ts>`
 
 ```ts
-
 type ExceptionResponse = string | Record<string, unknown>;
 
 interface HttpExceptionOptions {
@@ -2881,554 +2800,12 @@ declare class ServiceUnavailableException extends HttpException {
 declare class GatewayTimeoutException extends HttpException {
   constructor(message?: ExceptionResponse, options?: HttpExceptionOptions);
 }
-
 export { UnsupportedMediaTypeException as S, RequestTimeoutException as _, ForbiddenException as a, UnauthorizedException as b, HttpErrorResponse as c, InternalServerErrorException as d, MethodNotAllowedException as f, PayloadTooLargeException as g, NotImplementedException as h, ExceptionResponse as i, HttpException as l, NotFoundException as m, BadRequestException as n, GatewayTimeoutException as o, NotAcceptableException as p, ConflictException as r, GoneException as s, BadGatewayException as t, HttpExceptionOptions as u, ServiceUnavailableException as v, UnprocessableEntityException as x, TooManyRequestsException as y };
 ```
 
-### `<internal:index-factory.d.ts>`
+### `<internal:index-unknown-2.d.ts>`
 
 ```ts
-import "<internal:metadata.d.ts>";
-import { J as Container, X as Constructor, a as ExecutionContext, at as InjectableOptions, d as PipeTransform, et as FactoryInject, i as ExceptionFilter, l as NestInterceptor, mt as ProviderDefinition, o as HandlerFunction, ot as InjectionToken, pt as Provider, q as VelaEnv, r as CanActivate, rt as InferTokens, t as ArgumentMetadata, tt as ForwardRef, u as NestMiddleware, vt as Token, xt as TypedToken, yt as Type } from "<internal:types-http-hono.types.d.ts>";
-import { S as ExceptionHandler, T as VelaApplicationContext, t as VelaApplication, x as ErrorReportContext } from "<internal:application.d.ts>";
-import { a as FilterType, c as InterceptorType, h as PipeType, i as DynamicModule, l as MiddlewareType, n as ComponentType, o as GuardType, r as ComponentTypeMap, u as ModuleImport } from "<internal:types-http-version.d.ts>";
-import { c as StandardJSONSchemaV1, l as StandardSchemaV1, n as SchemaOutput, r as ValidationSchema, t as SchemaInput } from "<internal:parse-schema.d.ts>";
-import "<internal:route-contract-http-route-contract.d.ts>";
-import "<internal:route.manager.d.ts>";
-import { n as RequestContext, s as RuntimeAdapter, u as BootstrapOptions } from "<internal:request-context.d.ts>";
-import { E as RouteOptions, k as applyDecorators } from "<internal:decorators.d.ts>";
-import "<internal:url-generator.service.d.ts>";
-import { c as ConfigModuleOptions, f as AnyConfigNamespace, l as ConfigPath, s as ConfigStore, u as ConfigPathValue } from "<internal:component.manager.d.ts>";
-import { Context, MiddlewareHandler } from "hono";
-import { CORE_CATALOG, Catalog, Catalog as Catalog$1, ErrorBodyResult, ErrorBodyResult as ErrorBodyResult$1, ErrorCatalogEntry, VelaError, VelaErrorOptions, composeCatalogs, defineErrorCatalog, isVelaError, toErrorBody } from "@velajs/errors";
-
-interface VelaCreateOptions extends BootstrapOptions {
-
-  adapters?: RuntimeAdapter[];
-}
-
-type VelaApplicationContextOptions = Pick<BootstrapOptions, 'diagnostics' | 'env' | 'configureContainer'>;
-declare const VelaFactory: {
-
-  create(rootModule: Type | DynamicModule, options?: VelaCreateOptions): Promise<VelaApplication>;
-
-  createApplicationContext(rootModule: Type | DynamicModule, options?: VelaApplicationContextOptions): Promise<VelaApplicationContext>;
-};
-
-declare function Injectable(options?: InjectableOptions): ClassDecorator;
-declare function Optional(): ParameterDecorator;
-declare function Inject(token: Token | ForwardRef): ParameterDecorator;
-
-declare function mixin<T>(mixinClass: Type<T>): Type<T>;
-
-type GuardPhase = 'authenticate' | 'tenant' | 'authorize' | 'feature';
-
-type SkippableGuardPhase = Extract<GuardPhase, 'tenant' | 'authorize'>;
-
-declare function orderGuardsByPhase<T>(guards: readonly T[], skip?: ReadonlySet<GuardPhase>): T[];
-
-interface MessageEvent {
-
-  data: string | object;
-  id?: string;
-
-  type?: string;
-
-  retry?: number;
-}
-
-type SseResult = AsyncIterable<MessageEvent> | Iterable<MessageEvent> | Response;
-
-declare function Sse(path?: string, options?: Pick<RouteOptions, 'name'>): <Handler extends (...args: never[]) => SseResult | Promise<SseResult>>(target: object, propertyKey: string | symbol, descriptor: TypedPropertyDescriptor<Handler>) => void;
-
-declare function createLazyParamDecorator<TData = unknown>(factory: (data: TData, ctx: ExecutionContext) => unknown): (...args: undefined extends TData ? [data?: TData] : [data: TData]) => ParameterDecorator;
-
-interface ReadJsonBodyOptions {
-
-  maxBytes?: number;
-}
-
-declare function readJsonBody(c: Context, options?: ReadJsonBodyOptions): Promise<unknown>;
-
-declare class SignedUrlGuard implements CanActivate {
-  #private;
-  constructor(secretToken?: string, env?: VelaEnv);
-  canActivate(context: ExecutionContext): Promise<boolean>;
-}
-
-declare function SignedUrl(): ReturnType<typeof applyDecorators>;
-
-declare const URL_SIGNING_SECRET: InjectionToken<string>;
-
-declare function enableAmbientContainer(): MiddlewareHandler;
-
-declare function getCurrentContainer(): Container;
-
-declare function getCurrentRequestContext(): RequestContext;
-
-declare const LogLevel: {
-  readonly VERBOSE: 0;
-  readonly DEBUG: 1;
-  readonly LOG: 2;
-  readonly WARN: 3;
-  readonly ERROR: 4;
-  readonly SILENT: 5;
-};
-type LogLevel = (typeof LogLevel)[keyof typeof LogLevel];
-interface LoggerService {
-  log(message: unknown, ...optionalParams: unknown[]): void;
-  error(message: unknown, ...optionalParams: unknown[]): void;
-  warn(message: unknown, ...optionalParams: unknown[]): void;
-  debug?(message: unknown, ...optionalParams: unknown[]): void;
-  verbose?(message: unknown, ...optionalParams: unknown[]): void;
-}
-type ContextProvider = () => Record<string, unknown>;
-type LoggerLevelName = 'LOG' | 'ERROR' | 'WARN' | 'DEBUG' | 'VERBOSE';
-type Writer = (level: LoggerLevelName, line: string, ...rest: unknown[]) => void;
-declare class Logger implements LoggerService {
-  private level;
-  private context?;
-  private instanceContextProviders;
-  private instanceWriter?;
-
-  setLogLevel(level: LogLevel): this;
-
-  resetWriter(): this;
-  constructor(context?: string);
-  setContext(context: string): void;
-
-  addContextProvider(provider: ContextProvider): this;
-
-  setWriter(writer: Writer): this;
-
-  extend(namespace: string): Logger;
-  log(message: unknown, ...optionalParams: unknown[]): void;
-  error(message: unknown, ...optionalParams: unknown[]): void;
-  warn(message: unknown, ...optionalParams: unknown[]): void;
-  debug(message: unknown, ...optionalParams: unknown[]): void;
-  verbose(message: unknown, ...optionalParams: unknown[]): void;
-  private emit;
-  private formatMessage;
-  private collectContext;
-  private formatContextObj;
-}
-
-type ConfigurableModuleExtras = Record<string, unknown>;
-
-interface ModuleRegistrationOptions {
-
-  key?: string;
-
-  lazy?: boolean;
-}
-
-type ModuleFactoryOptions<Opts, S extends keyof Opts = never> = [S] extends [never] ? Opts : Opts extends unknown ? Omit<Opts, S> & Partial<Record<S, never>> : never;
-
-type ConfigurableModuleExtrasTransform<E extends ConfigurableModuleExtras> = (definition: DynamicModule, extras: E) => DynamicModule;
-
-type ConfigurableModuleOptionsFactory<Opts, MethodName extends string> = { [K in MethodName]: () => Opts | Promise<Opts>; };
-
-type ConfigurableModuleAsyncOptions<Opts, S extends keyof Opts = never, MethodName extends string = 'create', Inject extends readonly Token[] = readonly Token[]> = {
-  imports?: ModuleImport[];
-} & ModuleRegistrationOptions & Pick<Opts, S> & ConfigurableModuleAsyncFactory<ModuleFactoryOptions<Opts, S>, MethodName, Inject>;
-
-type ConfigurableModuleAsyncFactory<Opts, MethodName extends string, Inject extends readonly Token[] = readonly Token[]> = ({
-  useFactory: (...args: InferTokens<Inject>) => Opts | Promise<Opts>;
-  useClass?: never;
-  useExisting?: never;
-} & FactoryInject<Inject>) | {
-  useClass: Type<ConfigurableModuleOptionsFactory<Opts, MethodName>>;
-  useFactory?: never;
-  useExisting?: never;
-  inject?: never;
-} | {
-  useExisting: InjectionToken<ConfigurableModuleOptionsFactory<Opts, MethodName>> | Type<ConfigurableModuleOptionsFactory<Opts, MethodName>>;
-  useFactory?: never;
-  useClass?: never;
-  inject?: never;
-};
-interface ConfigurableModuleBuilderOptions<Opts = unknown> {
-
-  identity?: 'structural' | 'registration';
-
-  moduleName?: string;
-
-  optionsInjectionToken?: InjectionToken<Opts>;
-}
-
-type SyncOptionsArgs<Opts, Extras extends ConfigurableModuleExtras> = {} extends Opts ? [options?: Opts & Partial<Extras> & ModuleRegistrationOptions] : [options: Opts & Partial<Extras> & ModuleRegistrationOptions];
-
-type ConfigurableModuleClassType<Opts, MethodKey extends string, FactoryMethodKey extends string, Extras extends ConfigurableModuleExtras, S extends keyof Opts = never> = (new () => object) & Record<MethodKey, (...options: SyncOptionsArgs<Opts, Extras>) => DynamicModule> & Record<`${MethodKey}Async`, <const Inject extends readonly Token[]>(options: ConfigurableModuleAsyncOptions<Opts, S, FactoryMethodKey, Inject> & Partial<Extras>) => DynamicModule>;
-interface ConfigurableModuleHost<Opts, MethodKey extends string = 'forRoot', FactoryMethodKey extends string = 'create', Extras extends ConfigurableModuleExtras = {
-  isGlobal?: boolean;
-}, S extends keyof Opts = never> {
-
-  ConfigurableModuleClass: ConfigurableModuleClassType<Opts, MethodKey, FactoryMethodKey, Extras, S>;
-
-  MODULE_OPTIONS_TOKEN: InjectionToken<Opts>;
-
-  OPTIONS_TYPE: Opts & Partial<Extras> & ModuleRegistrationOptions;
-
-  ASYNC_OPTIONS_TYPE: ConfigurableModuleAsyncOptions<Opts, S, FactoryMethodKey> & Partial<Extras>;
-}
-
-declare const ConfigurableModuleClass$1: ConfigurableModuleClassType<ConfigModuleOptions, "forRoot", "create", {
-  isGlobal?: boolean;
-}, "load">;
-declare class ConfigModule extends ConfigurableModuleClass$1 {
-
-  static forRoot(options?: ConfigModuleOptions & {
-    isGlobal?: boolean;
-  } & ModuleRegistrationOptions): DynamicModule;
-
-  static forFeature(namespace: AnyConfigNamespace): DynamicModule;
-}
-
-type ServicePath<T> = [keyof T] extends [never] ? string : ConfigPath<T>;
-type ServiceValue<T, P extends string> = [keyof T] extends [never] ? unknown : ConfigPathValue<T, P>;
-
-type PresentValue<T, P extends string> = Exclude<ServiceValue<T, P>, undefined>;
-
-declare class ConfigService<T extends object = Record<string, unknown>> {
-  private readonly store;
-  constructor(store: ConfigStore);
-  get<P extends ServicePath<T>>(path: P): ServiceValue<T, P> | undefined;
-  get<P extends ServicePath<T>>(path: P, defaultValue: NoInfer<PresentValue<T, P>>): PresentValue<T, P>;
-  getOrThrow<P extends ServicePath<T>>(path: P): PresentValue<T, P>;
-
-  parse<R>(path: string, schema: {
-    parse(value: unknown): R;
-  }): R;
-  has(path: string): boolean;
-  getAll(): T;
-}
-
-declare const ROOT_MODULE: InjectionToken<DynamicModule | Type>;
-
-type ModuleEntryList = 'imports' | 'providers' | 'controllers' | 'exports';
-
-declare class UndefinedModuleError extends Error {
-  readonly moduleName: string;
-  readonly property: ModuleEntryList;
-  readonly index: number;
-  constructor(moduleName: string, property: ModuleEntryList, index: number, value: null | undefined);
-}
-
-interface GlobalComponentSlot {
-  guards?: GuardType[];
-  pipes?: PipeType[];
-  interceptors?: InterceptorType[];
-  filters?: FilterType[];
-  middleware?: MiddlewareType[];
-}
-
-interface ModuleContributions {
-
-  providers?: Provider[];
-  controllers?: Type[];
-  imports?: ModuleImport[];
-  exports?: Token[];
-
-  global?: GlobalComponentSlot;
-}
-interface ModuleSetupContext<Opts, S extends keyof Opts = never> {
-
-  readonly OPTIONS: InjectionToken<Opts>;
-
-  readonly options: Pick<Opts, S>;
-
-  readonly key: string;
-}
-interface DefineModuleSpec<Opts, S extends keyof Opts = never, Extras extends ConfigurableModuleExtras = {
-  isGlobal?: boolean;
-}, MethodKey extends string = 'forRoot', FactoryMethodKey extends string = 'create'> {
-
-  name: string;
-
-  optionsToken?: InjectionToken<Opts>;
-
-  structural?: readonly S[];
-
-  defaults?: Partial<Pick<Opts, S>>;
-
-  setup?: (ctx: ModuleSetupContext<Opts, S>) => ModuleContributions;
-
-  key?: (options: Pick<Opts, S>) => string;
-
-  identity?: 'structural' | 'registration';
-
-  extras?: Extras;
-
-  transform?: ConfigurableModuleExtrasTransform<Extras>;
-
-  methodName?: MethodKey;
-
-  factoryMethodName?: FactoryMethodKey;
-
-  lazy?: boolean;
-}
-
-declare function defineModule<Opts, S extends keyof Opts = never, Extras extends ConfigurableModuleExtras = {
-  isGlobal?: boolean;
-}, MethodKey extends string = 'forRoot', FactoryMethodKey extends string = 'create'>(spec: DefineModuleSpec<Opts, S, Extras, MethodKey, FactoryMethodKey>): ConfigurableModuleHost<Opts, MethodKey, FactoryMethodKey, Extras, S>;
-
-declare class ConfiguredModuleBuilder<Opts, MethodKey extends string, FactoryMethodKey extends string, Extras extends ConfigurableModuleExtras> {
-  private readonly spec;
-  constructor(spec: DefineModuleSpec<Opts, never, Extras, MethodKey, FactoryMethodKey>);
-  setExtras<NewExtras extends ConfigurableModuleExtras>(defaults: NewExtras, transform: ConfigurableModuleExtrasTransform<NewExtras>): ConfiguredModuleBuilder<Opts, MethodKey, FactoryMethodKey, NewExtras>;
-  setClassMethodName<NewMethodKey extends string>(name: NewMethodKey): ConfiguredModuleBuilder<Opts, NewMethodKey, FactoryMethodKey, Extras>;
-  setFactoryMethodName<NewFactoryMethodKey extends string>(name: NewFactoryMethodKey): ConfiguredModuleBuilder<Opts, MethodKey, NewFactoryMethodKey, Extras>;
-  build(): ConfigurableModuleHost<Opts, MethodKey, FactoryMethodKey, Extras>;
-}
-
-declare class ConfigurableModuleBuilder<Opts> extends ConfiguredModuleBuilder<Opts, 'register', 'create', {
-  isGlobal?: boolean;
-}> {
-  constructor(options?: ConfigurableModuleBuilderOptions<Opts>);
-}
-
-type LazyProviderSpec<T, Inject extends readonly Token[]> = {
-
-  provide: InjectionToken<() => T>;
-  useFactory: (...deps: InferTokens<Inject>) => NoInfer<T>;
-
-  memoize?: boolean;
-} & FactoryInject<Inject>;
-
-declare function lazyProvider<T, const Inject extends readonly Token[] = readonly Token[]>(spec: LazyProviderSpec<T, Inject>): ProviderDefinition;
-
-declare function sideEffectModule(owner: string | Type, contributions?: Omit<ModuleContributions, 'global'> & {
-  key?: string;
-}): DynamicModule;
-
-interface ExecutionLifetime {
-
-  readonly id: string;
-
-  readonly startedAt: number;
-
-  readonly signal: AbortSignal | undefined;
-  readonly active: boolean;
-
-  defer(work: () => unknown | Promise<unknown>): void;
-
-  waitUntil(work: Promise<unknown>): void;
-}
-declare const EXECUTION_LIFETIME: InjectionToken<ExecutionLifetime>;
-interface ExecutionScopeOptions {
-  readonly signal?: AbortSignal;
-}
-interface ExecutionScope {
-  readonly container: Container;
-  readonly lifetime: ExecutionLifetime;
-
-  finish(waitFor?: Promise<unknown>): Promise<void>;
-}
-
-declare function createExecutionScope(container: Container, options?: ExecutionScopeOptions): ExecutionScope;
-
-declare function getExecutionLifetime(container: Container): ExecutionLifetime | undefined;
-
-declare function finishExecutionScope(container: Container, waitFor?: Promise<unknown>): Promise<void>;
-
-declare function runInEntrypointScope<T>(container: Container, fn: (scope: Container, lifetime: ExecutionLifetime) => T | Promise<T>, options?: ExecutionScopeOptions): Promise<T>;
-
-interface PipelineRunOptions {
-  context: ExecutionContext;
-
-  guards: CanActivate[];
-  interceptors: NestInterceptor[];
-
-  resolveArgs: () => Promise<unknown[]>;
-
-  invoke: (args: unknown[]) => Promise<unknown>;
-
-  onGuardReject?: () => Error;
-}
-
-declare class PipelineRunner {
-  static run(options: PipelineRunOptions): Promise<unknown>;
-
-  static chainInterceptors(interceptors: NestInterceptor[], context: ExecutionContext, coreHandler: () => Promise<unknown>): Promise<unknown>;
-}
-
-interface ResolvedComponentMap {
-  guard: CanActivate;
-  pipe: PipeTransform;
-  interceptor: NestInterceptor;
-  filter: ExceptionFilter;
-  middleware: NestMiddleware;
-}
-
-type PipelineComponentEntry<T extends ComponentType> = ResolvedComponentMap[T] | TypedToken<ResolvedComponentMap[T]>;
-
-declare function resolvePipelineComponents<T extends ComponentType>(_type: T, entries: readonly PipelineComponentEntry<NoInfer<T>>[], container: Container, moduleId?: string): Promise<ResolvedComponentMap[T][]>;
-
-declare function getScopedComponents<T extends ComponentType>(type: T, targetClass: Constructor, methodName: string | symbol, container: Container, moduleId?: string): ComponentTypeMap[T][];
-
-declare function resolveScopedComponents<T extends ComponentType>(type: T, targetClass: Constructor, methodName: string | symbol, container: Container, moduleId?: string): ResolvedComponentMap[T][];
-
-declare function resolveScopedComponentsAsync<T extends ComponentType>(type: T, targetClass: Constructor, methodName: string | symbol, container: Container, moduleId?: string): Promise<ResolvedComponentMap[T][]>;
-
-declare function UseMiddleware(...middleware: ComponentTypeMap['middleware'][]): (target: object, propertyKey?: string | symbol) => void;
-declare function UseGuards(...guards: ComponentTypeMap['guard'][]): (target: object, propertyKey?: string | symbol) => void;
-declare function UsePipes(...pipes: ComponentTypeMap['pipe'][]): (target: object, propertyKey?: string | symbol) => void;
-declare function UseInterceptors(...interceptors: ComponentTypeMap['interceptor'][]): (target: object, propertyKey?: string | symbol) => void;
-declare function UseFilters(...filters: ComponentTypeMap['filter'][]): (target: object, propertyKey?: string | symbol) => void;
-declare function Catch(...exceptions: Type<Error>[]): ClassDecorator;
-declare function getCatchTypes(filter: unknown): Type<Error>[];
-declare function shouldFilterCatch(filter: unknown, exception: unknown): boolean;
-
-interface CreateDecoratorOptions<TParam = unknown, TTransformed = TParam> {
-
-  key?: string;
-
-  transform?: (value: TParam) => TTransformed;
-}
-interface ReflectableDecorator<TParam, TTransformed = TParam> {
-  (value: TParam): ClassDecorator & MethodDecorator;
-  readonly KEY: string;
-
-  readonly '~value'?: TTransformed;
-}
-
-type ReflectorTarget = Type | HandlerFunction;
-
-type ReflectorContext = Pick<ExecutionContext, 'getClass' | 'getHandlerName'>;
-type MetadataKey<T> = string | ReflectableDecorator<never, T>;
-
-declare function SetMetadata<V = unknown>(key: string, value: V): (target: object, propertyKey?: string | symbol, descriptor?: PropertyDescriptor) => void;
-
-declare class Reflector {
-
-  static createDecorator<TParam = unknown, TTransformed = TParam>(options?: CreateDecoratorOptions<TParam, TTransformed>): ReflectableDecorator<TParam, TTransformed>;
-
-  get<T = unknown>(key: MetadataKey<T>, target: ReflectorContext | ReflectorTarget): T | undefined;
-
-  getHandler<T = unknown>(key: MetadataKey<T>, context: ReflectorContext): T | undefined;
-
-  getClass<T = unknown>(key: MetadataKey<T>, context: Pick<ExecutionContext, 'getClass'>): T | undefined;
-
-  getAll<T = unknown>(key: MetadataKey<T>, targets: ReflectorContext | readonly ReflectorTarget[]): Array<T | undefined>;
-
-  getAllAndOverride<T = unknown>(key: MetadataKey<T>, targets: ReflectorContext | readonly ReflectorTarget[]): T | undefined;
-
-  getAllAndMerge<T = unknown>(key: MetadataKey<T>, targets: ReflectorContext | readonly ReflectorTarget[]): T | T[];
-}
-
-declare const APP_GUARD: InjectionToken<CanActivate>;
-
-declare const APP_PIPE: InjectionToken<PipeTransform<unknown, unknown>>;
-
-declare const APP_INTERCEPTOR: InjectionToken<NestInterceptor>;
-
-declare const APP_FILTER: InjectionToken<ExceptionFilter<unknown>>;
-
-declare const APP_MIDDLEWARE: InjectionToken<NestMiddleware>;
-
-declare const APP_EXCEPTION_HANDLER: InjectionToken<ExceptionHandler>;
-
-declare const ERROR_CATALOG: InjectionToken<Catalog<string>>;
-
-declare class ParseIntPipe implements PipeTransform<string, number> {
-  transform(value: string, metadata: ArgumentMetadata): number;
-}
-declare class ParseFloatPipe implements PipeTransform<string, number> {
-  transform(value: string, metadata: ArgumentMetadata): number;
-}
-declare class ParseBoolPipe implements PipeTransform<string, boolean> {
-  transform(value: string, metadata: ArgumentMetadata): boolean;
-}
-declare class DefaultValuePipe<T = unknown> implements PipeTransform<T | undefined, T> {
-  private readonly defaultValue;
-  constructor(defaultValue: T);
-  transform(value: T | undefined, _metadata: ArgumentMetadata): T;
-}
-declare class RequiredPipe implements PipeTransform {
-  transform(value: unknown, metadata: ArgumentMetadata): unknown;
-}
-interface ParseUUIDPipeOptions {
-  version?: '3' | '4' | '5';
-}
-declare class ParseUUIDPipe implements PipeTransform<string, string> {
-  private readonly options?;
-  constructor(options?: ParseUUIDPipeOptions | undefined);
-  transform(value: string, metadata: ArgumentMetadata): string;
-}
-declare class ParseEnumPipe<T extends Record<string, string | number>> implements PipeTransform<string, T[keyof T]> {
-  private readonly allowedValues;
-  private readonly valuesLabel;
-  constructor(enumType: T);
-  transform(value: string, metadata: ArgumentMetadata): T[keyof T];
-}
-interface ParseArrayPipeOptions {
-  separator?: string;
-  optional?: boolean;
-}
-declare class ParseArrayPipe implements PipeTransform {
-  private readonly options?;
-  constructor(options?: ParseArrayPipeOptions | undefined);
-  transform(value: unknown, metadata: ArgumentMetadata): unknown[];
-}
-
-interface ErrorsModuleOptions {
-
-  catalogs?: Catalog<string>[];
-
-  handler?: Type<ExceptionHandler> | ExceptionHandler;
-}
-declare const ConfigurableModuleClass: ConfigurableModuleClassType<ErrorsModuleOptions, "forRoot", "create", {
-  isGlobal?: boolean;
-}, "handler">;
-
-declare class ErrorsModule extends ConfigurableModuleClass {}
-
-interface ErrorReporter {
-  catalog: Catalog<string>;
-  report(error: unknown, ctx: ErrorReportContext): void;
-  render(error: unknown, executionCtx: unknown): Response | ErrorBodyResult | undefined;
-}
-
-declare const resolveErrorReporter: (container: Container) => ErrorReporter;
-
-interface RenderedHttpError {
-  readonly status: number;
-  readonly body: unknown;
-
-  readonly redacted: boolean;
-}
-interface RenderHttpErrorOptions {
-
-  catalog?: Catalog<string>;
-
-  redactServerBodies?: boolean;
-}
-
-declare function getErrorStatus(error: unknown): number;
-
-declare function renderHttpError(error: unknown, options?: RenderHttpErrorOptions): RenderedHttpError;
-
-interface SerializerDefinition<Input, Wire, Output extends ValidationSchema> extends StandardSchemaV1<Input, Wire> {
-  readonly '~standard': StandardSchemaV1.Props<Input, Wire> & StandardJSONSchemaV1.Props<Input, Wire>;
-
-  readonly output: Output;
-  parse(value: unknown): Promise<Wire>;
-  serialize(value: Input): Promise<Wire>;
-}
-
-declare function defineSerializer<Input extends ValidationSchema, Output extends ValidationSchema>(options: {
-  input: Input;
-  output: Output;
-  project: (value: NoInfer<SchemaOutput<Input>>) => NoInfer<SchemaInput<Output>> | PromiseLike<NoInfer<SchemaInput<Output>>>;
-}): SerializerDefinition<SchemaInput<Input>, SchemaOutput<Output>, Output>;
-
-export { ResolvedComponentMap as $, Sse as $t, RequiredPipe as A, ConfigurableModuleClassType as At, Reflector as B, LoggerLevelName as Bt, ParseArrayPipeOptions as C, ModuleEntryList as Ct, ParseIntPipe as D, ConfigModule as Dt, ParseFloatPipe as E, ConfigService as Et, APP_MIDDLEWARE as F, ModuleFactoryOptions as Ft, UseFilters as G, getCurrentRequestContext as Gt, ReflectorTarget as H, Writer as Ht, APP_PIPE as I, ModuleRegistrationOptions as It, UseMiddleware as J, SignedUrlGuard as Jt, UseGuards as K, URL_SIGNING_SECRET as Kt, ERROR_CATALOG as L, ContextProvider as Lt, APP_FILTER as M, ConfigurableModuleExtrasTransform as Mt, APP_GUARD as N, ConfigurableModuleHost as Nt, ParseUUIDPipe as O, ConfigurableModuleAsyncOptions as Ot, APP_INTERCEPTOR as P, ConfigurableModuleOptionsFactory as Pt, PipelineComponentEntry as Q, MessageEvent as Qt, CreateDecoratorOptions as R, LogLevel as Rt, ParseArrayPipe as S, defineModule as St, ParseEnumPipe as T, ROOT_MODULE as Tt, SetMetadata as U, enableAmbientContainer as Ut, ReflectorContext as V, LoggerService as Vt, Catch as W, getCurrentContainer as Wt, getCatchTypes as X, readJsonBody as Xt, UsePipes as Y, ReadJsonBodyOptions as Yt, shouldFilterCatch as Z, createLazyParamDecorator as Zt, ErrorReporter as _, ConfigurableModuleBuilder as _t, VelaError as a, Inject as an, PipelineRunner as at, ErrorsModuleOptions as b, ModuleContributions as bt, defineErrorCatalog as c, VelaApplicationContextOptions as cn, ExecutionScope as ct, SerializerDefinition as d, finishExecutionScope as dt, SseResult as en, getScopedComponents as et, defineSerializer as f, getExecutionLifetime as ft, renderHttpError as g, sideEffectModule as gt, getErrorStatus as h, lazyProvider as ht, ErrorCatalogEntry as i, mixin as in, PipelineRunOptions as it, APP_EXCEPTION_HANDLER as j, ConfigurableModuleExtras as jt, ParseUUIDPipeOptions as k, ConfigurableModuleBuilderOptions as kt, isVelaError as l, VelaCreateOptions as ln, ExecutionScopeOptions as lt, RenderedHttpError as m, LazyProviderSpec as mt, Catalog$1 as n, SkippableGuardPhase as nn, resolveScopedComponents as nt, VelaErrorOptions as o, Injectable as on, EXECUTION_LIFETIME as ot, RenderHttpErrorOptions as p, runInEntrypointScope as pt, UseInterceptors as q, SignedUrl as qt, ErrorBodyResult$1 as r, orderGuardsByPhase as rn, resolveScopedComponentsAsync as rt, composeCatalogs as s, Optional as sn, ExecutionLifetime as st, CORE_CATALOG as t, GuardPhase as tn, resolvePipelineComponents as tt, toErrorBody as u, VelaFactory as un, createExecutionScope as ut, resolveErrorReporter as v, DefineModuleSpec as vt, ParseBoolPipe as w, UndefinedModuleError as wt, DefaultValuePipe as x, ModuleSetupContext as xt, ErrorsModule as y, GlobalComponentSlot as yt, ReflectableDecorator as z, Logger as zt };
-```
-
-### `<internal:index-lifecycle-index.d.ts>`
-
-```ts
-
 interface OnModuleInit {
   onModuleInit(): void | Promise<void>;
 }
@@ -3444,21 +2821,20 @@ interface OnApplicationShutdown {
 interface BeforeApplicationShutdown {
   beforeApplicationShutdown(signal?: string): void | Promise<void>;
 }
-
 export { OnModuleInit as a, OnModuleDestroy as i, OnApplicationBootstrap as n, OnApplicationShutdown as r, BeforeApplicationShutdown as t };
 ```
 
-### `<internal:index-live-live.types.d.ts>`
+### `<internal:index-unknown-3.d.ts>`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { C as ReservedWsEventHandler, J as Container, M as WsClient, N as WsExecutionContext, P as WsMessage, a as ExecutionContext, ot as InjectionToken } from "<internal:types-http-hono.types.d.ts>";
-import { i as DynamicModule } from "<internal:types-http-version.d.ts>";
+import { Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
+import { i as DynamicModule } from "<internal:types-unknown.d.ts>";
+import { C as ReservedWsEventHandler, J as Container, M as WsClient, N as WsExecutionContext, P as WsMessage, a as ExecutionContext, ot as InjectionToken } from "<internal:types-unknown-2.d.ts>";
+import { COMMIT_CURSOR_HEADER, COMMIT_EPOCH_HEADER, ClientLiveFrame, DEFAULT_KEY_FIELD, LIVE_ERROR_CODES, LIVE_EVENT, LIVE_PROTOCOL, LiveFrame, LiveQueryDefinition, LiveQueryDefinition as LiveQueryDefinition$1, RowOp, ServerLiveFrame, ServerLiveFrame as ServerLiveFrame$1, applyListDelta, defineLiveQuery, encodeListDelta, encodeLiveEnvelope, encodeLiveFrame, isClientLiveFrame, isServerLiveFrame, readLiveEnvelope } from "@velajs/live-protocol";
 import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
 import { n as Entrypoint, t as ContributesEntrypoints } from "<internal:entrypoint.types.d.ts>";
-import { At as ConfigurableModuleClassType } from "<internal:index-factory.d.ts>";
-import { n as OnApplicationBootstrap } from "<internal:index-lifecycle-index.d.ts>";
-import { COMMIT_CURSOR_HEADER, COMMIT_EPOCH_HEADER, ClientLiveFrame, DEFAULT_KEY_FIELD, LIVE_ERROR_CODES, LIVE_EVENT, LIVE_PROTOCOL, LiveFrame, LiveQueryDefinition, LiveQueryDefinition as LiveQueryDefinition$1, RowOp, ServerLiveFrame, ServerLiveFrame as ServerLiveFrame$1, applyListDelta, defineLiveQuery, encodeListDelta, encodeLiveEnvelope, encodeLiveFrame, isClientLiveFrame, isServerLiveFrame, readLiveEnvelope } from "@velajs/live-protocol";
+import { n as OnApplicationBootstrap } from "<internal:index-unknown-2.d.ts>";
 
 interface LiveIdentity {
   [key: string]: unknown;
@@ -3487,7 +2863,7 @@ interface LiveQueryMetadata {
 
   name: string;
   methodName: string | symbol;
-  definition: LiveQueryDefinition;
+  definition: LiveQueryDefinition$1;
   key?: string;
   prepare(input: unknown): PreparedLiveQuery;
 }
@@ -3622,7 +2998,7 @@ declare class LiveModule extends ConfigurableModuleClass {
 
 declare function LiveResolver(): ClassDecorator;
 
-declare function LiveQuery<Name extends string, Args, Result>(definition: LiveQueryDefinition<Name, Args, Result>, options: LiveQueryOptions<NoInfer<Args>>): <Handler extends (args: Args, context: LiveQueryContext) => Result | Promise<Result>>(target: object, propertyKey: string | symbol, descriptor: TypedPropertyDescriptor<Handler>) => void;
+declare function LiveQuery<Name extends string, Args, Result>(definition: LiveQueryDefinition$1<Name, Args, Result>, options: LiveQueryOptions<NoInfer<Args>>): <Handler extends (args: Args, context: LiveQueryContext) => Result | Promise<Result>>(target: object, propertyKey: string | symbol, descriptor: TypedPropertyDescriptor<Handler>) => void;
 
 declare function getLiveQueries(resolverClass: object): LiveQueryMetadata[];
 
@@ -3764,8 +3140,7 @@ declare class InMemoryCursorLog implements CursorLog {
   evaluateResume(sinceCursor: number, sinceEpoch: string, subscriptionTags: string[]): ResumeVerdict;
 }
 
-declare function encodeSubscriptionUpdate(record: SubscriptionRecord, json: string, result: unknown, stamp: CommitStamp, initial: boolean): ServerLiveFrame;
-
+declare function encodeSubscriptionUpdate(record: SubscriptionRecord, json: string, result: unknown, stamp: CommitStamp, initial: boolean): ServerLiveFrame$1;
 declare const LIVE_RESOLVER_METADATA = "vela:live:resolver";
 
 declare const LIVE_DRIVER: InjectionToken<LiveDriver>;
@@ -3774,24 +3149,23 @@ declare const LIVE_CURSOR_LOG: InjectionToken<CursorLog>;
 
 declare const LIVE_PLATFORM: InjectionToken<LivePlatform>;
 declare const LIVE_MODULE_OPTIONS: InjectionToken<LiveModuleOptions>;
-
-export { LiveInspection as $, LiveInvalidatesTags as A, PresenceService as B, LIVE_PLATFORM as C, LiveInspector as D, InMemoryCursorLog as E, LiveEngine as F, LiveModule as G, LiveQuery as H, readPersistedLiveSubscriptions as I, InvalidationCommand as J, CommitStamp as K, PRESENCE_ROSTER_QUERY as L, localLive as M, stampCommitHeaders as N, LiveInvalidates as O, LIVE_SUBS_DATA_KEY as P, LiveIdentity as Q, PresenceMember as R, LIVE_MODULE_OPTIONS as S, encodeSubscriptionUpdate as T, LiveResolver as U, presenceTag as V, getLiveQueries as W, LiveDriver as X, LiveDeliveryAuthorizationContext as Y, LiveEntrypointMeta as Z, isClientLiveFrame as _, LIVE_ERROR_CODES as a, LiveQueryMetadata as at, LIVE_CURSOR_LOG as b, LiveFrame as c, PreparedLiveQuery as ct, ServerLiveFrame$1 as d, LiveInvalidationSink as et, applyListDelta as f, encodeLiveFrame as g, encodeLiveEnvelope as h, DEFAULT_KEY_FIELD as i, LiveQueryContext as it, LiveInvalidation as j, LiveInvalidatesOptions as k, LiveQueryDefinition$1 as l, ResumeVerdict as lt, encodeListDelta as m, COMMIT_EPOCH_HEADER as n, LivePlatform as nt, LIVE_EVENT as o, LiveQueryOptions as ot, defineLiveQuery as p, CursorLog as q, ClientLiveFrame as r, LivePresenceOptions as rt, LIVE_PROTOCOL as s, LiveResolverMetadata as st, COMMIT_CURSOR_HEADER as t, LiveModuleOptions as tt, RowOp as u, SubscriptionRecord as ut, isServerLiveFrame as v, LIVE_RESOLVER_METADATA as w, LIVE_DRIVER as x, readLiveEnvelope as y, PresenceResolver as z };
+export { LiveInspection as $, LiveInvalidatesTags as A, PresenceService as B, LIVE_PLATFORM as C, LiveInspector as D, InMemoryCursorLog as E, LiveEngine as F, LiveModule as G, LiveQuery as H, readPersistedLiveSubscriptions as I, InvalidationCommand as J, CommitStamp as K, PRESENCE_ROSTER_QUERY as L, localLive as M, stampCommitHeaders as N, LiveInvalidates as O, LIVE_SUBS_DATA_KEY as P, LiveIdentity as Q, PresenceMember as R, LIVE_MODULE_OPTIONS as S, encodeSubscriptionUpdate as T, LiveResolver as U, presenceTag as V, getLiveQueries as W, LiveDriver as X, LiveDeliveryAuthorizationContext as Y, LiveEntrypointMeta as Z, isClientLiveFrame as _, LIVE_ERROR_CODES as a, LiveQueryMetadata as at, LIVE_CURSOR_LOG as b, LiveFrame as c, PreparedLiveQuery as ct, ServerLiveFrame as d, LiveInvalidationSink as et, applyListDelta as f, encodeLiveFrame as g, encodeLiveEnvelope as h, DEFAULT_KEY_FIELD as i, LiveQueryContext as it, LiveInvalidation as j, LiveInvalidatesOptions as k, LiveQueryDefinition as l, ResumeVerdict as lt, encodeListDelta as m, COMMIT_EPOCH_HEADER as n, LivePlatform as nt, LIVE_EVENT as o, LiveQueryOptions as ot, defineLiveQuery as p, CursorLog as q, ClientLiveFrame as r, LivePresenceOptions as rt, LIVE_PROTOCOL as s, LiveResolverMetadata as st, COMMIT_CURSOR_HEADER as t, LiveModuleOptions as tt, RowOp as u, SubscriptionRecord as ut, isServerLiveFrame as v, LIVE_RESOLVER_METADATA as w, LIVE_DRIVER as x, readLiveEnvelope as y, PresenceResolver as z };
 ```
 
-### `<internal:index-websocket-websocket.decorators.d.ts>`
+### `<internal:index-unknown-4.d.ts>`
 
 ```ts
 import "<internal:metadata.d.ts>";
-import { B as SyncDriver, D as WebSocketGatewayOptions, I as WsServer, J as Container, M as WsClient, N as WsExecutionContext, d as PipeTransform, j as WebSocketUpgradeIdentity, k as WebSocketTransport, m as BroadcastOperator, ot as InjectionToken, y as GatewayServer, yt as Type, z as RoomRegistry } from "<internal:types-http-hono.types.d.ts>";
-import { i as DynamicModule, m as ParameterMetadata } from "<internal:types-http-version.d.ts>";
+import { B as SyncDriver, D as WebSocketGatewayOptions, I as WsServer, J as Container, M as WsClient, N as WsExecutionContext, d as PipeTransform, j as WebSocketUpgradeIdentity, k as WebSocketTransport, m as BroadcastOperator, ot as InjectionToken, y as GatewayServer, yt as Type, z as RoomRegistry } from "<internal:types-unknown-2.d.ts>";
+import { Mt as ConfigurableModuleClassType } from "<internal:index-unknown.d.ts>";
+import { i as DynamicModule, m as ParameterMetadata } from "<internal:types-unknown.d.ts>";
 import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
 import { n as Entrypoint, t as ContributesEntrypoints } from "<internal:entrypoint.types.d.ts>";
 import { r as RouteManager } from "<internal:route.manager.d.ts>";
-import { a as NonceStore } from "<internal:types-http-route-map.d.ts>";
-import { At as ConfigurableModuleClassType } from "<internal:index-factory.d.ts>";
-import { a as OnModuleInit, n as OnApplicationBootstrap } from "<internal:index-lifecycle-index.d.ts>";
-import { WebSocketSendGate, WebSocketSendPolicy as WebSocketSendPolicy$1, WebSocketSendResult, WebSocketSendResult as WebSocketSendResult$1, readWebSocketEnvelope } from "@velajs/live-protocol";
+import { a as OnModuleInit, n as OnApplicationBootstrap } from "<internal:index-unknown-2.d.ts>";
+import { a as NonceStore } from "<internal:types-unknown-3.d.ts>";
 import { Catalog } from "@velajs/errors";
+import { WebSocketSendGate, WebSocketSendPolicy, WebSocketSendResult, WebSocketSendResult as WebSocketSendResult$1, readWebSocketEnvelope } from "@velajs/live-protocol";
 
 declare function WebSocketGateway(options?: WebSocketGatewayOptions): ClassDecorator;
 
@@ -3804,7 +3178,6 @@ declare const MessageBody: () => ParameterDecorator;
 declare const ConnectedSocket: () => ParameterDecorator;
 
 declare function WebSocketServer(): ParameterDecorator;
-
 interface WebSocketModuleOptions {
 
   sync?: SyncDriver | (() => SyncDriver | Promise<SyncDriver>);
@@ -4022,7 +3395,6 @@ declare function toErrorFrame(error: unknown, catalog?: Catalog<string>): {
 };
 
 declare function resolveWsArgs(paramMeta: ParameterMetadata[], client: WsClient, data: unknown, pipes: PipeTransform[], paramTypes?: unknown[]): Promise<unknown[]>;
-
 declare const WS_GATEWAY_METADATA = "vela:ws-gateway";
 declare const WS_SUBSCRIBE_METADATA = "vela:ws-subscribe";
 declare const WS_RESERVED_METADATA = "vela:ws-reserved";
@@ -4044,7 +3416,7 @@ declare const WS_ROOM_REGISTRY: InjectionToken<RoomRegistry>;
 declare const WS_TRANSPORT: InjectionToken<WebSocketTransport>;
 declare const WS_MODULE_OPTIONS: InjectionToken<WebSocketModuleOptions>;
 
-declare function trySendWebSocketFrame(client: WsClient, payload: string): WebSocketSendResult;
+declare function trySendWebSocketFrame(client: WsClient, payload: string): WebSocketSendResult$1;
 
 declare class WsMessageQueue {
   #private;
@@ -4052,15 +3424,547 @@ declare class WsMessageQueue {
   stop(): void;
   run(frame: string | ArrayBuffer, work: () => Promise<void>): Promise<void>;
 }
+export { WebSocketModuleOptions as $, WebSocketTicketPrincipal as A, assertWebSocketRoomId as B, IssueWebSocketTicketOptions as C, WEBSOCKET_TICKET_PURPOSE as D, WEBSOCKET_TICKET_MAX_TTL_MS as E, DEFAULT_WS_MAX_FRAME_BYTES as F, resolveGatewayRoomParam as G, isWebSocketOriginAllowed as H, DEFAULT_WS_MAX_JOINED_ROOMS as I, WsDispatcher as J, resolveMaxFrameBytes as K, DEFAULT_WS_MAX_ROOM_ID_BYTES as L, issueWebSocketTicket as M, verifyAndConsumeWebSocketTicket as N, WebSocketTicketClaim as O, AuthenticatedWebSocketUpgrade as P, WebSocketModule as Q, WebSocketUpgradeGate as R, WsServerImpl as S, WEBSOCKET_TICKET_AUDIENCE as T, normalizeWebSocketUpgradeIdentity as U, createWebSocketUpgradeGate as V, resolveGatewayRoomId as W, readWsEntrypointMeta as X, WsEntrypointMeta as Y, Gateways as Z, resolveWsArgs as _, WsMessageQueue as a, WebSocketServer as at, buildWsExecutionContext as b, WS_GATEWAY_METADATA as c, WS_ROOM_REGISTRY as d, ConnectedSocket as et, WS_SERVER as f, WsParamType as g, WS_TRANSPORT as h, readWebSocketEnvelope as i, WebSocketGateway as it, WebSocketTicketPrincipalType as j, WebSocketTicketNonceStore as k, WS_MODULE_OPTIONS as l, WS_SYNC_DRIVER as m, WebSocketSendPolicy as n, ReservedWsEvent as nt, trySendWebSocketFrame as o, WS_SUBSCRIBE_METADATA as p, webSocketFrameFits as q, WebSocketSendResult as r, SubscribeMessage as rt, RESERVED_WS_EVENT_PREFIX as s, WebSocketSendGate as t, MessageBody as tt, WS_RESERVED_METADATA as u, WsException as v, VerifyWebSocketTicketOptions as w, BroadcastOperatorImpl as x, toErrorFrame as y, WebSocketUpgradeGateway as z };
+```
 
-export { WebSocketModuleOptions as $, WebSocketTicketPrincipal as A, assertWebSocketRoomId as B, IssueWebSocketTicketOptions as C, WEBSOCKET_TICKET_PURPOSE as D, WEBSOCKET_TICKET_MAX_TTL_MS as E, DEFAULT_WS_MAX_FRAME_BYTES as F, resolveGatewayRoomParam as G, isWebSocketOriginAllowed as H, DEFAULT_WS_MAX_JOINED_ROOMS as I, WsDispatcher as J, resolveMaxFrameBytes as K, DEFAULT_WS_MAX_ROOM_ID_BYTES as L, issueWebSocketTicket as M, verifyAndConsumeWebSocketTicket as N, WebSocketTicketClaim as O, AuthenticatedWebSocketUpgrade as P, WebSocketModule as Q, WebSocketUpgradeGate as R, WsServerImpl as S, WEBSOCKET_TICKET_AUDIENCE as T, normalizeWebSocketUpgradeIdentity as U, createWebSocketUpgradeGate as V, resolveGatewayRoomId as W, readWsEntrypointMeta as X, WsEntrypointMeta as Y, Gateways as Z, resolveWsArgs as _, WsMessageQueue as a, WebSocketServer as at, buildWsExecutionContext as b, WS_GATEWAY_METADATA as c, WS_ROOM_REGISTRY as d, ConnectedSocket as et, WS_SERVER as f, WsParamType as g, WS_TRANSPORT as h, readWebSocketEnvelope as i, WebSocketGateway as it, WebSocketTicketPrincipalType as j, WebSocketTicketNonceStore as k, WS_MODULE_OPTIONS as l, WS_SYNC_DRIVER as m, WebSocketSendPolicy$1 as n, ReservedWsEvent as nt, trySendWebSocketFrame as o, WS_SUBSCRIBE_METADATA as p, webSocketFrameFits as q, WebSocketSendResult$1 as r, SubscribeMessage as rt, RESERVED_WS_EVENT_PREFIX as s, WebSocketSendGate as t, MessageBody as tt, WS_RESERVED_METADATA as u, WsException as v, VerifyWebSocketTicketOptions as w, BroadcastOperatorImpl as x, toErrorFrame as y, WebSocketUpgradeGateway as z };
+### `<internal:index-unknown.d.ts>`
+
+```ts
+import "<internal:metadata.d.ts>";
+import { S as ExceptionHandler, T as VelaApplicationContext, t as VelaApplication, x as ErrorReportContext } from "<internal:application.d.ts>";
+import { J as Container, X as Constructor, a as ExecutionContext, at as InjectableOptions, d as PipeTransform, et as FactoryInject, i as ExceptionFilter, l as NestInterceptor, mt as ProviderDefinition, o as HandlerFunction, ot as InjectionToken, pt as Provider, q as VelaEnv, r as CanActivate, rt as InferTokens, t as ArgumentMetadata, tt as ForwardRef, u as NestMiddleware, vt as Token, xt as TypedToken, yt as Type } from "<internal:types-unknown-2.d.ts>";
+import { a as FilterType, c as InterceptorType, h as PipeType, i as DynamicModule, l as MiddlewareType, n as ComponentType, o as GuardType, r as ComponentTypeMap, u as ModuleImport } from "<internal:types-unknown.d.ts>";
+import { n as RequestContext, s as RuntimeAdapter, u as BootstrapOptions } from "<internal:request-context.d.ts>";
+import "<internal:route.manager.d.ts>";
+import { E as RouteOptions, k as applyDecorators } from "<internal:decorators.d.ts>";
+import "<internal:route-contract-unknown.d.ts>";
+import { Context, MiddlewareHandler } from "hono";
+import "<internal:url-generator.service.d.ts>";
+import "<internal:types-unknown-3.d.ts>";
+import { c as ConfigStore, d as ConfigPathValue, l as ConfigModuleOptions, p as AnyConfigNamespace, u as ConfigPath } from "<internal:component.manager.d.ts>";
+import { CORE_CATALOG, Catalog, Catalog as Catalog$1, ErrorBodyResult, ErrorBodyResult as ErrorBodyResult$1, ErrorCatalogEntry, VelaError, VelaErrorOptions, composeCatalogs, defineErrorCatalog, isVelaError, toErrorBody } from "@velajs/errors";
+import "<internal:http-exception.d.ts>";
+import "<internal:index-unknown-2.d.ts>";
+import { c as StandardJSONSchemaV1, l as StandardSchemaV1, n as SchemaOutput, r as ValidationSchema, t as SchemaInput } from "<internal:parse-schema.d.ts>";
+interface VelaCreateOptions extends BootstrapOptions {
+
+  adapters?: RuntimeAdapter[];
+}
+
+type VelaApplicationContextOptions = Pick<BootstrapOptions, 'diagnostics' | 'env' | 'configureContainer'>;
+declare const VelaFactory: {
+
+  create(rootModule: Type | DynamicModule, options?: VelaCreateOptions): Promise<VelaApplication>;
+
+  createApplicationContext(rootModule: Type | DynamicModule, options?: VelaApplicationContextOptions): Promise<VelaApplicationContext>;
+};
+declare function Injectable(options?: InjectableOptions): ClassDecorator;
+declare function Optional(): ParameterDecorator;
+declare function Inject(token: Token | ForwardRef): ParameterDecorator;
+
+declare function mixin<T>(mixinClass: Type<T>): Type<T>;
+
+type GuardPhase = 'authenticate' | 'tenant' | 'authorize' | 'feature';
+
+type SkippableGuardPhase = Extract<GuardPhase, 'tenant' | 'authorize'>;
+
+declare function orderGuardsByPhase<T>(guards: readonly T[], skip?: ReadonlySet<GuardPhase>): T[];
+
+interface MessageEvent {
+
+  data: string | object;
+  id?: string;
+
+  type?: string;
+
+  retry?: number;
+}
+
+type SseResult = AsyncIterable<MessageEvent> | Iterable<MessageEvent> | Response;
+
+declare function Sse(path?: string, options?: Pick<RouteOptions, 'name'>): <Handler extends (...args: never[]) => SseResult | Promise<SseResult>>(target: object, propertyKey: string | symbol, descriptor: TypedPropertyDescriptor<Handler>) => void;
+
+declare function createLazyParamDecorator<TData = unknown>(factory: (data: TData, ctx: ExecutionContext) => unknown): (...args: undefined extends TData ? [data?: TData] : [data: TData]) => ParameterDecorator;
+interface ReadJsonBodyOptions {
+
+  maxBytes?: number;
+}
+
+declare function readJsonBody(c: Context, options?: ReadJsonBodyOptions): Promise<unknown>;
+
+declare class SignedUrlGuard implements CanActivate {
+  #private;
+  constructor(secretToken?: string, env?: VelaEnv);
+  canActivate(context: ExecutionContext): Promise<boolean>;
+}
+
+declare function SignedUrl(): ReturnType<typeof applyDecorators>;
+
+declare const URL_SIGNING_SECRET: InjectionToken<string>;
+
+declare function enableAmbientContainer(): MiddlewareHandler;
+
+declare function getCurrentContainer(): Container;
+
+declare function getCurrentRequestContext(): RequestContext;
+declare const LogLevel: {
+  readonly VERBOSE: 0;
+  readonly DEBUG: 1;
+  readonly LOG: 2;
+  readonly WARN: 3;
+  readonly ERROR: 4;
+  readonly SILENT: 5;
+};
+type LogLevel = (typeof LogLevel)[keyof typeof LogLevel];
+interface LoggerService {
+  log(message: unknown, ...optionalParams: unknown[]): void;
+  error(message: unknown, ...optionalParams: unknown[]): void;
+  warn(message: unknown, ...optionalParams: unknown[]): void;
+  debug?(message: unknown, ...optionalParams: unknown[]): void;
+  verbose?(message: unknown, ...optionalParams: unknown[]): void;
+}
+type ContextProvider = () => Record<string, unknown>;
+type LoggerLevelName = 'LOG' | 'ERROR' | 'WARN' | 'DEBUG' | 'VERBOSE';
+type Writer = (level: LoggerLevelName, line: string, ...rest: unknown[]) => void;
+declare class Logger implements LoggerService {
+  private level;
+  private context?;
+  private instanceContextProviders;
+  private instanceWriter?;
+
+  setLogLevel(level: LogLevel): this;
+
+  resetWriter(): this;
+  constructor(context?: string);
+  setContext(context: string): void;
+
+  addContextProvider(provider: ContextProvider): this;
+
+  setWriter(writer: Writer): this;
+
+  extend(namespace: string): Logger;
+  log(message: unknown, ...optionalParams: unknown[]): void;
+  error(message: unknown, ...optionalParams: unknown[]): void;
+  warn(message: unknown, ...optionalParams: unknown[]): void;
+  debug(message: unknown, ...optionalParams: unknown[]): void;
+  verbose(message: unknown, ...optionalParams: unknown[]): void;
+  private emit;
+  private formatMessage;
+  private collectContext;
+  private formatContextObj;
+}
+
+type ConfigurableModuleExtras = Record<string, unknown>;
+
+interface ModuleRegistrationOptions {
+
+  key?: string;
+
+  lazy?: boolean;
+}
+
+type ModuleFactoryOptions<Opts, S extends keyof Opts = never> = [S] extends [never] ? Opts : Opts extends unknown ? Omit<Opts, S> & Partial<Record<S, never>> : never;
+
+type ConfigurableModuleExtrasTransform<E extends ConfigurableModuleExtras> = (definition: DynamicModule, extras: E) => DynamicModule;
+
+type ConfigurableModuleOptionsFactory<Opts, MethodName extends string> = { [K in MethodName]: () => Opts | Promise<Opts>; };
+
+type ConfigurableModuleAsyncOptions<Opts, S extends keyof Opts = never, MethodName extends string = 'create', Inject extends readonly Token[] = readonly Token[]> = {
+  imports?: ModuleImport[];
+} & ModuleRegistrationOptions & Pick<Opts, S> & ConfigurableModuleAsyncFactory<ModuleFactoryOptions<Opts, S>, MethodName, Inject>;
+
+type ConfigurableModuleAsyncFactory<Opts, MethodName extends string, Inject extends readonly Token[] = readonly Token[]> = ({
+  useFactory: (...args: InferTokens<Inject>) => Opts | Promise<Opts>;
+  useClass?: never;
+  useExisting?: never;
+} & FactoryInject<Inject>) | {
+  useClass: Type<ConfigurableModuleOptionsFactory<Opts, MethodName>>;
+  useFactory?: never;
+  useExisting?: never;
+  inject?: never;
+} | {
+  useExisting: InjectionToken<ConfigurableModuleOptionsFactory<Opts, MethodName>> | Type<ConfigurableModuleOptionsFactory<Opts, MethodName>>;
+  useFactory?: never;
+  useClass?: never;
+  inject?: never;
+};
+interface ConfigurableModuleBuilderOptions<Opts = unknown> {
+
+  identity?: 'structural' | 'registration';
+
+  moduleName?: string;
+
+  optionsInjectionToken?: InjectionToken<Opts>;
+}
+
+type SyncOptionsArgs<Opts, Extras extends ConfigurableModuleExtras> = {} extends Opts ? [options?: Opts & Partial<Extras> & ModuleRegistrationOptions] : [options: Opts & Partial<Extras> & ModuleRegistrationOptions];
+
+type ConfigurableModuleClassType<Opts, MethodKey extends string, FactoryMethodKey extends string, Extras extends ConfigurableModuleExtras, S extends keyof Opts = never> = (new () => object) & Record<MethodKey, (...options: SyncOptionsArgs<Opts, Extras>) => DynamicModule> & Record<`${MethodKey}Async`, <const Inject extends readonly Token[]>(options: ConfigurableModuleAsyncOptions<Opts, S, FactoryMethodKey, Inject> & Partial<Extras>) => DynamicModule>;
+interface ConfigurableModuleHost<Opts, MethodKey extends string = 'forRoot', FactoryMethodKey extends string = 'create', Extras extends ConfigurableModuleExtras = {
+  isGlobal?: boolean;
+}, S extends keyof Opts = never> {
+
+  ConfigurableModuleClass: ConfigurableModuleClassType<Opts, MethodKey, FactoryMethodKey, Extras, S>;
+
+  MODULE_OPTIONS_TOKEN: InjectionToken<Opts>;
+
+  OPTIONS_TYPE: Opts & Partial<Extras> & ModuleRegistrationOptions;
+
+  ASYNC_OPTIONS_TYPE: ConfigurableModuleAsyncOptions<Opts, S, FactoryMethodKey> & Partial<Extras>;
+}
+declare const ConfigurableModuleClass$1: ConfigurableModuleClassType<ConfigModuleOptions, "forRoot", "create", {
+  isGlobal?: boolean;
+}, "load">;
+declare class ConfigModule extends ConfigurableModuleClass$1 {
+
+  static forRoot(options?: ConfigModuleOptions & {
+    isGlobal?: boolean;
+  } & ModuleRegistrationOptions): DynamicModule;
+
+  static forFeature(namespace: AnyConfigNamespace): DynamicModule;
+}
+type ServicePath<T> = [keyof T] extends [never] ? string : ConfigPath<T>;
+type ServiceValue<T, P extends string> = [keyof T] extends [never] ? unknown : ConfigPathValue<T, P>;
+
+type PresentValue<T, P extends string> = Exclude<ServiceValue<T, P>, undefined>;
+
+declare class ConfigService<T extends object = Record<string, unknown>> {
+  private readonly store;
+  constructor(store: ConfigStore);
+  get<P extends ServicePath<T>>(path: P): ServiceValue<T, P> | undefined;
+  get<P extends ServicePath<T>>(path: P, defaultValue: NoInfer<PresentValue<T, P>>): PresentValue<T, P>;
+  getOrThrow<P extends ServicePath<T>>(path: P): PresentValue<T, P>;
+
+  parse<R>(path: string, schema: {
+    parse(value: unknown): R;
+  }): R;
+  has(path: string): boolean;
+  getAll(): T;
+}
+
+declare function stableHash(value: unknown): string;
+
+declare function referenceKey(...values: readonly unknown[]): string;
+
+declare const ROOT_MODULE: InjectionToken<DynamicModule | Type>;
+type ModuleEntryList = 'imports' | 'providers' | 'controllers' | 'exports';
+
+declare class UndefinedModuleError extends Error {
+  readonly moduleName: string;
+  readonly property: ModuleEntryList;
+  readonly index: number;
+  constructor(moduleName: string, property: ModuleEntryList, index: number, value: null | undefined);
+}
+
+interface GlobalComponentSlot {
+  guards?: GuardType[];
+  pipes?: PipeType[];
+  interceptors?: InterceptorType[];
+  filters?: FilterType[];
+  middleware?: MiddlewareType[];
+}
+
+interface ModuleContributions {
+
+  providers?: Provider[];
+  controllers?: Type[];
+  imports?: ModuleImport[];
+  exports?: Token[];
+
+  global?: GlobalComponentSlot;
+}
+interface ModuleSetupContext<Opts, S extends keyof Opts = never> {
+
+  readonly OPTIONS: InjectionToken<Opts>;
+
+  readonly options: Pick<Opts, S>;
+
+  readonly key: string;
+}
+interface DefineModuleSpec<Opts, S extends keyof Opts = never, Extras extends ConfigurableModuleExtras = {
+  isGlobal?: boolean;
+}, MethodKey extends string = 'forRoot', FactoryMethodKey extends string = 'create'> {
+
+  name: string;
+
+  optionsToken?: InjectionToken<Opts>;
+
+  structural?: readonly S[];
+
+  defaults?: Partial<Pick<Opts, S>>;
+
+  setup?: (ctx: ModuleSetupContext<Opts, S>) => ModuleContributions;
+
+  key?: (options: Pick<Opts, S>) => string;
+
+  identity?: 'structural' | 'registration';
+
+  extras?: Extras;
+
+  transform?: ConfigurableModuleExtrasTransform<Extras>;
+
+  methodName?: MethodKey;
+
+  factoryMethodName?: FactoryMethodKey;
+
+  lazy?: boolean;
+}
+
+declare function defineModule<Opts, S extends keyof Opts = never, Extras extends ConfigurableModuleExtras = {
+  isGlobal?: boolean;
+}, MethodKey extends string = 'forRoot', FactoryMethodKey extends string = 'create'>(spec: DefineModuleSpec<Opts, S, Extras, MethodKey, FactoryMethodKey>): ConfigurableModuleHost<Opts, MethodKey, FactoryMethodKey, Extras, S>;
+
+declare class ConfiguredModuleBuilder<Opts, MethodKey extends string, FactoryMethodKey extends string, Extras extends ConfigurableModuleExtras> {
+  private readonly spec;
+  constructor(spec: DefineModuleSpec<Opts, never, Extras, MethodKey, FactoryMethodKey>);
+  setExtras<NewExtras extends ConfigurableModuleExtras>(defaults: NewExtras, transform: ConfigurableModuleExtrasTransform<NewExtras>): ConfiguredModuleBuilder<Opts, MethodKey, FactoryMethodKey, NewExtras>;
+  setClassMethodName<NewMethodKey extends string>(name: NewMethodKey): ConfiguredModuleBuilder<Opts, NewMethodKey, FactoryMethodKey, Extras>;
+  setFactoryMethodName<NewFactoryMethodKey extends string>(name: NewFactoryMethodKey): ConfiguredModuleBuilder<Opts, MethodKey, NewFactoryMethodKey, Extras>;
+  build(): ConfigurableModuleHost<Opts, MethodKey, FactoryMethodKey, Extras>;
+}
+
+declare class ConfigurableModuleBuilder<Opts> extends ConfiguredModuleBuilder<Opts, 'register', 'create', {
+  isGlobal?: boolean;
+}> {
+  constructor(options?: ConfigurableModuleBuilderOptions<Opts>);
+}
+type LazyProviderSpec<T, Inject extends readonly Token[]> = {
+
+  provide: InjectionToken<() => T>;
+  useFactory: (...deps: InferTokens<Inject>) => NoInfer<T>;
+
+  memoize?: boolean;
+} & FactoryInject<Inject>;
+
+declare function lazyProvider<T, const Inject extends readonly Token[] = readonly Token[]>(spec: LazyProviderSpec<T, Inject>): ProviderDefinition;
+
+declare function sideEffectModule(owner: string | Type, contributions?: Omit<ModuleContributions, 'global'> & {
+  key?: string;
+}): DynamicModule;
+
+interface ExecutionLifetime {
+
+  readonly id: string;
+
+  readonly startedAt: number;
+
+  readonly signal: AbortSignal | undefined;
+  readonly active: boolean;
+
+  defer(work: () => unknown | Promise<unknown>): void;
+
+  waitUntil(work: Promise<unknown>): void;
+}
+declare const EXECUTION_LIFETIME: InjectionToken<ExecutionLifetime>;
+interface ExecutionScopeOptions {
+  readonly signal?: AbortSignal;
+}
+interface ExecutionScope {
+  readonly container: Container;
+  readonly lifetime: ExecutionLifetime;
+
+  finish(waitFor?: Promise<unknown>): Promise<void>;
+}
+
+declare function createExecutionScope(container: Container, options?: ExecutionScopeOptions): ExecutionScope;
+
+declare function getExecutionLifetime(container: Container): ExecutionLifetime | undefined;
+
+declare function finishExecutionScope(container: Container, waitFor?: Promise<unknown>): Promise<void>;
+
+declare function runInEntrypointScope<T>(container: Container, fn: (scope: Container, lifetime: ExecutionLifetime) => T | Promise<T>, options?: ExecutionScopeOptions): Promise<T>;
+interface PipelineRunOptions {
+  context: ExecutionContext;
+
+  guards: CanActivate[];
+  interceptors: NestInterceptor[];
+
+  resolveArgs: () => Promise<unknown[]>;
+
+  invoke: (args: unknown[]) => Promise<unknown>;
+
+  onGuardReject?: () => Error;
+}
+
+declare class PipelineRunner {
+  static run(options: PipelineRunOptions): Promise<unknown>;
+
+  static chainInterceptors(interceptors: NestInterceptor[], context: ExecutionContext, coreHandler: () => Promise<unknown>): Promise<unknown>;
+}
+interface ResolvedComponentMap {
+  guard: CanActivate;
+  pipe: PipeTransform;
+  interceptor: NestInterceptor;
+  filter: ExceptionFilter;
+  middleware: NestMiddleware;
+}
+
+type PipelineComponentEntry<T extends ComponentType> = ResolvedComponentMap[T] | TypedToken<ResolvedComponentMap[T]>;
+
+declare function resolvePipelineComponents<T extends ComponentType>(_type: T, entries: readonly PipelineComponentEntry<NoInfer<T>>[], container: Container, moduleId?: string): Promise<ResolvedComponentMap[T][]>;
+
+declare function getScopedComponents<T extends ComponentType>(type: T, targetClass: Constructor, methodName: string | symbol, container: Container, moduleId?: string): ComponentTypeMap[T][];
+
+declare function resolveScopedComponents<T extends ComponentType>(type: T, targetClass: Constructor, methodName: string | symbol, container: Container, moduleId?: string): ResolvedComponentMap[T][];
+
+declare function resolveScopedComponentsAsync<T extends ComponentType>(type: T, targetClass: Constructor, methodName: string | symbol, container: Container, moduleId?: string): Promise<ResolvedComponentMap[T][]>;
+declare function UseMiddleware(...middleware: ComponentTypeMap['middleware'][]): (target: object, propertyKey?: string | symbol) => void;
+declare function UseGuards(...guards: ComponentTypeMap['guard'][]): (target: object, propertyKey?: string | symbol) => void;
+declare function UsePipes(...pipes: ComponentTypeMap['pipe'][]): (target: object, propertyKey?: string | symbol) => void;
+declare function UseInterceptors(...interceptors: ComponentTypeMap['interceptor'][]): (target: object, propertyKey?: string | symbol) => void;
+declare function UseFilters(...filters: ComponentTypeMap['filter'][]): (target: object, propertyKey?: string | symbol) => void;
+declare function Catch(...exceptions: Type<Error>[]): ClassDecorator;
+declare function getCatchTypes(filter: unknown): Type<Error>[];
+declare function shouldFilterCatch(filter: unknown, exception: unknown): boolean;
+interface CreateDecoratorOptions<TParam = unknown, TTransformed = TParam> {
+
+  key?: string;
+
+  transform?: (value: TParam) => TTransformed;
+}
+interface ReflectableDecorator<TParam, TTransformed = TParam> {
+  (value: TParam): ClassDecorator & MethodDecorator;
+  readonly KEY: string;
+
+  readonly '~value'?: TTransformed;
+}
+
+type ReflectorTarget = Type | HandlerFunction;
+
+type ReflectorContext = Pick<ExecutionContext, 'getClass' | 'getHandlerName'>;
+type MetadataKey<T> = string | ReflectableDecorator<never, T>;
+
+declare function SetMetadata<V = unknown>(key: string, value: V): (target: object, propertyKey?: string | symbol, descriptor?: PropertyDescriptor) => void;
+
+declare class Reflector {
+
+  static createDecorator<TParam = unknown, TTransformed = TParam>(options?: CreateDecoratorOptions<TParam, TTransformed>): ReflectableDecorator<TParam, TTransformed>;
+
+  get<T = unknown>(key: MetadataKey<T>, target: ReflectorContext | ReflectorTarget): T | undefined;
+
+  getHandler<T = unknown>(key: MetadataKey<T>, context: ReflectorContext): T | undefined;
+
+  getClass<T = unknown>(key: MetadataKey<T>, context: Pick<ExecutionContext, 'getClass'>): T | undefined;
+
+  getAll<T = unknown>(key: MetadataKey<T>, targets: ReflectorContext | readonly ReflectorTarget[]): Array<T | undefined>;
+
+  getAllAndOverride<T = unknown>(key: MetadataKey<T>, targets: ReflectorContext | readonly ReflectorTarget[]): T | undefined;
+
+  getAllAndMerge<T = unknown>(key: MetadataKey<T>, targets: ReflectorContext | readonly ReflectorTarget[]): T | T[];
+}
+
+declare const APP_GUARD: InjectionToken<CanActivate>;
+
+declare const APP_PIPE: InjectionToken<PipeTransform<unknown, unknown>>;
+
+declare const APP_INTERCEPTOR: InjectionToken<NestInterceptor>;
+
+declare const APP_FILTER: InjectionToken<ExceptionFilter<unknown>>;
+
+declare const APP_MIDDLEWARE: InjectionToken<NestMiddleware>;
+
+declare const APP_EXCEPTION_HANDLER: InjectionToken<ExceptionHandler>;
+
+declare const ERROR_CATALOG: InjectionToken<Catalog$1<string>>;
+declare class ParseIntPipe implements PipeTransform<string, number> {
+  transform(value: string, metadata: ArgumentMetadata): number;
+}
+declare class ParseFloatPipe implements PipeTransform<string, number> {
+  transform(value: string, metadata: ArgumentMetadata): number;
+}
+declare class ParseBoolPipe implements PipeTransform<string, boolean> {
+  transform(value: string, metadata: ArgumentMetadata): boolean;
+}
+declare class DefaultValuePipe<T = unknown> implements PipeTransform<T | undefined, T> {
+  private readonly defaultValue;
+  constructor(defaultValue: T);
+  transform(value: T | undefined, _metadata: ArgumentMetadata): T;
+}
+declare class RequiredPipe implements PipeTransform {
+  transform(value: unknown, metadata: ArgumentMetadata): unknown;
+}
+interface ParseUUIDPipeOptions {
+  version?: '3' | '4' | '5';
+}
+declare class ParseUUIDPipe implements PipeTransform<string, string> {
+  private readonly options?;
+  constructor(options?: ParseUUIDPipeOptions | undefined);
+  transform(value: string, metadata: ArgumentMetadata): string;
+}
+declare class ParseEnumPipe<T extends Record<string, string | number>> implements PipeTransform<string, T[keyof T]> {
+  private readonly allowedValues;
+  private readonly valuesLabel;
+  constructor(enumType: T);
+  transform(value: string, metadata: ArgumentMetadata): T[keyof T];
+}
+interface ParseArrayPipeOptions {
+  separator?: string;
+  optional?: boolean;
+}
+declare class ParseArrayPipe implements PipeTransform {
+  private readonly options?;
+  constructor(options?: ParseArrayPipeOptions | undefined);
+  transform(value: unknown, metadata: ArgumentMetadata): unknown[];
+}
+
+interface ErrorsModuleOptions {
+
+  catalogs?: Catalog$1<string>[];
+
+  handler?: Type<ExceptionHandler> | ExceptionHandler;
+}
+declare const ConfigurableModuleClass: ConfigurableModuleClassType<ErrorsModuleOptions, "forRoot", "create", {
+  isGlobal?: boolean;
+}, "handler">;
+
+declare class ErrorsModule extends ConfigurableModuleClass {}
+
+interface ErrorReporter {
+  catalog: Catalog$1<string>;
+  report(error: unknown, ctx: ErrorReportContext): void;
+  render(error: unknown, executionCtx: unknown): Response | ErrorBodyResult$1 | undefined;
+}
+
+declare const resolveErrorReporter: (container: Container) => ErrorReporter;
+
+interface RenderedHttpError {
+  readonly status: number;
+  readonly body: unknown;
+
+  readonly redacted: boolean;
+}
+interface RenderHttpErrorOptions {
+
+  catalog?: Catalog$1<string>;
+
+  redactServerBodies?: boolean;
+}
+
+declare function getErrorStatus(error: unknown): number;
+
+declare function renderHttpError(error: unknown, options?: RenderHttpErrorOptions): RenderedHttpError;
+
+interface SerializerDefinition<Input, Wire, Output extends ValidationSchema> extends StandardSchemaV1<Input, Wire> {
+  readonly '~standard': StandardSchemaV1.Props<Input, Wire> & StandardJSONSchemaV1.Props<Input, Wire>;
+
+  readonly output: Output;
+  parse(value: unknown): Promise<Wire>;
+  serialize(value: Input): Promise<Wire>;
+}
+
+declare function defineSerializer<Input extends ValidationSchema, Output extends ValidationSchema>(options: {
+  input: Input;
+  output: Output;
+  project: (value: NoInfer<SchemaOutput<Input>>) => NoInfer<SchemaInput<Output>> | PromiseLike<NoInfer<SchemaInput<Output>>>;
+}): SerializerDefinition<SchemaInput<Input>, SchemaOutput<Output>, Output>;
+export { ResolvedComponentMap as $, createLazyParamDecorator as $t, RequiredPipe as A, ConfigurableModuleAsyncOptions as At, Reflector as B, LogLevel as Bt, ParseArrayPipeOptions as C, ModuleEntryList as Ct, ParseIntPipe as D, stableHash as Dt, ParseFloatPipe as E, referenceKey as Et, APP_MIDDLEWARE as F, ConfigurableModuleHost as Ft, UseFilters as G, enableAmbientContainer as Gt, ReflectorTarget as H, LoggerLevelName as Ht, APP_PIPE as I, ConfigurableModuleOptionsFactory as It, UseMiddleware as J, URL_SIGNING_SECRET as Jt, UseGuards as K, getCurrentContainer as Kt, ERROR_CATALOG as L, ModuleFactoryOptions as Lt, APP_FILTER as M, ConfigurableModuleClassType as Mt, APP_GUARD as N, ConfigurableModuleExtras as Nt, ParseUUIDPipe as O, ConfigService as Ot, APP_INTERCEPTOR as P, ConfigurableModuleExtrasTransform as Pt, PipelineComponentEntry as Q, readJsonBody as Qt, CreateDecoratorOptions as R, ModuleRegistrationOptions as Rt, ParseArrayPipe as S, defineModule as St, ParseEnumPipe as T, ROOT_MODULE as Tt, SetMetadata as U, LoggerService as Ut, ReflectorContext as V, Logger as Vt, Catch as W, Writer as Wt, getCatchTypes as X, SignedUrlGuard as Xt, UsePipes as Y, SignedUrl as Yt, shouldFilterCatch as Z, ReadJsonBodyOptions as Zt, ErrorReporter as _, ConfigurableModuleBuilder as _t, VelaError as a, orderGuardsByPhase as an, PipelineRunner as at, ErrorsModuleOptions as b, ModuleContributions as bt, defineErrorCatalog as c, Injectable as cn, ExecutionScope as ct, SerializerDefinition as d, VelaCreateOptions as dn, finishExecutionScope as dt, MessageEvent as en, getScopedComponents as et, defineSerializer as f, VelaFactory as fn, getExecutionLifetime as ft, renderHttpError as g, sideEffectModule as gt, getErrorStatus as h, lazyProvider as ht, ErrorCatalogEntry as i, SkippableGuardPhase as in, PipelineRunOptions as it, APP_EXCEPTION_HANDLER as j, ConfigurableModuleBuilderOptions as jt, ParseUUIDPipeOptions as k, ConfigModule as kt, isVelaError as l, Optional as ln, ExecutionScopeOptions as lt, RenderedHttpError as m, LazyProviderSpec as mt, Catalog as n, SseResult as nn, resolveScopedComponents as nt, VelaErrorOptions as o, mixin as on, EXECUTION_LIFETIME as ot, RenderHttpErrorOptions as p, runInEntrypointScope as pt, UseInterceptors as q, getCurrentRequestContext as qt, ErrorBodyResult as r, GuardPhase as rn, resolveScopedComponentsAsync as rt, composeCatalogs as s, Inject as sn, ExecutionLifetime as st, CORE_CATALOG as t, Sse as tn, resolvePipelineComponents as tt, toErrorBody as u, VelaApplicationContextOptions as un, createExecutionScope as ut, resolveErrorReporter as v, DefineModuleSpec as vt, ParseBoolPipe as w, UndefinedModuleError as wt, DefaultValuePipe as x, ModuleSetupContext as xt, ErrorsModule as y, GlobalComponentSlot as yt, ReflectableDecorator as z, ContextProvider as zt };
 ```
 
 ### `<internal:internal-dispatcher.d.ts>`
 
 ```ts
-import { J as Container, q as VelaEnv } from "<internal:types-http-hono.types.d.ts>";
-import { n as InvocationRouteTarget, o as RunInit, s as RouteName, t as InvocationPathTarget } from "<internal:types-http-route-map.d.ts>";
+import { J as Container, q as VelaEnv } from "<internal:types-unknown-2.d.ts>";
+import { n as InvocationRouteTarget, o as RunInit, s as RouteName, t as InvocationPathTarget } from "<internal:types-unknown-3.d.ts>";
 import { r as UrlGeneratorService } from "<internal:url-generator.service.d.ts>";
 
 declare class InternalDispatcher {
@@ -4074,14 +3978,12 @@ declare class InternalDispatcher {
   private parseResponse;
   private toInvocationError;
 }
-
 export { InternalDispatcher as t };
 ```
 
 ### `<internal:metadata.d.ts>`
 
 ```ts
-
 declare global {
   namespace Reflect {
     function defineMetadata(key: string, value: unknown, target: object, propertyKey?: string | symbol): void;
@@ -4092,7 +3994,6 @@ declare global {
 }
 declare function defineMetadata(key: string, value: unknown, target: object, propertyKey?: string | symbol): void;
 declare function getMetadata<T = unknown>(key: string, target: object, propertyKey?: string | symbol): T | undefined;
-
 export { getMetadata as n, defineMetadata as t };
 ```
 
@@ -4103,7 +4004,7 @@ import { StandardJSONSchemaV1, StandardSchemaV1, StandardSchemaV1 as StandardSch
 
 declare class SchemaValidationError extends Error {
   readonly issues: readonly ValidationIssue[];
-  constructor(issues: readonly StandardSchemaV1.Issue[]);
+  constructor(issues: readonly StandardSchemaV1$1.Issue[]);
 }
 
 interface ValidationIssue {
@@ -4111,37 +4012,35 @@ interface ValidationIssue {
   readonly path?: readonly (string | number)[];
   readonly code?: string;
 }
-declare function isStandardSchema(value: unknown): value is StandardSchemaV1;
+declare function isStandardSchema(value: unknown): value is StandardSchemaV1$1;
 
-declare function validateSchema<Input, Output>(schema: StandardSchemaV1<Input, Output>, value: unknown): Output | Promise<Output>;
+declare function validateSchema<Input, Output>(schema: StandardSchemaV1$1<Input, Output>, value: unknown): Output | Promise<Output>;
 
 declare function standardJsonSchema(schema: unknown, direction?: 'input' | 'output', target?: string, libraryOptions?: Record<string, unknown>): unknown;
 
-type ValidationSchema = StandardSchemaV1$1 | {
-  readonly schema: StandardSchemaV1$1;
+type ValidationSchema = StandardSchemaV1 | {
+  readonly schema: StandardSchemaV1;
 };
 type SchemaInput<S extends ValidationSchema> = S extends {
-  readonly schema: infer Inner extends StandardSchemaV1$1;
-} ? StandardSchemaV1$1.InferInput<Inner> : S extends StandardSchemaV1$1 ? StandardSchemaV1$1.InferInput<S> : never;
+  readonly schema: infer Inner extends StandardSchemaV1;
+} ? StandardSchemaV1.InferInput<Inner> : S extends StandardSchemaV1 ? StandardSchemaV1.InferInput<S> : never;
 type SchemaOutput<S extends ValidationSchema> = S extends {
-  readonly schema: infer Inner extends StandardSchemaV1$1;
-} ? StandardSchemaV1$1.InferOutput<Inner> : S extends StandardSchemaV1$1 ? StandardSchemaV1$1.InferOutput<S> : never;
+  readonly schema: infer Inner extends StandardSchemaV1;
+} ? StandardSchemaV1.InferOutput<Inner> : S extends StandardSchemaV1 ? StandardSchemaV1.InferOutput<S> : never;
 declare function isValidationSchema(value: unknown): value is ValidationSchema;
 
 declare function parseSchema<S extends ValidationSchema>(schema: S, value: unknown): SchemaOutput<S> | Promise<SchemaOutput<S>>;
 
 declare function parseSchemaAsync<S extends ValidationSchema>(schema: S, value: unknown): Promise<SchemaOutput<S>>;
-
-export { parseSchema as a, StandardJSONSchemaV1 as c, isStandardSchema as d, standardJsonSchema as f, isValidationSchema as i, StandardSchemaV1$1 as l, SchemaOutput as n, parseSchemaAsync as o, validateSchema as p, ValidationSchema as r, SchemaValidationError as s, SchemaInput as t, ValidationIssue as u };
+export { parseSchema as a, StandardJSONSchemaV1 as c, isStandardSchema as d, standardJsonSchema as f, isValidationSchema as i, StandardSchemaV1 as l, SchemaOutput as n, parseSchemaAsync as o, validateSchema as p, ValidationSchema as r, SchemaValidationError as s, SchemaInput as t, ValidationIssue as u };
 ```
 
 ### `<internal:request-container.d.ts>`
 
 ```ts
-import { J as Container, Mt as Scope, X as Constructor, it as InjectMetadata, yt as Type } from "<internal:types-http-hono.types.d.ts>";
-import { g as RouteDefinition, m as ParameterMetadata, n as ComponentType, p as ModuleRecord, r as ComponentTypeMap, s as HttpHandlerMeta, x as VersionValue } from "<internal:types-http-version.d.ts>";
+import { J as Container, Mt as Scope, X as Constructor, it as InjectMetadata, yt as Type } from "<internal:types-unknown-2.d.ts>";
+import { g as RouteDefinition, m as ParameterMetadata, n as ComponentType, p as ModuleRecord, r as ComponentTypeMap, s as HttpHandlerMeta, x as VersionValue } from "<internal:types-unknown.d.ts>";
 import { Context } from "hono";
-
 interface ControllerOptions {
   version?: VersionValue;
 }
@@ -4221,24 +4120,22 @@ declare class MetadataRegistry {
 
   static reset(): void;
 }
-
 /** @internal */
 declare function setRequestContainer(context: Context, container: Container): void;
 
 declare function getRequestContainer(c: Context): Container;
-
 export { countRegisteredClasses as i, setRequestContainer as n, MetadataRegistry as r, getRequestContainer as t };
 ```
 
 ### `<internal:request-context.d.ts>`
 
 ```ts
-import { $ as Diagnostics, It as VelaMiddlewareHandler, J as Container, Nt as VelaContext, ot as InjectionToken, q as VelaEnv, vt as Token, xt as TypedToken, yt as Type } from "<internal:types-http-hono.types.d.ts>";
+import { $ as Diagnostics, It as VelaMiddlewareHandler, J as Container, Nt as VelaContext, ot as InjectionToken, q as VelaEnv, vt as Token, xt as TypedToken, yt as Type } from "<internal:types-unknown-2.d.ts>";
 import { t as VelaApplication } from "<internal:application.d.ts>";
-import { i as DynamicModule } from "<internal:types-http-version.d.ts>";
+import { i as DynamicModule } from "<internal:types-unknown.d.ts>";
 import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
 import { b as MiddlewareRouteDefinition, i as RouteManagerOptions, r as RouteManager } from "<internal:route.manager.d.ts>";
-import { i as InvocationTransport } from "<internal:types-http-route-map.d.ts>";
+import { i as InvocationTransport } from "<internal:types-unknown-3.d.ts>";
 
 interface LazyModuleGroupSpec {
   moduleId: string;
@@ -4282,7 +4179,6 @@ declare class ModuleLoader {
   resolveAllInstances(): Promise<unknown[]>;
   private routeError;
 }
-
 interface BootstrapOptions extends RouteManagerOptions {
   diagnostics?: Diagnostics;
 
@@ -4324,7 +4220,6 @@ interface RuntimeAdapter {
 }
 
 declare function applyRuntimeAdapters(options: BootstrapOptions, adapters: readonly RuntimeAdapter[]): BootstrapOptions;
-
 interface RequestContext {
   readonly id: string;
   readonly receivedAt: Date;
@@ -4354,15 +4249,14 @@ declare class RequestContextKey<Value> {
 }
 declare const REQUEST_CONTEXT: InjectionToken<RequestContext>;
 declare function createRequestContext(c: VelaContext): RequestContext;
-
 export { createRequestContext as a, applyRuntimeAdapters as c, BootstrapResult as d, bootstrap as f, RequestContextKeyOptions as i, BootstrapInternals as l, ModuleOverrides as m, RequestContext as n, AdapterContext as o, ModuleLoader as p, RequestContextKey as r, RuntimeAdapter as s, REQUEST_CONTEXT as t, BootstrapOptions as u };
 ```
 
-### `<internal:route-contract-contract-route-contract.d.ts>`
+### `<internal:route-contract-unknown-2.d.ts>`
 
 ```ts
+import { i as RouteFormBody, l as RouteResponseOptions, o as RouteJsonBody, s as RouteMultipartBody } from "<internal:route-contract-unknown.d.ts>";
 import { r as ValidationSchema } from "<internal:parse-schema.d.ts>";
-import { i as RouteFormBody, l as RouteResponseOptions, o as RouteJsonBody, s as RouteMultipartBody } from "<internal:route-contract-http-route-contract.d.ts>";
 
 type RouteContractMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS' | 'HEAD';
 
@@ -4395,15 +4289,14 @@ interface ContractFormEncoding {
 }
 
 declare function contractFormEncodings(routes: readonly RouteContract[] | Readonly<Record<string, RouteContract>>): ContractFormEncoding[];
-
 export { defineRoute as a, contractFormEncodings as i, RouteContract as n, RouteContractMethod as r, ContractFormEncoding as t };
 ```
 
-### `<internal:route-contract-http-route-contract.d.ts>`
+### `<internal:route-contract-unknown.d.ts>`
 
 ```ts
-import { l as StandardSchemaV1, n as SchemaOutput, r as ValidationSchema, t as SchemaInput } from "<internal:parse-schema.d.ts>";
 import { SuccessStatusCode } from "hono/utils/http-status";
+import { l as StandardSchemaV1, n as SchemaOutput, r as ValidationSchema, t as SchemaInput } from "<internal:parse-schema.d.ts>";
 
 type RouteResponseFormat = 'json' | 'text' | 'binary' | 'stream' | 'response';
 
@@ -4497,16 +4390,14 @@ interface RouteContractMetadata {
 
   readonly shared?: boolean;
 }
-
 export { RouteHandlerResult as a, RouteResponseFormat as c, RouteFormBody as i, RouteResponseOptions as l, RouteBodyOptions as n, RouteJsonBody as o, RouteContractMetadata as r, RouteMultipartBody as s, RouteBinaryBody as t, RouteSchemaResult as u };
 ```
 
 ### `<internal:route.manager.d.ts>`
 
 ```ts
-import { It as VelaMiddlewareHandler, J as Container, Nt as VelaContext, Pt as VelaHono, X as Constructor, d as PipeTransform, i as ExceptionFilter, kt as HttpMethod, l as NestInterceptor, r as CanActivate, u as NestMiddleware, xt as TypedToken, yt as Type } from "<internal:types-http-hono.types.d.ts>";
-import { a as FilterType, c as InterceptorType, h as PipeType, l as MiddlewareType, o as GuardType, v as ControllerRegistration } from "<internal:types-http-version.d.ts>";
-import { MiddlewareHandler } from "hono";
+import { It as VelaMiddlewareHandler, J as Container, Nt as VelaContext, Pt as VelaHono, X as Constructor, d as PipeTransform, i as ExceptionFilter, kt as HttpMethod, l as NestInterceptor, r as CanActivate, u as NestMiddleware, xt as TypedToken, yt as Type } from "<internal:types-unknown-2.d.ts>";
+import { a as FilterType, c as InterceptorType, h as PipeType, l as MiddlewareType, o as GuardType, v as ControllerRegistration } from "<internal:types-unknown.d.ts>";
 
 interface CorsOptions {
 
@@ -4733,7 +4624,6 @@ declare class RouteManager {
   private resolveTarget;
   getControllers(): ControllerRegistration[];
 }
-
 export { CorsOptions as C, RouteInfo as S, RoutePathOptions as _, trackResponseStream as a, MiddlewareRouteDefinition as b, DEFAULT_QUERY_PARAMETER_LIMIT as c, VelaQuerySecurityOptions as d, VelaSecurityOptions as f, GlobalPrefixOptions as g, HttpRequestObserver as h, RouteManagerOptions as i, VelaBodyLimitOverride as l, HttpRequestObservation as m, RouteDescription as n, DEFAULT_QUERY_BYTES_LIMIT as o, HttpRequestCompletion as p, RouteManager as r, DEFAULT_QUERY_DEPTH_LIMIT as s, DEFAULT_BODY_LIMIT_BYTES as t, VelaBodySecurityOptions as u, VersioningOptions as v, NestModule as x, MiddlewareConsumer as y };
 ```
 
@@ -4742,9 +4632,8 @@ export { CorsOptions as C, RouteInfo as S, RoutePathOptions as _, trackResponseS
 ```ts
 import { i as DiscoveryService } from "<internal:discovery.service.d.ts>";
 import { n as Entrypoint } from "<internal:entrypoint.types.d.ts>";
-import { n as OnApplicationBootstrap } from "<internal:index-lifecycle-index.d.ts>";
+import { n as OnApplicationBootstrap } from "<internal:index-unknown-2.d.ts>";
 import { i as IntervalMetadata, n as CronMetadata } from "<internal:schedule.types.d.ts>";
-
 declare class ScheduleRegistry implements OnApplicationBootstrap {
   #private;
   constructor(discovery: DiscoveryService);
@@ -4753,33 +4642,29 @@ declare class ScheduleRegistry implements OnApplicationBootstrap {
   getCronEntrypoints(): Entrypoint<CronMetadata>[];
   getIntervalEntrypoints(): Entrypoint<IntervalMetadata>[];
 }
-
 export { ScheduleRegistry as t };
 ```
 
 ### `<internal:schedule.tokens.d.ts>`
 
 ```ts
-import { ot as InjectionToken } from "<internal:types-http-hono.types.d.ts>";
-import "<internal:index-factory.d.ts>";
+import { ot as InjectionToken } from "<internal:types-unknown-2.d.ts>";
+import "<internal:index-unknown.d.ts>";
 import { c as ScheduleInvocationSeed, o as ScheduleDispatchMode } from "<internal:schedule.types.d.ts>";
-
 declare const CRON_METADATA = "vela:cron";
 declare const INTERVAL_METADATA = "vela:interval";
 
 declare const SCHEDULE_DISPATCH: InjectionToken<ScheduleDispatchMode>;
 
 declare const SCHEDULE_INVOCATION_SEED: InjectionToken<ScheduleInvocationSeed>;
-
 export { SCHEDULE_INVOCATION_SEED as i, INTERVAL_METADATA as n, SCHEDULE_DISPATCH as r, CRON_METADATA as t };
 ```
 
 ### `<internal:schedule.types.d.ts>`
 
 ```ts
-import { J as Container } from "<internal:types-http-hono.types.d.ts>";
-import { r as InvocationTarget } from "<internal:types-http-route-map.d.ts>";
-
+import { J as Container } from "<internal:types-unknown-2.d.ts>";
+import { r as InvocationTarget } from "<internal:types-unknown-3.d.ts>";
 type CronMatcher = (date: Date) => boolean;
 interface CronOptions {
 
@@ -4789,7 +4674,6 @@ interface CronOptions {
 }
 
 declare function parseCron(expression: string, options?: CronOptions): CronMatcher | null;
-
 interface CronMetadata extends CronOptions {
   expression: string;
   methodName: string;
@@ -4844,24 +4728,22 @@ type ScheduleDispatchMode = {
 
   ttlSeconds?: number;
 };
-
 export { ScheduleDecorator as a, ScheduleInvocationSeed as c, CronOptions as d, parseCron as f, IntervalMetadata as i, ScheduleJobRef as l, CronMetadata as n, ScheduleDispatchMode as o, IntervalInvocation as r, ScheduleInvocation as s, CronInvocation as t, CronMatcher as u };
 ```
 
 ### `<internal:tokens.d.ts>`
 
 ```ts
-import { ot as InjectionToken } from "<internal:types-http-hono.types.d.ts>";
-import { i as InvocationTransport } from "<internal:types-http-route-map.d.ts>";
+import { ot as InjectionToken } from "<internal:types-unknown-2.d.ts>";
+import { i as InvocationTransport } from "<internal:types-unknown-3.d.ts>";
 
 declare const INVOCATION_TRANSPORT: InjectionToken<InvocationTransport>;
 
 declare const INVOCATION_SIGNING_SECRET: InjectionToken<string>;
-
 export { INVOCATION_TRANSPORT as n, INVOCATION_SIGNING_SECRET as t };
 ```
 
-### `<internal:types-http-hono.types.d.ts>`
+### `<internal:types-unknown-2.d.ts>`
 
 ```ts
 import { Context, Hono, MiddlewareHandler, Next } from "hono";
@@ -4874,7 +4756,6 @@ interface VelaHonoEnv {
 type VelaContext = Context<VelaHonoEnv>;
 type VelaHono = Hono<VelaHonoEnv>;
 type VelaMiddlewareHandler = MiddlewareHandler<VelaHonoEnv>;
-
 declare const METADATA_KEYS: {
   readonly INJECTABLE: 'vela:injectable';
   readonly INJECT: 'vela:inject';
@@ -4920,7 +4801,6 @@ declare const Scope: {
   readonly REQUEST: 'request';
 };
 type Scope = (typeof Scope)[keyof typeof Scope];
-
 type Type<T = unknown> = new (...args: any[]) => T;
 type Constructor<T = unknown> = abstract new (...args: any[]) => T;
 interface InjectionTokenOptions<T> {
@@ -5587,11 +5467,10 @@ interface ExceptionFilter<T = unknown> {
 interface NestMiddleware {
   use(c: VelaContext, next: Next): Promise<Response | void>;
 }
-
 export { Diagnostics as $, WebSocketUpgradeAuthenticationContext as A, METADATA_KEYS as At, SyncDriver as B, ReservedWsEventHandler as C, UnresolvedDependencyError as Ct, WebSocketGatewayOptions as D, describeToken as Dt, UpgradeAuthenticator as E, defineProvider as Et, WsResponse as F, VelaHonoEnv as Ft, ENV as G, broadcastCommandFits as H, WsServer as I, VelaMiddlewareHandler as It, Container as J, InjectEnv as K, InMemoryRoomRegistry as L, WsClient as M, Scope as Mt, WsExecutionContext as N, VelaContext as Nt, WebSocketPrincipal as O, forwardRef as Ot, WsMessage as P, VelaHono as Pt, DependencyToken as Q, MAX_WS_SYNC_ENVELOPE_OVERHEAD_BYTES as R, OnGatewayInit as S, UnresolvedDependency as St, SubscribeMessageMetadata as T, assertFactoryInject as Tt, local as U, assertBroadcastCommandFits as V, webSocketSyncEnvelopeFits as W, Constructor as X, CheckedProviders as Y, ContainerOptions as Z, GatewayDelivery as _, ROOT_MODULE_ID as _t, ExecutionContext as a, InjectableOptions as at, OnGatewayConnection as b, TypedProviderLiteral as bt, HttpExecutionContext as c, MissingInjectionMetadataReason as ct, PipeTransform as d, ModuleVisibilityError as dt, FactoryInject as et, WsArgumentsHost as f, MultipleProvidersFoundError as ft, GatewayBroadcastOperator as g, ProviderSnapshot as gt, ForwardedWebSocketUpgrade as h, ProviderLiteral as ht, ExceptionFilter as i, InjectMetadata as it, WebSocketUpgradeIdentity as j, ParamType as jt, WebSocketTransport as k, HttpMethod as kt, NestInterceptor as l, ModuleDescription as lt, BroadcastOperator as m, ProviderDefinition as mt, CallHandler as n, InferToken as nt, HandlerFunction as o, InjectionToken as ot, BroadcastCommand as p, Provider as pt, VelaEnv as q, CanActivate as r, InferTokens as rt, HttpArgumentsHost as s, MissingInjectionMetadataError as st, ArgumentMetadata as t, ForwardRef as tt, NestMiddleware as u, ModuleScope as ut, GatewayEventArgs as v, Token as vt, ReservedWsEventMetadata as w, UnresolvedDependencyReason as wt, OnGatewayDisconnect as x, TypedToken as xt, GatewayServer as y, Type as yt, RoomRegistry as z };
 ```
 
-### `<internal:types-http-route-map.d.ts>`
+### `<internal:types-unknown-3.d.ts>`
 
 ```ts
 
@@ -5634,16 +5513,15 @@ interface RunInit {
 interface NonceStore {
   claim(nonce: string, expEpochSeconds: number): Promise<boolean>;
 }
-
 export { NonceStore as a, RouteParams as c, InvocationTransport as i, VelaRouteMap as l, InvocationRouteTarget as n, RunInit as o, InvocationTarget as r, RouteName as s, InvocationPathTarget as t };
 ```
 
-### `<internal:types-http-version.d.ts>`
+### `<internal:types-unknown.d.ts>`
 
 ```ts
-import { Mt as Scope, d as PipeTransform, et as FactoryInject, i as ExceptionFilter, kt as HttpMethod, l as NestInterceptor, pt as Provider, r as CanActivate, rt as InferTokens, tt as ForwardRef, u as NestMiddleware, vt as Token, yt as Type } from "<internal:types-http-hono.types.d.ts>";
-import { r as RouteContractMetadata } from "<internal:route-contract-http-route-contract.d.ts>";
+import { r as RouteContractMetadata } from "<internal:route-contract-unknown.d.ts>";
 import { Context } from "hono";
+import { Mt as Scope, d as PipeTransform, et as FactoryInject, i as ExceptionFilter, kt as HttpMethod, l as NestInterceptor, pt as Provider, r as CanActivate, rt as InferTokens, tt as ForwardRef, u as NestMiddleware, vt as Token, yt as Type } from "<internal:types-unknown-2.d.ts>";
 import { RedirectStatusCode, StatusCode } from "hono/utils/http-status";
 
 declare const VERSION_NEUTRAL: unique symbol;
@@ -5651,7 +5529,6 @@ declare const VERSION_NEUTRAL: unique symbol;
 type RouteVersion = number | typeof VERSION_NEUTRAL;
 
 type VersionValue = RouteVersion | readonly RouteVersion[];
-
 interface RouteMetadata {
   method: HttpMethod;
   path: string;
@@ -5713,7 +5590,6 @@ interface ControllerRegistration {
   metadata: ControllerMetadata;
   routes: RouteMetadata[];
 }
-
 type ComponentType = 'middleware' | 'guard' | 'pipe' | 'interceptor' | 'filter';
 type MiddlewareType = Type<NestMiddleware> | NestMiddleware;
 type GuardType = Type<CanActivate> | CanActivate;
@@ -5802,16 +5678,15 @@ interface ModuleMetadata {
   global: boolean;
   lazy: boolean;
 }
-
 export { ControllerOptions as _, FilterType as a, VERSION_NEUTRAL as b, InterceptorType as c, ModuleMetadata as d, ModuleOptions as f, RouteDefinition as g, PipeType as h, DynamicModule as i, MiddlewareType as l, ParameterMetadata as m, ComponentType as n, GuardType as o, ModuleRecord as p, ComponentTypeMap as r, HttpHandlerMeta as s, AsyncModuleOptions as t, ModuleImport as u, ControllerRegistration as v, VersionValue as x, RouteVersion as y };
 ```
 
 ### `<internal:url-generator.service.d.ts>`
 
 ```ts
-import { q as VelaEnv } from "<internal:types-http-hono.types.d.ts>";
+import { q as VelaEnv } from "<internal:types-unknown-2.d.ts>";
 import { r as RouteManager } from "<internal:route.manager.d.ts>";
-import { c as RouteParams, s as RouteName } from "<internal:types-http-route-map.d.ts>";
+import { c as RouteParams, s as RouteName } from "<internal:types-unknown-3.d.ts>";
 
 type UrlParamValue = string | number | boolean;
 
@@ -5841,6 +5716,5 @@ declare class UrlGeneratorService {
 
   private routes;
 }
-
 export { UrlForOptions as n, UrlGeneratorService as r, SignedUrlGenerateOptions as t };
 ```

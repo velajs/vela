@@ -22,7 +22,7 @@ features from `ai`.
 pnpm add @velajs/ai ai@^7.0.26 zod@^4.4.3
 ```
 
-The workspace tests AI SDK **7.0.26** with **Zod 4.4.3**, TypeScript 7 and Node 24.
+The workspace tests AI SDK **7.1.1** with **Zod 4.6.7**, TypeScript 7 and Node 24.
 The supported SDK peer is `^7.0.26`. AI SDK 7.0.26 accepts Zod
 `^3.25.76 || ^4.1.8`; this package uses the SDK's JSON-schema validator for its
 RAG tool and does not import Zod itself. Install a compatible provider only when
@@ -117,7 +117,7 @@ create `asTool(...)` inside the request that owns that identity.
 ## Workers AI and AI Gateway composition
 
 The [native composition example](../../apps/cloudflare-composition/README.md) uses
-`workers-ai-provider@4.0.0` with AI SDK 7.0.26 and the existing `createAi` API. It
+`workers-ai-provider@4.0.1` with AI SDK 7.1.1 and the existing `createAi` API. It
 constructs the provider from each request's `env.AI`, fixes the model and output
 limits on the server, and selects AI Gateway through the provider's native gateway
 option. Request-bound tools validate input and capture authorized ownership.

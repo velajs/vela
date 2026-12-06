@@ -36,6 +36,7 @@ function incoming(to = 'support@example.com'): ForwardableEmailMessage {
     to,
     headers,
     rawSize: bytes.length,
+    canBeForwarded: true,
     raw: new ReadableStream({
       start(controller) {
         controller.enqueue(bytes);

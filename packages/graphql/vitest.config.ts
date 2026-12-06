@@ -1,13 +1,14 @@
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
 export default defineConfig({
-  // graphql 16 publishes separate CJS/ESM constructor identities. Node-externalized
-  // Yoga uses CJS; use that same entry for Vite-transformed test imports.
+  // Vite resolves graphql 17's `development` build for transformed test imports,
+  // while Node-externalized Yoga imports its default ESM entry. Use that same
+  // entry so both share one set of GraphQL constructors.
   resolve: {
     alias: [
       {
         find: /^graphql$/,
-        replacement: fileURLToPath(new URL('./node_modules/graphql/index.js', import.meta.url)),
+        replacement: fileURLToPath(new URL('./node_modules/graphql/index.mjs', import.meta.url)),
       },
     ],
   },
