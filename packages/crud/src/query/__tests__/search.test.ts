@@ -162,6 +162,7 @@ describe('runSearchFallback', () => {
     ],
     filters: [],
     options: {},
+    minScore: 0,
     ...over,
   });
 

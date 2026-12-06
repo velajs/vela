@@ -10,8 +10,9 @@ import { atomicBatchDriver } from './atomic';
  * atomic. D1 uses ordinary request scopes and single-statement mutations.
  *
  * Capability honesty:
- * - NO `nativeSearch` — hono-crud's drizzle search was LIKE-based; the
- *   engine's scoring fallback is equivalent and keeps one code path.
+ * - `nativeSearch` only with an FTS5 index (`fts5`, SQLite/D1): ranked by
+ *   bm25, counted and paged in SQL. Otherwise the engine's scoring fallback
+ *   runs over a bounded scan.
  * - sqlite/pg can opt into scoped native upserts with `atomicUpsert`, using
  *   real unique conflict targets. Non-native upserts use transaction synthesis.
  * - `databaseGeneratedId` relies on RETURNING (sqlite/pg). The mysql branch
@@ -22,6 +23,9 @@ import {
   asc as drizzleAsc,
   desc as drizzleDesc,
   eq,
+  getTableColumns,
+  getTableName,
+  lte,
   inArray,
   gt,
   lt,
@@ -44,8 +48,23 @@ import type {
   ReadOptions,
   RelationLoadScope,
   RelationLoader,
+  SearchHighlight,
+  SearchHit,
+  SearchPage,
+  SearchQuery,
   TransactionContext,
 } from '@velajs/crud/adapter';
+import {
+  buildFts5Hits,
+  buildFts5Match,
+  FTS5_RANK_KEY,
+  FTS5_SNIPPET_KEY,
+  fts5MinScoreToRank,
+  fts5RankToScore,
+  fts5SnippetHighlight,
+  type Fts5Index,
+  type Fts5PrefixMatch,
+} from './fts5';
 import { ConflictException, CrudException } from '@velajs/crud';
 import { buildKeysetPage } from '@velajs/crud/query';
 import {
@@ -108,6 +127,23 @@ interface DrizzleAdapterOptions {
   /** Soft-delete column, when the model soft-deletes. */
   softDeleteField?: string;
   relations?: Record<string, DrizzleRelation>;
+  /**
+   * FTS5 full-text search for `/search` (SQLite and D1 only). The adapter then
+   * advertises `nativeSearch`: hits are ranked by weighted bm25, counted and
+   * paged in SQL, after the same filters, tenant and soft-delete scope as
+   * `list`.
+   */
+  fts5?: DrizzleFts5Search;
+}
+
+/** The adapter's FTS5 search settings. */
+export interface DrizzleFts5Search {
+  /** The index over this adapter's table (see `defineFts5Index`). */
+  index: Fts5Index;
+  /** Which terms match as prefixes. Default `'last'` (search as you type). */
+  prefix?: Fts5PrefixMatch;
+  /** Tokens per highlight snippet, 1-64. Default 24. */
+  snippetTokens?: number;
 }
 
 export type DrizzleAdapterConfig = DrizzleAdapterOptions &
@@ -209,7 +245,11 @@ export function drizzleAdapter(
   ) {
     throw new Error('D1 requires sqlite and cannot use onOpenTransaction');
   }
-  const nativeCapabilities = [...CAPABILITIES].filter(
+  if (config.fts5 !== undefined) assertFts5Config(config);
+  const nativeCapabilities = [
+    ...CAPABILITIES,
+    ...(config.fts5 ? (['nativeSearch'] as const) : []),
+  ].filter(
     (cap) =>
       (cap !== 'rowLocks' || config.dialect === 'mysql' || supportsAtomicBatch) &&
       (cap !== 'atomicBatch' || supportsAtomicBatch) &&
@@ -294,6 +334,107 @@ export function drizzleAdapter(
   ): Promise<Row | null> => {
     const rows = await checked(db.select().from(table).where(where).limit(1));
     return rows[0] ? parseRow(rows[0]) : null;
+  };
+
+  /** Filters, tenant scope and soft-delete visibility shared by list and search. */
+  const listWhere = ({ filters, options }: Pick<ListQuery, 'filters' | 'options'>) =>
+    andAll(
+      buildWhere(table, filters, dialect),
+      config.softDeleteField === undefined
+        ? undefined
+        : options.onlyDeleted
+          ? sql`${getColumn(table, config.softDeleteField)} IS NOT NULL`
+          : options.withDeleted
+            ? undefined
+            : isNull(getColumn(table, config.softDeleteField)),
+    );
+
+  const search = async (
+    fts5: DrizzleFts5Search,
+    spec: SearchQuery,
+    scope: AdapterScope,
+  ): Promise<SearchPage<Row>> => {
+    const { index } = fts5;
+    const unindexed = spec.fields.filter(({ field }) => !index.fields.includes(field));
+    if (unindexed.length > 0)
+      throw new Error(
+        `drizzleAdapter: search fields [${unindexed.map(({ field }) => field).join(', ')}] are not columns of fts5 index '${index.name}' (indexed: ${index.fields.join(', ')})`,
+      );
+    const searched = spec.fields.map(({ field }) => field);
+    const match = buildFts5Match(spec.term, {
+      mode: spec.mode,
+      prefix: fts5.prefix ?? 'last',
+      columns:
+        searched.length < index.fields.length
+          ? searched.map((field) => index.columnNames[index.fields.indexOf(field)]!)
+          : undefined,
+    });
+    if (match === null || searched.length === 0) return { hits: [], total: 0 };
+
+    const weightOf = new Map(spec.fields.map(({ field, weight }) => [field, weight]));
+    const weights = index.fields.map((field) => {
+      const weight = weightOf.get(field) ?? 1;
+      return Number.isFinite(weight) && weight > 0 ? weight : 1;
+    });
+    const hits = buildFts5Hits(index, match, weights, fts5.snippetTokens ?? 24);
+    const where = andAll(
+      listWhere(spec),
+      spec.minScore > 0 ? lte(hits.rank, fts5MinScoreToRank(spec.minScore)) : undefined,
+    );
+    const db = handle(scope);
+    const countRows = await checked(
+      db
+        .select({ count: sql`count(*)` })
+        .from(table)
+        .innerJoin(hits.source, hits.on)
+        .where(where),
+    );
+    const total = Number(countRows[0]?.count) || 0;
+    const page = spec.options.page ?? 1;
+    const perPage = spec.options.per_page ?? 20;
+    if (total === 0 || (page - 1) * perPage >= total) return { hits: [], total };
+
+    const rows = await checked(
+      db
+        .select({ ...getTableColumns(table), ...hits.selection })
+        .from(table)
+        .innerJoin(hits.source, hits.on)
+        .where(where)
+        .orderBy(
+          drizzleAsc(hits.rank),
+          ...primaryKeys.map((key) => drizzleAsc(getColumn(table, key))),
+        )
+        .limit(perPage)
+        .offset((page - 1) * perPage),
+    );
+    return {
+      total,
+      hits: rows.map((row): SearchHit<Row> => {
+        const record: Row = {};
+        const snippets: unknown[] = [];
+        for (const [key, value] of Object.entries(row)) {
+          if (key === FTS5_RANK_KEY) continue;
+          if (key.startsWith(FTS5_SNIPPET_KEY))
+            snippets[Number(key.slice(FTS5_SNIPPET_KEY.length))] = value;
+          else record[key] = value;
+        }
+        const highlights: Record<string, SearchHighlight[]> = {};
+        const matchedFields: string[] = [];
+        index.fields.forEach((field, i) => {
+          if (!searched.includes(field)) return;
+          const highlight = fts5SnippetHighlight(snippets[i]);
+          if (highlight === null) return;
+          matchedFields.push(field);
+          highlights[field] = [highlight];
+        });
+        return {
+          record: parseRow(record),
+          score: fts5RankToScore(Number(row[FTS5_RANK_KEY])),
+          matchedFields,
+          highlights,
+        };
+      }),
+    };
   };
 
   const nested: NestedWriteDriver<Row> = {
@@ -679,15 +820,6 @@ export function drizzleAdapter(
       const { options } = query;
       const searchTerm = options.search;
 
-      const visibility =
-        config.softDeleteField !== undefined
-          ? options.onlyDeleted
-            ? sql`${getColumn(table, config.softDeleteField)} IS NOT NULL`
-            : options.withDeleted
-              ? undefined
-              : isNull(getColumn(table, config.softDeleteField))
-          : undefined;
-
       // Inline search: literal case-insensitive needle across searchFields.
       const search =
         options.search && options.searchFields && options.searchFields.length > 0
@@ -698,7 +830,7 @@ export function drizzleAdapter(
             )
           : undefined;
 
-      const where = andAll(buildWhere(table, query.filters, dialect), visibility, search);
+      const where = andAll(listWhere(query), search);
 
       const countQuery = checked(
         db
@@ -891,8 +1023,54 @@ export function drizzleAdapter(
     },
 
     ...(config.driver === 'd1' ? {} : { nested }),
+    ...(config.fts5 === undefined
+      ? {}
+      : { search: (spec: SearchQuery, scope: AdapterScope) => search(config.fts5!, spec, scope) }),
     relations,
   });
+}
+
+function assertFts5Config(config: DrizzleAdapterConfig): void {
+  const fts5 = config.fts5!;
+  if (config.driver !== 'd1' && (config.dialect ?? 'sqlite') !== 'sqlite')
+    throw new TypeError('drizzleAdapter: fts5 requires SQLite or D1');
+  const tableName = getTableName(config.table);
+  if (fts5.index.tableName !== tableName)
+    throw new TypeError(
+      `drizzleAdapter: fts5 index '${fts5.index.name}' indexes '${fts5.index.tableName}', not '${tableName}'`,
+    );
+  const prefix = fts5.prefix ?? 'last';
+  if (prefix !== 'last' && prefix !== 'all' && prefix !== 'none')
+    throw new TypeError("drizzleAdapter: fts5.prefix must be 'last', 'all' or 'none'");
+  const tokens = fts5.snippetTokens ?? 24;
+  if (!Number.isInteger(tokens) || tokens < 1 || tokens > 64)
+    throw new TypeError('drizzleAdapter: fts5.snippetTokens must be an integer from 1 to 64');
+  // Drizzle resolves column names through its dialect's casing; the index SQL
+  // must name the same columns, or every search fails at run time.
+  const dialect: unknown = Reflect.get(config.db, 'dialect');
+  const casing: unknown =
+    typeof dialect === 'object' && dialect !== null ? Reflect.get(dialect, 'casing') : undefined;
+  const resolve: unknown =
+    typeof casing === 'object' && casing !== null
+      ? Reflect.get(casing, 'getColumnCasing')
+      : undefined;
+  if (typeof resolve !== 'function') return;
+  const columns = getTableColumns(config.table);
+  const named = [
+    ...fts5.index.fields.map((field, i) => [field, fts5.index.columnNames[i]] as const),
+    ...(fts5.index.contentRowid === undefined
+      ? []
+      : [[fts5.index.contentRowid, fts5.index.contentRowidColumn] as const]),
+  ];
+  for (const [field, name] of named) {
+    const column = Object.hasOwn(columns, field) ? columns[field] : undefined;
+    const actual: unknown =
+      column === undefined ? undefined : Reflect.apply(resolve, casing, [column]);
+    if (actual !== name)
+      throw new TypeError(
+        `drizzleAdapter: fts5 index '${fts5.index.name}' names column '${name}' for '${field}', but the database uses '${String(actual)}'; give defineFts5Index the database's casing`,
+      );
+  }
 }
 
 function requireRelation(config: DrizzleAdapterConfig, relation: string): DrizzleRelation {

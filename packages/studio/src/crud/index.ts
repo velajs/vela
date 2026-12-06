@@ -700,15 +700,19 @@ export class CrudStudioModelSource implements StudioModelSource {
         per_page: perPage,
         ...(request.withDeleted === true ? { withDeleted: true } : {}),
       },
+      minScore: 0,
     };
-    const hits = await entry.adapter.requestScope((scope: AdapterScope) => search(spec, scope));
-    const rows = hits.map((hit) => hit.record);
+    const found = await entry.adapter.requestScope((scope: AdapterScope) => search(spec, scope));
+    const rows = found.hits.map((hit) => hit.record);
+    const totalPages = Math.ceil(found.total / perPage);
     return {
       rows,
       info: {
         page,
         per_page: perPage,
-        has_next_page: rows.length >= perPage,
+        total_count: found.total,
+        total_pages: totalPages,
+        has_next_page: page < totalPages,
         has_prev_page: page > 1,
       },
     };

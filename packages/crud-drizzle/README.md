@@ -58,6 +58,95 @@ The SQLite and PostgreSQL legs have regression coverage. MySQL remains
 untested against a real server. D1 tests use a real workerd D1 binding through
 Miniflare (`tests/crud/d1.test.ts` in the workspace).
 
+## Full-text search with FTS5 (SQLite and D1)
+
+`defineFts5Index()` describes an
+[external-content FTS5 index](https://www.sqlite.org/fts5.html#external_content_tables)
+over a table. The index stores tokens only; text stays in the table, and
+triggers keep the two in step.
+
+```ts
+import { defineFts5Index, drizzleAdapter } from '@velajs/crud-drizzle';
+
+export const articlesFts = defineFts5Index({
+  table: articles,
+  columns: ['titleEn', 'titlePt', 'bodyEn', 'bodyPt'], // FTS5 column order
+  casing: 'snake_case', // the database's: drizzle(env.DB, { casing: 'snake_case' })
+  contentRowid: 'searchRowid', // a stable integer column; see below
+});
+
+const adapter = drizzleAdapter({
+  driver: 'd1',
+  db: drizzle(env.DB, { casing: 'snake_case' }),
+  table: articles,
+  fts5: { index: articlesFts }, // prefix: 'last' | 'all' | 'none', snippetTokens
+});
+```
+
+Give the resource `/search` and its weights:
+
+```ts
+defineCrudFeature({
+  path: '/articles',
+  model: articleModel,
+  only: ['list', 'read', 'search'],
+  search: {
+    fields: { titleEn: { weight: 3 }, titlePt: { weight: 3 }, bodyEn: {}, bodyPt: {} },
+    defaultMode: 'all', // every word must match unless ?mode= says otherwise
+    minQueryLength: 1,
+  },
+});
+```
+
+`GET /articles/search?q=knot ru` then:
+
+- matches without regard to case or accents (`acao` finds `Ação`) with the
+  default tokenizer `unicode61 remove_diacritics 2`; there is no stemming;
+- treats the last term as a prefix (`ru*`), so results follow typing;
+- ranks by `bm25()` with the field weights, best first, then the primary key;
+  `?sort=` does not apply to search;
+- counts and pages in SQL, after the same filters, tenant scope, read pushdown
+  and soft-delete visibility as `list`. When the model has a row `read`
+  policy, the engine filters up to 1,000 ranked candidates itself, as the
+  list fallback does;
+- compiles the query to quoted FTS5 terms bound as one parameter, so FTS5
+  syntax typed by a user (`OR`, `NEAR`, `*`, `col:`) is plain text. A query
+  without letters or digits matches nothing;
+- restricts matching to `?fields=` (an FTS5 column filter), drops hits below
+  `?minScore=` in SQL, and scores hits in `[0, 1)` from their rank;
+- with `?highlight=true`, returns snippets of the stored text as
+  `{ text, ranges }`, never HTML.
+
+Hits are shaped like list rows (`projectPage`, computed fields, masks,
+`transformList`, field selection, response contract). List `?search=` stays a
+substring match over `searchFields`.
+
+### Migrations
+
+`articlesFts.migration()` returns the statements that create the virtual table,
+its insert, update and delete triggers, and fill it from existing rows. Put
+them in a migration, one statement per line ending in `;`. With drizzle-kit,
+create an empty migration (`drizzle-kit generate --custom --name articles_fts`)
+and separate the statements with `--> statement-breakpoint`. Wrangler's D1
+migration runner applies the trigger bodies as written.
+
+Changing the indexed columns needs a new migration: `dropMigration()`, then
+`migration()`. Run `rebuild()` after writes that bypass the triggers.
+`wrangler d1 export` cannot export virtual tables: drop the index, export,
+then create it again.
+
+### Stable rowids
+
+By default the index links rows through SQLite's implicit `rowid`. A table
+without an `INTEGER PRIMARY KEY` (text ids, for example) may have its rowids
+renumbered by `VACUUM`, which silently breaks an external-content index. Give
+such a table an integer column that never changes, unique and not null, and
+name it as `contentRowid`. Otherwise run `rebuild()` after maintenance.
+
+`casing` must match the database's: columns declared without an explicit name
+are stored under the converted name (`titleEn` → `title_en`). The adapter
+compares the names and rejects an index that disagrees with its database.
+
 ### D1 query budgets
 
 The adapter checks compiled D1 statements against the [100 bound parameter

@@ -27,6 +27,19 @@ export interface SearchFieldConfig {
   type?: 'text' | 'keyword' | 'array';
 }
 
+/** `/search` configuration on a resource. */
+export interface SearchConfig {
+  /** Weighted searchable fields (else the resource's `searchFields`, weight 1). */
+  fields?: Record<string, SearchFieldConfig>;
+  /** Mode when `?mode=` is absent or unknown. Default `'any'`. */
+  defaultMode?: SearchMode;
+  /**
+   * Shortest accepted `q`, after trimming; shorter queries answer 400.
+   * Default 2. With 0, an empty `q` answers an empty page.
+   */
+  minQueryLength?: number;
+}
+
 // ---------------------------------------------------------------------------
 // Tokenization
 // ---------------------------------------------------------------------------
@@ -92,12 +105,15 @@ export function tokenizeQuery(query: string, mode: SearchMode): string[] {
   return tokenize(query);
 }
 
-/** Parse a search mode string; falls back to `'any'`. */
-export function parseSearchMode(value: string | undefined): SearchMode {
-  if (value === 'all' || value === 'phrase') {
+/** Parse a search mode string; anything else (or nothing) is `fallback`. */
+export function parseSearchMode(
+  value: string | undefined,
+  fallback: SearchMode = 'any',
+): SearchMode {
+  if (value === 'any' || value === 'all' || value === 'phrase') {
     return value;
   }
-  return 'any';
+  return fallback;
 }
 
 // ---------------------------------------------------------------------------

@@ -25,7 +25,7 @@ import type {
   Lookup,
   Page,
   ReadOptions,
-  SearchHit,
+  SearchPage,
   SearchQuery,
 } from '@velajs/crud/adapter';
 import { StudioModule } from '../src';
@@ -296,7 +296,7 @@ function memoryAdapter(model: Model, db: MemoryDb, caps: AdapterCapability[]): C
   }
 
   if (capabilities.has('nativeSearch')) {
-    adapter.search = async (spec: SearchQuery): Promise<Array<SearchHit<Row>>> => {
+    adapter.search = async (spec: SearchQuery): Promise<SearchPage<Row>> => {
       const term = spec.term.toLowerCase();
       const fields = spec.fields.map((f) => f.field);
       const rows = applyFilters(visibleLive([...store.values()]), spec.filters).filter((r) =>
@@ -308,7 +308,10 @@ function memoryAdapter(model: Model, db: MemoryDb, caps: AdapterCapability[]): C
       );
       const page = spec.options.page ?? 1;
       const per = spec.options.per_page ?? 20;
-      return rows.slice((page - 1) * per, page * per).map((record) => ({ record, score: 1 }));
+      return {
+        hits: rows.slice((page - 1) * per, page * per).map((record) => ({ record, score: 1 })),
+        total: rows.length,
+      };
     };
   }
 

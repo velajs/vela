@@ -7,7 +7,7 @@ import type {
   AggregateSpec,
   ListQuery,
   Page,
-  SearchHit,
+  SearchPage,
   SearchQuery,
 } from '../../../adapter/query-types';
 import { matchesFilter } from '../../../query/filters';
@@ -59,12 +59,15 @@ function fakeAdapter(store: Map<string, Row>, opts: FakeOptions = {}) {
   if (opts.nativeSearch) caps.push('nativeSearch');
   if (opts.nativeAggregate) caps.push('aggregate');
 
-  const search = vi.fn(async (spec: SearchQuery): Promise<Array<SearchHit<Row>>> => {
+  const search = vi.fn(async (spec: SearchQuery): Promise<SearchPage<Row>> => {
     const rows = applyFilters(visibleRows(spec.options.withDeleted ?? false, false), {
       filters: spec.filters,
       options: {},
     });
-    return runSearchFallback(rows, spec);
+    const hits = runSearchFallback(rows, spec).filter((hit) => hit.score >= spec.minScore);
+    const page = spec.options.page ?? 1;
+    const perPage = spec.options.per_page ?? 20;
+    return { hits: hits.slice((page - 1) * perPage, page * perPage), total: hits.length };
   });
 
   const aggregate = vi.fn(async (spec: AggregateSpec): Promise<AggregateResult> => {

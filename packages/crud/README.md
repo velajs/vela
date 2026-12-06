@@ -161,6 +161,37 @@ after-hooks after it committed (they cannot undo it). See
 [the CRUD guide](../../docs/crud/README.md#same-tenant-references) for the exact
 guarantees.
 
+## Search
+
+The `search` verb (`GET <path>/search?q=`) ranks rows by relevance across the
+weighted fields in `search.fields` (or `searchFields`, weight 1):
+
+```ts
+defineCrudFeature({
+  path: '/articles',
+  model: articleModel,
+  only: ['list', 'read', 'search'],
+  search: {
+    fields: { title: { weight: 3 }, body: {} },
+    defaultMode: 'all', // when ?mode= (any | all | phrase) is absent; default 'any'
+    minQueryLength: 1, // shorter q answers 400; 0 answers an empty q with an empty page
+  },
+});
+```
+
+It takes the list filters, `?fields=` to search fewer fields, `?minScore=`
+(0 to 1), `?highlight=true` and offset paging. An adapter with `nativeSearch`,
+such as `@velajs/crud-drizzle` with an FTS5 index, ranks, counts and pages in
+the database. Otherwise the engine scores a scan of at most 1,000 rows. When
+the model has a row `read` policy, the engine filters at most 1,000 ranked
+candidates itself and pages the rest. Items are shaped like list rows
+(`projectPage`, computed fields, masks, `transformList`, selection, response
+contract) and wrapped as `{ item, score, matchedFields, highlights? }`.
+
+A native adapter's `search(spec, scope)` returns `{ hits, total }`: the
+`spec.options.page`/`per_page` window of hits scoring at least `spec.minScore`,
+best first, and how many match in all.
+
 ## Custom adapters
 
 Adapters expose an explicit `runtime` capability view for the engine. Build

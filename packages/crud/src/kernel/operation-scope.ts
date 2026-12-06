@@ -133,9 +133,11 @@ export async function prepareOperation(
     );
   const filters = (input: FilterCondition[]): FilterCondition[] => [
     ...input,
-    ...Object.entries(fixed).map(
-      ([field, value]): FilterCondition => ({ field, operator: 'eq', value }),
-    ),
+    ...Object.entries(fixed).map(([field, value]): FilterCondition => ({
+      field,
+      operator: 'eq',
+      value,
+    })),
     ...(condition ? [predicateFilter(condition)] : []),
   ];
   const lookup = (input: Lookup): Lookup => ({

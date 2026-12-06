@@ -66,6 +66,7 @@ export {
   termFrequency,
   tokenize,
   tokenizeQuery,
+  type SearchConfig,
   type SearchFieldConfig,
 } from './search';
 
