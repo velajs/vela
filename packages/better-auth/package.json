@@ -80,7 +80,7 @@
   },
   "peerDependencies": {
     "@velajs/vela": "workspace:^",
-    "better-auth": ">=1.2.0",
+    "better-auth": "^1.7.29",
     "hono": ">=4"
   },
   "engines": {

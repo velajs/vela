@@ -14,7 +14,14 @@
  * `attachIncludes` (packages/core/src/kernel/verbs.ts).
  */
 import { describe, expect, test } from 'vitest';
-import { type ConformanceRecord, createRecord, expectSuccess, setupConformance } from '../contract';
+import {
+  type ConformanceRecord,
+  createRecord,
+  expectError,
+  expectSuccess,
+  jsonInit,
+  setupConformance,
+} from '../contract';
 import { conformanceAdapters } from '../adapters';
 
 describe.each(conformanceAdapters)('adapter: $name', (descriptor) => {
@@ -32,7 +39,7 @@ describe.each(conformanceAdapters)('adapter: $name', (descriptor) => {
     return result.parent;
   };
 
-  test('relation include scoping (?include=parent): cross-tenant parents resolve to null', async () => {
+  test('relation include scoping (?include=parent): cross-tenant parents are refused and never embedded', async () => {
     const { app } = ctx();
 
     // A parent owned by tenant B.
@@ -43,21 +50,46 @@ describe.each(conformanceAdapters)('adapter: $name', (descriptor) => {
       asTenant(tenantB),
     );
 
-    // A child owned by tenant A pointing at tenant B's parent (cross-tenant FK).
-    const childCross = await createRecord(
-      app,
-      '/tenant-items',
-      {
-        name: 'Child cross',
-        email: 'rel-child-cross@conformance.test',
-        role: 'user',
-        age: 10,
-        parentId: parentB.id,
-      },
-      asTenant(tenantA),
+    // A child owned by tenant A cannot point at tenant B's parent: the write is
+    // refused exactly as one naming a parent that does not exist.
+    const crossBody = {
+      name: 'Child cross',
+      email: 'rel-child-cross@conformance.test',
+      role: 'user',
+      age: 10,
+    };
+    const cross = await expectError(
+      await app.request(
+        '/tenant-items',
+        jsonInit('POST', { ...crossBody, parentId: parentB.id }, asTenant(tenantA)),
+      ),
+      400,
+      'VALIDATION_ERROR',
     );
+    const missing = await expectError(
+      await app.request(
+        '/tenant-items',
+        jsonInit(
+          'POST',
+          { ...crossBody, parentId: '00000000-0000-4000-8000-000000000000' },
+          asTenant(tenantA),
+        ),
+      ),
+      400,
+      'VALIDATION_ERROR',
+    );
+    expect(cross).toEqual(missing);
 
-    // Tenant A's include must NOT expose tenant B's parent.
+    // Nor can an update repoint an existing child there.
+    const childCross = await createRecord(app, '/tenant-items', crossBody, asTenant(tenantA));
+    await expectError(
+      await app.request(
+        `/tenant-items/${childCross.id}`,
+        jsonInit('PATCH', { parentId: parentB.id }, asTenant(tenantA)),
+      ),
+      400,
+      'VALIDATION_ERROR',
+    );
     expect(await readParent(childCross.id, tenantA)).toBeNull();
 
     // A same-tenant parent IS embedded.

@@ -497,8 +497,12 @@ Custom authentication integrations can keep provider payload in
 disappear after clear, expiry, or any ordinary identity replacement, including replacement
 with the same principal. Trusted tenant admission calls
 `setTrustedRequestTenant(request, expectedIdentity, tenantId)` only after checking membership.
-That operation requires the exact current live identity and cannot switch an already-bound tenant.
-It preserves the authentication payload without changing principal, roles, claims, or expiry.
+That operation requires the exact current live identity and cannot switch an already-bound tenant
+unless the admission passes `{ rebind: true }` after checking membership of the new tenant
+(`TenantModule`'s `identityTenantConflict: 'selector'`). It preserves the authentication payload
+without changing principal, claims, or expiry. Roles change only when the admission passes the
+principal's roles in the tenant (`{ roles }`, from an `authorize` grant); they then replace the
+roles authentication published.
 
 For an HTTP-backed custom dispatcher, call
 `bindTrustedRequestContext(context, originalRequest)` before running policy guards. This

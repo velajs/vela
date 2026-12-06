@@ -18,6 +18,7 @@ import { buildHookContext, buildPolicyContext } from './verb-helpers';
 import { parseIdentifier } from './identifier';
 import { CrudTransactionScope } from './transaction';
 import type { AtomicCommand } from '../adapter/atomic';
+import { assertReferencesInTenant, checkedReferences } from './references';
 
 type Row = Record<string, unknown>;
 export type AuthorizationPlan =
@@ -132,9 +133,11 @@ export async function prepareOperation(
     );
   const filters = (input: FilterCondition[]): FilterCondition[] => [
     ...input,
-    ...Object.entries(fixed).map(
-      ([field, value]): FilterCondition => ({ field, operator: 'eq', value }),
-    ),
+    ...Object.entries(fixed).map(([field, value]): FilterCondition => ({
+      field,
+      operator: 'eq',
+      value,
+    })),
     ...(condition ? [predicateFilter(condition)] : []),
   ];
   const lookup = (input: Lookup): Lookup => ({
@@ -161,6 +164,11 @@ export async function prepareOperation(
     if (create && condition && !matchesPredicate(result, condition)) throw new ForbiddenException();
     return result;
   };
+  // Every stored reference column must resolve inside the request's tenant,
+  // whichever verb writes it (create, update, upsert, batch, import, clone, bulk).
+  const references = checkedReferences(base.name, base.model, adapter.relations);
+  const verifyReferences = (rows: readonly Row[], scope: AdapterScope): Promise<void> =>
+    assertReferencesInTenant(references, adapter.relations, rows, req.vars.tenantId, scope);
   const events = new WeakMap<AdapterScope, CommitMutation[]>();
   const record = (
     scope: AdapterScope,
@@ -243,6 +251,7 @@ export async function prepareOperation(
     transaction: (fn, ctx) => run(adapter.transaction.bind(adapter), fn, ctx),
     create: async (row, scope) => {
       const values = input(row, true);
+      await verifyReferences([values], scope);
       if (base.model.versioning) values.version = 1;
       const result = await adapter.create(values, scope);
       record(scope, 'create', result);
@@ -252,6 +261,7 @@ export async function prepareOperation(
     readOne: (key, opts, scope) => adapter.readOne(lookup(key), opts, scope),
     update: async (key, row, scope) => {
       const patch = input(row);
+      await verifyReferences([patch], scope);
       const prior =
         base.model.versioning || additionalAudit
           ? await adapter.readOne(lookup(key), {}, scope)
@@ -286,19 +296,29 @@ export async function prepareOperation(
   if (adapter.atomicBatch) {
     const atomic = adapter.atomicBatch;
     const operations = new WeakMap<AtomicCommand, 'create' | 'update' | 'delete'>();
+    // Commands are built synchronously; their reference columns are checked
+    // when the batch executes, before any statement is sent.
+    const written = new WeakMap<AtomicCommand, Row>();
     const track = <T>(
       command: AtomicCommand<T>,
       operation: 'create' | 'update' | 'delete',
+      row?: Row,
     ): AtomicCommand<T> => {
       operations.set(command, operation);
+      if (row) written.set(command, row);
       return command;
     };
     wrapped.atomicBatch = {
       ...atomic,
       owner: atomic.owner,
-      create: (row, options) => track(atomic.create(input(row, true), options), 'create'),
-      update: (key, row, options) =>
-        track(atomic.update(lookup(key), input(row), options), 'update'),
+      create: (row, options) => {
+        const values = input(row, true);
+        return track(atomic.create(values, options), 'create', values);
+      },
+      update: (key, row, options) => {
+        const patch = input(row);
+        return track(atomic.update(lookup(key), patch, options), 'update', patch);
+      },
       delete: (key, options, write) => track(atomic.delete(lookup(key), options, write), 'delete'),
       execute: (commands, context) => {
         if (req.transaction)
@@ -306,6 +326,13 @@ export async function prepareOperation(
         return run(
           (work) => work({ tx: undefined }),
           async (scope) => {
+            await verifyReferences(
+              commands.flatMap((command) => {
+                const row = written.get(command);
+                return row ? [row] : [];
+              }),
+              scope,
+            );
             const results = await atomic.execute(commands, context);
             results.forEach((result, index) => {
               const operation = operations.get(commands[index]!);
@@ -347,10 +374,10 @@ export async function prepareOperation(
     };
   if (adapter.createMany)
     wrapped.createMany = async (rows, scope) => {
+      const values = rows.map((row) => input(row, true));
+      await verifyReferences(values, scope);
       const result = await adapter.createMany!(
-        rows.map((row) =>
-          base.model.versioning ? { ...input(row, true), version: 1 } : input(row, true),
-        ),
+        values.map((row) => (base.model.versioning ? { ...row, version: 1 } : row)),
         scope,
       );
       result.forEach((row) => record(scope, 'create', row));
@@ -358,7 +385,9 @@ export async function prepareOperation(
     };
   if (adapter.updateWhere)
     wrapped.updateWhere = async (query, patch, scope) => {
-      const result = await adapter.updateWhere!(filters(query), input(patch), scope);
+      const values = input(patch);
+      await verifyReferences([values], scope);
+      const result = await adapter.updateWhere!(filters(query), values, scope);
       result.records?.forEach((row) => record(scope, 'update', row));
       if (!result.records && result.count > 0 && cfg.afterCommit)
         events.get(scope)?.push(Object.freeze({ operation: 'updateMany', count: result.count }));
@@ -368,8 +397,10 @@ export async function prepareOperation(
     wrapped.upsertOne = async (spec, scope) => {
       if ((condition || Object.keys(fixed).length) && !adapter.capabilities.has('scopedUpsert'))
         throw new CrudException('Scoped native upsert is not supported', 400, 'UPSERT_UNSUPPORTED');
+      const values = input(spec.values, true);
+      await verifyReferences([values], scope);
       const result = await adapter.upsertOne!(
-        { ...spec, values: input(spec.values, true), scope: filters(spec.scope ?? []) },
+        { ...spec, values, scope: filters(spec.scope ?? []) },
         scope,
       );
       record(scope, 'upsert', result.row);

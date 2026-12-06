@@ -62,6 +62,38 @@ describe('trusted request identity', () => {
     expect(first.get(request)).toBeUndefined();
   });
 
+  it('rebinds a bound tenant and replaces roles only when the admission asks', () => {
+    const request = new Request('https://test.invalid');
+    const payload = createTrustedRequestIdentityStore<string>();
+    setTrustedRequestIdentity(request, { principal, tenantId: 'tenant-1', roles: ['global'] });
+    const original = getTrustedRequestIdentity(request)!;
+    payload.set(request, 'session');
+    expect(() => setTrustedRequestTenant(request, original, 'tenant-2')).toThrow(/bound tenant/);
+    expect(() => setTrustedRequestTenant(request, original, 'tenant-2', { rebind: false })).toThrow(
+      /bound tenant/,
+    );
+    expect(() =>
+      setTrustedRequestTenant(request, original, 'tenant-2', {
+        rebind: 'yes' as unknown as boolean,
+      }),
+    ).toThrow(/rebind/);
+    expect(() =>
+      setTrustedRequestTenant(request, original, 'tenant-2', { rebind: true, roles: [''] }),
+    ).toThrow(/role/);
+    expect(getTrustedRequestIdentity(request)).toBe(original);
+    const rebound = setTrustedRequestTenant(request, original, 'tenant-2', {
+      rebind: true,
+      roles: ['editor'],
+    });
+    expect(rebound).toEqual({ principal, tenantId: 'tenant-2', roles: ['editor'] });
+    expect(Object.isFrozen(rebound.roles)).toBe(true);
+    expect(payload.get(request)).toBe('session');
+    // Roles alone may be set on the tenant already bound.
+    const narrowed = setTrustedRequestTenant(request, rebound, 'tenant-2', { roles: ['viewer'] });
+    expect(narrowed).toEqual({ principal, tenantId: 'tenant-2', roles: ['viewer'] });
+    expect(setTrustedRequestTenant(request, narrowed, 'tenant-2')).toBe(narrowed);
+  });
+
   it('cannot enrich or recover payload from expired or failed authentication', () => {
     vi.useFakeTimers();
     vi.setSystemTime(1000);

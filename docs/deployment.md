@@ -234,7 +234,8 @@ Projects created by `vela new` build with Vite 8 and `@cloudflare/vite-plugin`.
 Do not pass `--config wrangler.jsonc` to `wrangler deploy` for such a project:
 an explicit configuration bypasses the redirect, and Wrangler then bundles
 `src/worker.ts` itself with esbuild, which emits no decorator metadata. The
-application would then fail at startup with `MissingInjectionMetadataError`.
+application would then fail at startup with `MissingInjectionMetadataError`,
+unless it names every constructor token; see [build without Vite](#build-without-vite).
 
 The Vite build also copies `.dev.vars` into `dist/<worker>/` so `pnpm preview`
 can serve the build with local secrets. Wrangler does not upload it, and the
@@ -242,6 +243,99 @@ starter's ignore file excludes `dist/`; do not publish `dist/` any other way.
 Vite does not minify the Worker by default. If you enable `build.minify`, also
 set `build.rolldownOptions.output.keepNames: true` so class names, which appear
 in module ids and diagnostics, survive. See [tooling](tooling.md#build-pipeline).
+
+## Build without Vite
+
+Wrangler bundles a TypeScript `main` itself with esbuild when there is no Vite
+build to deploy: `wrangler deploy --config wrangler.jsonc`, `wrangler dev`
+without the Vite plugin, or a project that never adopted Vite. esbuild compiles
+legacy decorators when `tsconfig.json` sets `experimentalDecorators`, but it
+never emits `design:paramtypes`. Vela still knows every token you name
+explicitly; it only loses injection by parameter type. A class with a constructor
+parameter it cannot resolve is refused when the application is created, before
+anything is constructed:
+
+```text
+MissingInjectionMetadataError: HelloController declares 1 constructor parameter but no
+design:paramtypes were emitted for parameter #0. Enable emitDecoratorMetadata in your
+build or add @Inject(Token) to parameter #0. ...
+```
+
+There are three ways to build. `tests/build/wrangler-esbuild.test.mjs` bundles each
+with Wrangler and runs it in workerd (`pnpm test:build`).
+
+### Vite (recommended)
+
+What `vela new` sets up and the section above describes: Oxc emits the metadata,
+`vite build` writes the Worker, and `wrangler deploy` without `--config` uploads
+that output. Nothing in the application changes.
+
+### Wrangler's esbuild with explicit tokens
+
+Name a token for every constructor parameter of every class the container builds
+(providers, controllers, guards, interceptors, filters, gateways), and turn on
+legacy decorators in the tsconfig Wrangler reads (the one nearest `main`, or the
+`tsconfig` key of the Wrangler file):
+
+```jsonc
+// tsconfig.json
+{ "compilerOptions": { "experimentalDecorators": true, "target": "es2022" } }
+```
+
+```ts
+@Injectable()
+class Greeter {
+  constructor(@Inject(GREETING) private readonly word: string) {}
+}
+
+@Controller('/hello')
+class HelloController {
+  constructor(@Inject(Greeter) private readonly greeter: Greeter) {}
+}
+```
+
+Without `experimentalDecorators`, esbuild reads `@` as a standard decorator and
+fails the build with "Parameter decorators only work when experimental decorators
+are enabled". Decorators can also be called as functions, which needs no decorator
+syntax at all; Vela's own packages are written this way:
+
+```ts
+class Greeter {
+  constructor(private readonly word: string) {}
+}
+Injectable()(Greeter);
+Inject(GREETING)(Greeter, undefined, 0);
+```
+
+Handler parameters carry no inferred types either. Pass request schemas to the
+parameter decorators (`@Body(CreateTodo)`, `@Query(ListQuery)`) or declare a
+`defineRoute` contract, rather than relying on a parameter's declared class.
+
+### A separate SWC step
+
+Compile the sources with SWC first, then let Wrangler bundle the JavaScript it
+wrote. SWC emits the same metadata as Oxc, so injection by type works unchanged:
+
+```js
+// build.mjs, run before `wrangler deploy`; main = "build/worker.js" in the Wrangler file
+import { transformFileSync } from '@swc/core';
+// for each src/**/*.ts file:
+const { code } = transformFileSync(file, {
+  swcrc: false,
+  jsc: {
+    target: 'es2022',
+    parser: { syntax: 'typescript', decorators: true },
+    transform: { legacyDecorator: true, decoratorMetadata: true },
+    keepClassNames: true,
+  },
+  module: { type: 'es6' },
+});
+```
+
+The `@swc/cli` equivalent is `swc src -d build` with the same options in
+`.swcrc`; a Wrangler `build.command` can run it so `wrangler dev` and
+`wrangler deploy` rebuild first. Keep class names (`keepClassNames`): they
+appear in module ids and diagnostics.
 
 ## Environment types and secrets
 

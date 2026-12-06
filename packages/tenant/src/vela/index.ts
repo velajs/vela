@@ -11,6 +11,7 @@ import {
   Reflector,
   ForbiddenException,
   BadRequestException,
+  NotFoundException,
   type CanActivate,
   type ExecutionContext,
   type GuardPhase,
@@ -30,6 +31,7 @@ import {
   type TenantContextReader,
   type TenantServiceOptions,
   type TenantSelector,
+  type TenantSelectorRoute,
   type TenantRunOptions,
 } from '../index';
 
@@ -86,7 +88,23 @@ export const TenantRequired = () => requirement('required');
 export const TenantOptional = () => requirement('optional');
 export const TenantIgnored = () => requirement('ignored');
 export interface TenantModuleOptions extends TenantServiceOptions {
+  /** How a request selects its tenant. Default: the `x-tenant-id` header. */
   selector?: TenantSelector;
+  /**
+   * Status of a denied admission: an unknown tenant, a principal that is not a
+   * member, or a selection that conflicts with the identity's tenant. `404`
+   * answers all of them as a missing resource, so responses do not reveal
+   * which tenants exist. Default `403`.
+   */
+  deniedStatus?: 403 | 404;
+  /**
+   * When the request selects a tenant other than the one the verified identity
+   * is bound to (for Better Auth, the session's active organization):
+   * `'reject'` (default) denies the request; `'selector'` admits the selected
+   * tenant instead. Lookup and `authorize` still run for it, and the request
+   * identity is rebound to it for the rest of the pipeline.
+   */
+  identityTenantConflict?: 'reject' | 'selector';
   /** Select tenant admission input; non-WebSocket adapters must first publish canonical identity. */
   resolve?: (
     context: ExecutionContext,
@@ -151,6 +169,22 @@ export class TenantGuard implements CanActivate {
       throw new ForbiddenException('Tenant configuration is ambiguous');
     const service = candidates[0]!,
       config = options[0]!;
+    if (
+      config.deniedStatus !== undefined &&
+      config.deniedStatus !== 403 &&
+      config.deniedStatus !== 404
+    )
+      throw new TypeError('TenantModule deniedStatus must be 403 or 404');
+    if (
+      config.identityTenantConflict !== undefined &&
+      config.identityTenantConflict !== 'reject' &&
+      config.identityTenantConflict !== 'selector'
+    )
+      throw new TypeError("TenantModule identityTenantConflict must be 'reject' or 'selector'");
+    const deny = (): Error =>
+      config.deniedStatus === 404
+        ? new NotFoundException('Not Found')
+        : new ForbiddenException('Tenant access denied');
     const requestContext =
       context.getType() === 'http' ? container.resolve(REQUEST_CONTEXT) : undefined;
     const request = getTrustedContextRequest(context);
@@ -158,8 +192,17 @@ export class TenantGuard implements CanActivate {
     const canonical = context.getType() !== 'ws';
     let input = await config.resolve?.(context);
     if (!input) {
-      const id =
-        (request ? (config.selector ?? headerTenant())(request) : undefined) ?? identity?.tenantId;
+      let selected: string | undefined;
+      if (request) {
+        try {
+          selected = await (config.selector ?? headerTenant())(request, routeOf(context));
+        } catch (error) {
+          if (!(error instanceof TenantError)) throw error;
+          if (error.code === 'INVALID_TENANT') throw new BadRequestException('Invalid tenant');
+          throw deny();
+        }
+      }
+      const id = selected ?? identity?.tenantId;
       if (id !== undefined && !identity)
         throw new ForbiddenException('Tenant selector requires authenticated identity');
       if (id !== undefined && identity)
@@ -179,8 +222,14 @@ export class TenantGuard implements CanActivate {
     // Optional permits absence of a selector, never unauthenticated admission.
     if (canonical && !identity)
       throw new ForbiddenException('Tenant admission requires authenticated identity');
-    if (identity?.tenantId && identity.tenantId !== input.tenantId)
-      throw new ForbiddenException('Conflicting tenant identity');
+    const rebind =
+      identity?.tenantId !== undefined &&
+      identity.tenantId !== input.tenantId &&
+      config.identityTenantConflict === 'selector';
+    if (identity?.tenantId && identity.tenantId !== input.tenantId && !rebind)
+      throw config.deniedStatus === 404
+        ? deny()
+        : new ForbiddenException('Conflicting tenant identity');
     if (
       identity &&
       (identity.principal.issuer !== input.principal.issuer ||
@@ -200,14 +249,17 @@ export class TenantGuard implements CanActivate {
     try {
       tenant = await service.admit(input);
     } catch (error) {
-      if (error instanceof TenantError) throw new ForbiddenException('Tenant access denied');
+      if (error instanceof TenantError) throw deny();
       throw error;
     }
     let admittedIdentity = identity;
     if (canonical) {
       if (!identity || getTrustedContextIdentity(context) !== identity)
         throw new ForbiddenException('Identity changed during tenant admission');
-      admittedIdentity = setTrustedContextTenant(context, identity, tenant.id);
+      admittedIdentity = setTrustedContextTenant(context, identity, tenant.id, {
+        ...(rebind ? { rebind: true } : {}),
+        ...(tenant.roles === undefined ? {} : { roles: tenant.roles }),
+      });
     }
     state().publish(
       tenant,
@@ -221,6 +273,17 @@ export class TenantGuard implements CanActivate {
     requestContext?.hono.set('tenantId' as never, tenant.id as never);
     return true;
   }
+}
+/** Route parameters of an HTTP request; other transports have none. */
+function routeOf(context: ExecutionContext): TenantSelectorRoute | undefined {
+  if (context.getType() !== 'http') return undefined;
+  const hono = context.switchToHttp().getResponse();
+  return {
+    param: (name) => {
+      const value: unknown = hono.req.param(name);
+      return typeof value === 'string' ? value : undefined;
+    },
+  };
 }
 // This package is authored without decorator syntax.
 Injectable()(TenantGuard);

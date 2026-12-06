@@ -76,6 +76,31 @@ import {
 export type { AnyResource } from './verb-helpers';
 
 type Row = Record<string, unknown>;
+
+/** The adapter cannot run callbacks in a transaction but writes one row atomically (D1). */
+function lacksCallbackTransactions(resource: AnyResource): boolean {
+  const capabilities = resource.config.adapter.capabilities;
+  return !capabilities.has('transactions') && capabilities.has('atomicMutations');
+}
+
+/** The resource opted into ordered, non-transactional hooks. */
+function orderedHooks(resource: AnyResource): boolean {
+  return (
+    resource.config.hooks?.withoutTransaction === 'ordered' &&
+    !resource.config.adapter.capabilities.has('transactions')
+  );
+}
+
+function transactionUnsupported(verb: 'create' | 'update' | 'delete', hooks: boolean): never {
+  throw new CrudException(
+    hooks
+      ? `The ${verb} hooks need callback transactions, which this adapter does not have. ` +
+          "Set hooks.withoutTransaction: 'ordered' to run them in order around one atomic write"
+      : `This ${verb} requires callback transactions`,
+    400,
+    'TRANSACTION_UNSUPPORTED',
+  );
+}
 // ---------------------------------------------------------------------------
 // Verbs
 // ---------------------------------------------------------------------------
@@ -98,12 +123,15 @@ export async function executeCreate(
   const nestedDriver = nested.size > 0 ? requireNestedDriver(resource) : undefined;
   const policyCtx = buildPolicyContext(req);
 
-  // A single INSERT is atomic on D1. After-hooks/nested writes require rollback.
+  // A single INSERT is atomic on D1. Nested writes require rollback; hooks
+  // require it unless the resource opted into ordered hooks.
+  const hooked = Boolean(config.hooks?.beforeCreate || config.hooks?.afterCreate);
+  if (hooked && !nestedDriver && lacksCallbackTransactions(resource) && !orderedHooks(resource))
+    transactionUnsupported('create', true);
   const createScope =
     config.adapter.capabilities.has('transactions') ||
     nestedDriver ||
-    config.hooks?.beforeCreate ||
-    config.hooks?.afterCreate
+    (hooked && !orderedHooks(resource))
       ? config.adapter.transaction.bind(config.adapter)
       : config.adapter.requestScope.bind(config.adapter);
   const record = await createScope(async (scope) => {
@@ -248,10 +276,7 @@ export async function executeUpdate(
   const { main: patchMain, nested } = splitNested(patch, nestedUpdateRelations(model));
   const nestedDriver = nested.size > 0 ? requireNestedDriver(resource) : undefined;
 
-  if (
-    !config.adapter.capabilities.has('transactions') &&
-    config.adapter.capabilities.has('atomicMutations')
-  ) {
+  if (lacksCallbackTransactions(resource)) {
     if (
       nestedDriver ||
       model.policies?.write ||
@@ -259,20 +284,36 @@ export async function executeUpdate(
       model.policies?.readPushdown ||
       model.versioning ||
       model.audit ||
-      config.etag ||
-      config.hooks?.beforeUpdate ||
-      config.hooks?.afterUpdate
+      config.etag
     ) {
-      throw new CrudException(
-        'This update requires callback transactions',
-        400,
-        'TRANSACTION_UNSUPPORTED',
-      );
+      transactionUnsupported('update', false);
     }
-    const current = await config.adapter.requestScope(
-      (scope) => config.adapter.update(lookup, applyManagedUpdateFields(model, patchMain), scope),
-      txCtx(req),
-    );
+    const beforeUpdate = config.hooks?.beforeUpdate;
+    const afterUpdate = config.hooks?.afterUpdate;
+    if ((beforeUpdate || afterUpdate) && !orderedHooks(resource))
+      transactionUnsupported('update', true);
+    // Ordered hooks: pre-read, before-hook, one scoped atomic UPDATE, then the
+    // after-hook on the committed row. Nothing here can roll the write back.
+    const current = await config.adapter.requestScope(async (scope) => {
+      if (!beforeUpdate && !afterUpdate)
+        return config.adapter.update(lookup, applyManagedUpdateFields(model, patchMain), scope);
+      const ctx = buildHookContext(req, scope);
+      const prior = await config.adapter.readOne(lookup, {}, scope);
+      if (!prior) throw new NotFoundException(model.name, lookup.value);
+      let managed = applyManagedUpdateFields(model, patchMain);
+      if (beforeUpdate) managed = (await beforeUpdate(ctx, managed, prior)) ?? managed;
+      let updated = await config.adapter.update(lookup, managed, scope);
+      if (!updated) throw new NotFoundException(model.name, lookup.value);
+      if (afterUpdate) {
+        updated = await runBeforeChain(
+          config.hooks?.afterMode ?? 'sequential',
+          [(hookCtx, record) => afterUpdate(hookCtx, prior, record)],
+          ctx,
+          updated,
+        );
+      }
+      return updated;
+    }, txCtx(req));
     if (!current) throw new NotFoundException(model.name, lookup.value);
     return {
       status: 200,
@@ -370,29 +411,41 @@ export async function executeDelete(
   const policyCtx = buildPolicyContext(req);
   const lookup = buildLookup(resource, req);
 
-  if (
-    !config.adapter.capabilities.has('transactions') &&
-    config.adapter.capabilities.has('atomicMutations')
-  ) {
+  if (lacksCallbackTransactions(resource)) {
     if (
       model.policies?.write ||
       model.policies?.read ||
       model.policies?.readPushdown ||
       model.versioning ||
-      model.audit ||
-      config.hooks?.beforeDelete ||
-      config.hooks?.afterDelete
+      model.audit
     ) {
-      throw new CrudException(
-        'This delete requires callback transactions',
-        400,
-        'TRANSACTION_UNSUPPORTED',
-      );
+      transactionUnsupported('delete', false);
     }
-    const deleted = await config.adapter.requestScope(
-      (scope) => config.adapter.delete(lookup, { softDeleteField: model.softDeleteField }, scope),
-      txCtx(req),
-    );
+    const beforeDelete = config.hooks?.beforeDelete;
+    const afterDelete = config.hooks?.afterDelete;
+    if ((beforeDelete || afterDelete) && !orderedHooks(resource))
+      transactionUnsupported('delete', true);
+    const deleted = await config.adapter.requestScope(async (scope) => {
+      if (!beforeDelete && !afterDelete)
+        return config.adapter.delete(lookup, { softDeleteField: model.softDeleteField }, scope);
+      const ctx = buildHookContext(req, scope);
+      const prior = await config.adapter.readOne(lookup, {}, scope);
+      if (!prior) throw new NotFoundException(model.name, lookup.value);
+      if (beforeDelete) await beforeDelete(ctx, prior);
+      const removed = await config.adapter.delete(
+        lookup,
+        { softDeleteField: model.softDeleteField },
+        scope,
+      );
+      if (!removed) throw new NotFoundException(model.name, lookup.value);
+      if (afterDelete)
+        await runHooks(
+          config.hooks?.afterMode ?? 'sequential',
+          [() => afterDelete(ctx, prior)],
+          [],
+        );
+      return removed;
+    }, txCtx(req));
     if (!deleted) throw new NotFoundException(model.name, lookup.value);
     return { status: 200, body: envelopeOf(resource).success({ deleted: true }) };
   }

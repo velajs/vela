@@ -1,0 +1,9 @@
+# Test-only configuration for the CRUD engine on real D1 inside workerd.
+# No nodejs_compat: the engine and the Drizzle adapter must run on bare workerd.
+name = "vela-crud-d1-test"
+compatibility_date = "2026-09-20"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "crud-d1-test"
+database_id = "00000000-0000-0000-0000-0000000000d1"

@@ -32,6 +32,7 @@ import { EXTENDED_EXECUTORS } from './extended/registry';
 import type { CrudHooks, HookModeConfig, SchemaHooks } from './hook-types';
 import type { EngineRequest, EngineResult } from './engine-request';
 import { compileHooks } from './compile-hooks';
+import { checkedReferences } from './references';
 import { validateAdapterRows } from './validate-adapter';
 import { buildPolicyContext, requireTenantContext } from './verb-helpers';
 import { canPerformOperation } from '../policies/evaluate';
@@ -244,6 +245,14 @@ export function compileResource(name: string, config: RuntimeResourceConfig): Cr
           '`relation.response` explicitly (an empty object explicitly marks a public target).',
       );
     }
+  }
+  // Reference columns are checked inside the tenant before every write.
+  checkedReferences(name, config.model, config.adapter.relations);
+  const hookOrder = config.hooks?.withoutTransaction;
+  if (hookOrder !== undefined && hookOrder !== 'refuse' && hookOrder !== 'ordered') {
+    throw new ConfigurationException(
+      `Resource '${name}': hooks.withoutTransaction must be 'refuse' or 'ordered'`,
+    );
   }
   for (const [relationName, relation] of Object.entries(config.model.relations ?? {})) {
     const nested = relation.nestedWrites;

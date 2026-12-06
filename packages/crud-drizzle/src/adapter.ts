@@ -279,7 +279,9 @@ export function drizzleAdapter(
   ): Promise<T> => {
     // Postgres RLS transaction-local settings must still govern reads.
     if (config.onOpenTransaction) return transaction(fn, ctx);
-    return withDrizzleScope(owner, undefined, fn);
+    // D1 has no callback transactions: the scope's handle is the database itself, so
+    // ordered hooks receive it as `ctx.db.tx` and their writes commit on their own.
+    return withDrizzleScope(owner, config.driver === 'd1' ? config.db : undefined, fn);
   };
   const transaction = async <T>(
     fn: (scope: AdapterScope) => Promise<T>,

@@ -193,6 +193,80 @@ describe('generateClientContract', () => {
     expect(result.warnings).toEqual(['GET /unknown response 200: no schema; emitted unknown.']);
   });
 
+  it('types CRUD envelopes as the CRUD package documents them', () => {
+    const row = {
+      type: 'object' as const,
+      required: ['id', 'title'],
+      properties: { id: { type: 'string' as const }, title: { type: 'string' as const } },
+    };
+    const document: OpenApiDocument = {
+      ...clientDocument,
+      components: {
+        schemas: {
+          NoteResponse: {
+            type: 'object',
+            required: ['success', 'result'],
+            properties: { success: { const: true }, result: row },
+            additionalProperties: false,
+          },
+          NoteListResponse: {
+            type: 'object',
+            required: ['success', 'result', 'result_info'],
+            properties: {
+              success: { const: true },
+              result: { type: 'array', items: row },
+              result_info: {
+                type: 'object',
+                required: ['page'],
+                properties: { page: { type: 'integer' }, next_cursor: { type: 'string' } },
+                additionalProperties: false,
+              },
+            },
+            additionalProperties: false,
+          },
+        },
+      },
+      paths: {
+        '/notes': {
+          get: {
+            responses: {
+              200: {
+                description: 'List notes',
+                content: {
+                  'application/json': {
+                    schema: { $ref: '#/components/schemas/NoteListResponse' },
+                  },
+                },
+              },
+            },
+          },
+        },
+        '/notes/{id}': {
+          get: {
+            parameters: [{ in: 'path', name: 'id', required: true, schema: { type: 'string' } }],
+            responses: {
+              200: {
+                description: 'Get note',
+                content: {
+                  'application/json': { schema: { $ref: '#/components/schemas/NoteResponse' } },
+                },
+              },
+            },
+          },
+        },
+      },
+    };
+    const result = generateClientContract(document);
+    expect(result.warnings).toEqual([]);
+    expect(result.source).toContain(
+      '"NoteResponse": ({ "result": ({ "id": (string); "title": (string); [key: string]: unknown; }); "success": (true); });',
+    );
+    expect(result.source).toContain(
+      '"result": (Array<({ "id": (string); "title": (string); [key: string]: unknown; })>)',
+    );
+    expect(result.source).toContain('output: (Schemas["NoteListResponse"])');
+  });
+
   it('handles unions, nullable arrays, dictionaries and boolean schemas', () => {
     const document: OpenApiDocument = {
       ...clientDocument,

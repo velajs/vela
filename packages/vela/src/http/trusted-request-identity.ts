@@ -216,35 +216,71 @@ export const TRUSTED_REQUEST_IDENTITY =
     derive: (context) => getTrustedRequestIdentity(context.request),
   });
 
+/** What a tenant admission may change besides binding the tenant. */
+export interface TrustedTenantAdmissionOptions {
+  /**
+   * Replace a tenant the identity is already bound to. Only an admission that
+   * checked the caller's membership of the new tenant may pass `true`.
+   */
+  readonly rebind?: boolean;
+  /**
+   * Roles granted inside the admitted tenant. They replace the identity's
+   * roles; omit them to keep the roles authentication published.
+   */
+  readonly roles?: readonly string[];
+}
+
 /**
  * Publish a tenant only after server-side admission, without reauthenticating.
  * The exact expected snapshot must still be current and unexpired. An already
- * bound tenant cannot change. Principal, roles, claims and expiry are preserved.
- * Provider payload survives; ordinary set/clear still invalidates it.
+ * bound tenant cannot change unless the admission passes `rebind`. Principal,
+ * claims and expiry are preserved; roles are preserved unless the admission
+ * passes tenant roles. Provider payload survives; ordinary set/clear still
+ * invalidates it.
  */
 export function setTrustedRequestTenant(
   request: Request,
   expectedIdentity: TrustedRequestIdentity,
   tenantId: string,
+  options?: TrustedTenantAdmissionOptions,
 ): TrustedRequestIdentity {
   const state = authenticationState(request);
-  return admitTenant(state, expectedIdentity, tenantId);
+  return admitTenant(state, expectedIdentity, tenantId, options);
 }
 
 function admitTenant(
   state: AuthenticationState | undefined,
   expectedIdentity: TrustedRequestIdentity,
   tenantId: string,
+  options: TrustedTenantAdmissionOptions = {},
 ): TrustedRequestIdentity {
   if (!state || state.identity !== expectedIdentity) {
     throw new TypeError('[vela] tenant admission requires the current live identity');
   }
   const tenant = component(tenantId, 'tenantId');
-  if (state.identity.tenantId !== undefined && state.identity.tenantId !== tenant) {
+  const rebind = readData(options, 'rebind');
+  if (rebind !== undefined && typeof rebind !== 'boolean')
+    throw new TypeError('[vela] tenant admission rebind must be a boolean');
+  if (state.identity.tenantId !== undefined && state.identity.tenantId !== tenant && !rebind) {
     throw new TypeError('[vela] tenant admission cannot replace a bound tenant');
   }
-  if (state.identity.tenantId === tenant) return state.identity;
-  state.identity = Object.freeze({ ...state.identity, tenantId: tenant });
+  const roleInput = readData(options, 'roles');
+  let roles: readonly string[] | undefined;
+  if (roleInput !== undefined) {
+    if (!Array.isArray(roleInput))
+      throw new TypeError('[vela] tenant admission roles must be an array');
+    roles = Object.freeze(
+      Array.from({ length: roleInput.length }, (_, index) =>
+        component(readData(roleInput, String(index)), 'role'),
+      ),
+    );
+  }
+  if (state.identity.tenantId === tenant && roles === undefined) return state.identity;
+  state.identity = Object.freeze({
+    ...state.identity,
+    tenantId: tenant,
+    ...(roles === undefined ? {} : { roles }),
+  });
   return state.identity;
 }
 
@@ -294,14 +330,16 @@ export function setTrustedContextTenant(
   context: ExecutionContext,
   expectedIdentity: TrustedRequestIdentity,
   tenantId: string,
+  options?: TrustedTenantAdmissionOptions,
 ): TrustedRequestIdentity {
   const request = getTrustedContextRequest(context);
-  if (request) return setTrustedRequestTenant(request, expectedIdentity, tenantId);
+  if (request) return setTrustedRequestTenant(request, expectedIdentity, tenantId, options);
   const lifetime = contextLifetime(context);
   return admitTenant(
     lifetime ? liveState(identityByLifetime, lifetime) : undefined,
     expectedIdentity,
     tenantId,
+    options,
   );
 }
 

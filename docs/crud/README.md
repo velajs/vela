@@ -22,6 +22,10 @@ pnpm build
 pnpm test:conformance
 ```
 
+`test:conformance` also runs the conformance cells that apply to D1, and a D1
+suite (`tests/crud-d1`), with the engine and the Drizzle adapter inside workerd
+against a real D1 binding.
+
 See [the contributor guide](../../CONTRIBUTING.md) for development checks and
 [the release guide](../../RELEASING.md) for versioning and publication.
 
@@ -82,6 +86,63 @@ subject to tenant, policy, size and confirmation checks.
 Updates lock before checking `If-Match` and keep the lock through commit. Plain
 memory and D1 adapters reject this configuration; use transactional memory,
 PostgreSQL, asynchronous SQLite, or the Durable Object SQLite adapter.
+
+## Same-tenant references
+
+A `belongsTo` relation on a tenant-scoped model is a checked reference. Before any
+verb stores a non-null value in its `foreignKey` column (create, update, upsert, the
+batch verbs, import, clone and bulk patch, and atomic batches), the engine loads the
+target through the adapter's relation loader inside the request's tenant, leaving
+out soft-deleted targets. A missing target and another tenant's row both answer
+`400 VALIDATION_ERROR` with the same body (`folderId: no such folder`), so a write
+cannot probe which ids other tenants hold. A patch that leaves the column out keeps
+its reference; `null` clears it. The check runs after before-hooks, on the values
+actually written. It is a read before the write: on adapters without callback
+transactions, a target deleted in between is left to the database's foreign key.
+
+```ts
+const models = defineModels({
+  folders: { name: 'folder', tableName: 'folders', schema: folderSchema, multiTenant: true,
+    relations: { parent: { type: 'belongsTo', target: 'folders', foreignKey: 'parentId' } } },
+  documents: { name: 'document', tableName: 'documents', schema: documentSchema, multiTenant: true,
+    relations: { folder: { type: 'belongsTo', target: 'folders', foreignKey: 'folderId' } } },
+});
+// The adapter needs the same relation it would need for ?include=folder.
+drizzleAdapter({ driver: 'd1', db, table: documents,
+  relations: { folder: { type: 'belongsTo', table: folders, foreignKey: 'folderId' } } });
+```
+
+The engine must know whether the target is tenant-scoped: a self-relation, a
+relation wired by `defineModels()`, or one declaring `response.tenantField`.
+Otherwise the resource fails at definition. `response.tenantField: false` marks a
+global target, which is not checked (the database's foreign key covers existence)
+unless the relation sets `verify: true`. `verify: false` turns the check off for a
+deliberately loose reference. An adapter that does not declare the relation fails
+the write rather than skipping the check. Rows created by one native `createMany`
+cannot reference each other.
+
+## Hooks without callback transactions
+
+D1 has no callback transactions. By default a create, update or delete with
+mutation hooks is refused there with `TRANSACTION_UNSUPPORTED` before any hook runs.
+`hooks: { withoutTransaction: 'ordered', ... }` runs the hooks in a fixed order
+around one atomic write instead:
+
+1. Update and delete read the current row inside the tenant scope (404 if absent).
+2. Before-hooks run. They may reshape the write or throw; a throw leaves no effect.
+3. The write is one statement that keeps the lookup and tenant filters in its own
+   `WHERE`, and a hook cannot rewrite the tenant column. A row that disappeared
+   after step 1 answers 404 and the after-hooks do not run.
+4. After-hooks run once that statement has committed. They see the committed row
+   and may replace the returned record, but cannot undo the write: an after-hook
+   error fails the request while the write stays.
+
+Writes a hook makes through `ctx.db.tx` commit on their own, and a before-hook
+sees the row as it was read, not under a lock. Put follow-up work that must commit
+with the row in an atomic batch instead. Nested writes, row policies, versioning,
+audit (other than atomic audit) and ETags still require callback transactions, as
+do the extended verbs (upsert, batch, import, clone, restore, bulk patch) on D1.
+Adapters with callback transactions ignore the setting.
 
 Relation `cascade`, `CascadeConfig`, and the adapter `CascadeDriver` are removed.
 Configure hard-delete `CASCADE`, `RESTRICT`, and `SET NULL` in database foreign keys.

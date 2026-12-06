@@ -1,2 +1,4 @@
 # Dummy provider-error text in the imported mail redaction test, replaced later.
 26cea98619c2a6cbfce875d5859d733ee1c4d5ef:packages/mail/src/__tests__/resend.test.ts:stripe-access-token:66
+# Test-only Better Auth secret in the organization tenancy test.
+1e901545af2b7df833df62ea4e7050fb5fe5c7a0:packages/better-auth/src/__tests__/organization-tenancy.test.ts:generic-api-key:48

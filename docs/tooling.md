@@ -72,7 +72,9 @@ Keep these rules when you configure a project yourself:
 - **Deploy the Vite output.** `wrangler deploy` without `--config` follows the
   redirect `vite build` writes; `--config wrangler.jsonc` makes Wrangler bundle
   `src/` with esbuild, which emits no decorator metadata. See
-  [deployment](deployment.md#build-with-vite).
+  [deployment](deployment.md#build-with-vite); building with Wrangler's esbuild
+  or a separate SWC step instead is covered in
+  [build without Vite](deployment.md#build-without-vite).
 
 `@velajs/cli` loads application code through a Vite module runner that stays
 open for the whole command, with the same Oxc options, when the project installs

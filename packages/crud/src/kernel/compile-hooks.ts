@@ -133,6 +133,9 @@ export function compileHooks<Shape extends ZodRawShape>(
     beforeMode: hooks.beforeMode,
     afterMode: hooks.afterMode,
     modes: hooks.modes,
+    ...(hooks.withoutTransaction === undefined
+      ? {}
+      : { withoutTransaction: hooks.withoutTransaction }),
     beforeCreate: compileMutation(parsePartial, hooks.beforeCreate),
     afterCreate: compileMutation(parseRow, hooks.afterCreate),
     beforeUpdate:
