@@ -132,6 +132,15 @@ Hook replacement values and in-place mutations are validated before they
 re-enter the engine. Database defaults belong in the adapter/database contract;
 schema parsing does not persist a missing database value.
 
+## Strict pages
+
+By default, a malformed `page` or `per_page` is clamped (`?page=abc` reads as
+page 1) and a page past the end answers an empty page. Set
+`pagination: { strict: true }` to answer 400 `VALIDATION_ERROR` for a `page`,
+`per_page` or `limit` that is not a positive integer within `maxPerPage`, and
+404 `NOT_FOUND` for an offset page after the last one, on list and search.
+Page 1 of an empty result is still an empty page; cursor walks are unchanged.
+
 ## Search
 
 The `search` verb (`GET <path>/search?q=`) ranks rows by relevance across the
