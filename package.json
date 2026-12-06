@@ -36,8 +36,6 @@
     "@types/node": "catalog:",
     "@types/pg": "^8.23.1",
     "@velajs/vela": "workspace:*",
-    "@vitest/runner": "catalog:",
-    "@vitest/snapshot": "catalog:",
     "drizzle-orm": "^0.45.4",
     "hono": "catalog:",
     "miniflare": "5.20261201.0-beta",
