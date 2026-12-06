@@ -95,8 +95,12 @@ export type { CfLiveDriver, DurableObjectLiveOptions, LiveNamespace } from './we
 export type { QueueConsumerMetadata } from './decorators/queue-consumer';
 
 // ThrottlerModule storage over Workers Rate Limiting bindings, by name
-export { rateLimitStore } from './rate-limit/index';
-export type { RateLimitStoreOptions } from './rate-limit/index';
+export { d1ThrottlerMigration, d1ThrottlerStore, rateLimitStore } from './rate-limit/index';
+export type {
+  D1ThrottlerStore,
+  D1ThrottlerStoreOptions,
+  RateLimitStoreOptions,
+} from './rate-limit/index';
 
 // Strict global single-use nonces (SQLite Durable Object)
 export { durableObjectNonceStore } from './nonce/index';

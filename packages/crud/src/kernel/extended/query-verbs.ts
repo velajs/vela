@@ -77,6 +77,7 @@ import {
   listParseOptions,
   MAX_FALLBACK_SCAN,
   scopeListQuery,
+  assertPageExists,
   passesPushdown,
   resolveSelection,
   buildHookContext,
@@ -174,6 +175,7 @@ async function executeSearch(resource: AnyResource, req: EngineRequest): Promise
   const { page, perPage } = resolveOffsetPagination(req.query ?? {}, {
     defaultPerPage: config.pagination?.defaultPerPage,
     maxPerPage: config.pagination?.maxPerPage,
+    strict: config.pagination?.strict,
   });
 
   const parsed = parseListFilters(req.query ?? {}, listParseOptions(resource));
@@ -237,6 +239,8 @@ async function executeSearch(resource: AnyResource, req: EngineRequest): Promise
     const start = (page - 1) * perPage;
     matched = matched.slice(start, start + perPage);
   }
+
+  assertPageExists(resource, page, Math.ceil(totalCount / perPage), matched.length);
 
   let rows = await applyComputedFieldsToArray(
     model,

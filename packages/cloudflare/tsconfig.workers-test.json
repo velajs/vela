@@ -11,6 +11,7 @@
     "src/__tests__/workers/worker-configuration.d.ts",
     "src/__tests__/workers/entry.ts",
     "src/__tests__/workers/cache-runtime.test.ts",
+    "src/__tests__/workers/d1-throttler-runtime.test.ts",
     "src/__tests__/workers/env-runtime.test.ts",
     "src/__tests__/workers/queues-runtime.test.ts",
     "src/__tests__/workers/queue-events-runtime.test.ts",

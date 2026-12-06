@@ -22,6 +22,21 @@ export const CURSOR_KEYSET_DEFAULT = 'id';
 export interface OffsetPaginationOptions {
   defaultPerPage?: number;
   maxPerPage?: number;
+  /** Reject malformed or out-of-range values (400) instead of clamping them. */
+  strict?: boolean;
+}
+
+/**
+ * Parse a page-number query value strictly: a positive integer written in
+ * decimal digits, at most `max` when given. Anything else answers 400.
+ */
+export function parseStrictPageNumber(name: string, raw: string, max?: number): number {
+  if (!/^[1-9]\d{0,8}$/.test(raw))
+    throw new InputValidationException(`'${name}' must be a positive integer`);
+  const value = Number(raw);
+  if (max !== undefined && value > max)
+    throw new InputValidationException(`'${name}' must be at most ${max}`);
+  return value;
 }
 
 export interface OffsetPagination {
@@ -48,6 +63,15 @@ export function resolveOffsetPagination(
 
   const pageRaw = first(params.page);
   const perPageRaw = first(params.per_page);
+
+  if (options.strict)
+    return {
+      page: pageRaw === undefined ? 1 : parseStrictPageNumber('page', pageRaw),
+      perPage:
+        perPageRaw === undefined
+          ? defaultPerPage
+          : parseStrictPageNumber('per_page', perPageRaw, maxPerPage),
+    };
 
   const page = pageRaw === undefined ? 1 : Math.max(1, Number.parseInt(pageRaw, 10) || 1);
   const perPage =

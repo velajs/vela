@@ -380,8 +380,8 @@ times the routes each one calls, times the throttlers. A one-hour window with
 300 bytes with an address tracker, so the default holds about 15 MB. Callers
 who can mint tracker values (rotating addresses, say) can fill the table on
 purpose and lock out new clients for up to a window, so keep in-memory windows
-short and count long ones in a shared `ThrottlerStore`, such as one backed by a
-Durable Object. Build the store in a function so each application keeps its
+short and count long ones in a shared `ThrottlerStore`, such as
+`d1ThrottlerStore` from `@velajs/cloudflare`. Build the store in a function so each application keeps its
 own, as the default does. Attach `ThrottlerGuard` with an `APP_GUARD` alias or
 `@UseGuards(ThrottlerGuard)` to enforce these limits:
 
@@ -394,6 +394,41 @@ ThrottlerModule.forRoot({
 
 A `storage: new ThrottlerStorage(...)` instance written in the module's
 metadata is shared by every application built from that module.
+
+### Counting failures
+
+Lockouts count failed attempts, not requests, and forget them after a success.
+`FailureCounter` does that on the throttler's store:
+
+```ts
+import { Inject, Injectable, TooManyRequestsException, UnauthorizedException } from '@velajs/vela';
+import { FailureCounter, THROTTLER_STORAGE, type ThrottlerStore } from '@velajs/vela/throttler';
+
+@Injectable()
+class LoginService {
+  readonly #misses: FailureCounter;
+  constructor(@Inject(THROTTLER_STORAGE) store: ThrottlerStore) {
+    this.#misses = new FailureCounter(store, { name: 'password', limit: 8, ttl: 15 * 60_000 });
+  }
+
+  async logIn(email: string, password: string) {
+    const key = email.trim().toLowerCase();
+    if ((await this.#misses.check(key)).blocked) throw new TooManyRequestsException();
+    if (!(await this.passwordMatches(email, password))) {
+      await this.#misses.fail(key);
+      throw new UnauthorizedException();
+    }
+    await this.#misses.clear(key);
+  }
+}
+```
+
+`check` reads `{ failures, remaining, blocked, resetMs }` without counting;
+the window starts with the first failure. The store must read and reset its
+counters (`get` and `reset`): the memory store and `d1ThrottlerStore` do,
+Workers Rate Limiting bindings do not. Normalize keys such as email addresses
+before counting, and count in a store every isolate shares, or each isolate
+keeps its own lock.
 
 HTTP and WebSocket `ExecutionContext` expose `getModuleId()` so authorization
 can resolve policy in the declaring module bucket rather than by class name.
