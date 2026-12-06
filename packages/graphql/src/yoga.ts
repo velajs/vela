@@ -55,7 +55,7 @@ export function yogaDriver(options: YogaDriverOptions = {}): GraphqlDriver {
         },
       };
       const yoga = createYoga<GraphqlContext>({
-        fetchAPI: { Request, Response, Headers },
+        fetchAPI: { Request, Response, Headers, ReadableStream, WritableStream, TransformStream },
         disposeOnProcessTerminate: false,
         schema: ownedResolvers(schema),
         graphqlEndpoint: path,
