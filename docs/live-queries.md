@@ -1,6 +1,6 @@
 # Live Queries (`@velajs/vela/live`)
 
-Tag-based realtime reactivity: declare a query's dependency **tags**, and every write that invalidates a tag re-runs the affected subscriptions and pushes the result to their WebSocket clients — as an incremental keyed delta when possible. Inspired by lunora/Convex's "queries are live by default", adapted honestly to Vela's bring-your-own-database model: since the framework does not own your data layer, dependencies are declared (or derived from CRUD writes) rather than inferred from reads.
+Tag-based realtime reactivity: declare a query's dependency **tags**, and every write that invalidates a tag re-runs the affected subscriptions and pushes the result to their WebSocket clients — as an incremental keyed delta when possible. Inspired by Convex's "queries are live by default", adapted honestly to Vela's bring-your-own-database model: since the framework does not own your data layer, dependencies are declared (or derived from CRUD writes) rather than inferred from reads.
 
 The wire contract lives in **`@velajs/live-protocol`** (frames, the shared delta codec, golden conformance fixtures); the browser side lives in **`@velajs/client`** (+ `@velajs/react`).
 

@@ -13,8 +13,8 @@ const intersects = (a: readonly string[], b: ReadonlySet<string>): boolean =>
  * (Web Crypto). A restart rolls the epoch, so every reconnecting client falls
  * back to snapshot — exactly the documented node/dev semantics. Within one
  * process lifetime resume works for gaps the ring still covers; a trimmed gap
- * degrades to snapshot (mirrors lunora's CDC retention rule,
- * `ctx-db-cdc.ts` — retention gap → snapshot).
+ * degrades to snapshot (the usual change-log retention rule: a gap past
+ * retention falls back to a snapshot).
  *
  * The Cloudflare transport replaces this with a Durable-Object SQLite log so
  * resume survives hibernation and eviction.

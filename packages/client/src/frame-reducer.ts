@@ -31,8 +31,8 @@ export function applySnapshotFrame(
 }
 
 /**
- * The pure per-subscription frame state machine (adapts lunora's
- * `handleDataMessage`/`handleResumeMessage`/`handleSettledMessage`).
+ * The pure per-subscription frame state machine: handles data, resume and
+ * settled frames for one subscription.
  * Deliberately socket-free so the protocol semantics are unit-testable.
  */
 export function applyServerFrame(state: SubscriptionState, frame: ServerLiveFrame): FrameEffect {

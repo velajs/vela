@@ -1,5 +1,5 @@
 /**
- * Decorrelated exponential jitter (lunora `reconnect.ts` port): each retry
+ * Decorrelated exponential jitter: each retry
  * waits a random duration between the base and 3× the previous wait, capped.
  * Decorrelation avoids the reconnect stampede a fixed exponential schedule
  * produces when a fleet of clients drops at once.

@@ -5,7 +5,7 @@ import { stableStringify } from './stable-key';
 /**
  * One deduped live subscription: every `subscribe()` for the same
  * (query, args, room) joins a single state (one wire registration, N
- * callbacks), lunora `subscription.ts` style.
+ * callbacks).
  */
 export interface SubscriptionState {
   /** Wire subscription id — client-chosen, unique per client (thus per socket). */

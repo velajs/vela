@@ -4,8 +4,8 @@
  * - subscription-level: `error` frames → `SubscribeOptions.onError`;
  * - mutation-level: `mutate()` rejects with a {@link VelaLiveError}.
  *
- * Follows lunora's zero-dep catalog pattern (one error class, a small code
- * union, structural guards) inlined rather than published separately.
+ * A zero-dependency error catalog (one error class, a small code union,
+ * structural guards), inlined rather than published as a separate package.
  */
 export class VelaLiveError extends Error {
   constructor(

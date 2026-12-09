@@ -58,7 +58,7 @@ import type {
 } from './live.types';
 import { PRESENCE_ROSTER_QUERY, PresenceService } from './presence';
 
-/** How many subscriptions refresh concurrently per flush (lunora's socket-pool default). */
+/** How many subscriptions refresh concurrently per flush. */
 const REFRESH_POOL_SIZE = 8;
 const DEFAULT_MAX_SUBSCRIPTIONS_PER_SOCKET = 100;
 const DEFAULT_MAX_REFRESH_FANOUT = 10_000;
@@ -212,7 +212,7 @@ async function runPool<T>(
  * unsubscribe / presence), owns the subscription registry, and turns tag
  * invalidations into re-run → diff → push cycles.
  *
- * Delivery semantics (ported from lunora's `shard-do.ts` refresh loop):
+ * Delivery semantics:
  * - **Coalescing**: a burst of invalidations collapses into one flush; every
  *   committed invalidation is observed by a flush that STARTS after it
  *   committed (`applyInvalidation` appends to the log before arming the
@@ -666,9 +666,8 @@ export class LiveEngine
       const changed = new Set(this.pendingTags);
       this.pendingTags.clear();
 
-      // The stamp is resolved once per pass, BEFORE the re-runs (lunora
-      // resolves its CDC cut the same way): results can only be newer than
-      // the cursor they carry.
+      // The stamp is resolved once per pass, BEFORE the re-runs: results can
+      // only be newer than the cursor they carry.
       const stamp = await this.log.current();
 
       const work: Array<{ conn: ConnectionEntry; record: SubscriptionRecord }> = [];
