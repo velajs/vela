@@ -4,11 +4,10 @@
  * query result into `RowOp`s ({@link encodeListDelta}), the client merges them
  * into its cached value ({@link applyListDelta}).
  *
- * Ported from lunora's `subscription-delivery.ts` (encoder) and
- * `delta-merge.ts` (merge), with two deliberate changes:
+ * Design notes:
  *
- * 1. The key field defaults to `'id'` (Vela/CRUD convention, not lunora's
- *    `_id`) and is configurable per query.
+ * 1. The key field defaults to `'id'` (the Vela/CRUD convention) and is
+ *    configurable per query.
  * 2. `insert` ops carry an explicit `before` anchor (the key of the row they
  *    precede in the authoritative result; `null` = append) instead of
  *    approximating position via a `_creationTime` heuristic. Because encoder

@@ -12,9 +12,9 @@ const DEFAULT_MAX_LOG_ROWS = 4096;
  * The durable `CursorLog`: an append-only tag-invalidation log in the DO's
  * SQLite (`__vela_live_log`, AUTOINCREMENT seq = cursor) plus an epoch UUID in
  * `__vela_live_meta`. Because the cursor survives hibernation AND trims (it is
- * read from `sqlite_sequence`, lunora's `ctx-db-cdc.ts` trick), a reconnecting
- * client whose gap the log still covers gets a tiny `resume` instead of a
- * re-run — the real-resume half of the live protocol.
+ * read from `sqlite_sequence`, which keeps the highest seq after rows are
+ * trimmed), a reconnecting client whose gap the log still covers gets a tiny
+ * `resume` instead of a re-run — the real-resume half of the live protocol.
  *
  * The Cloudflare adapter gives `LiveModule` one inside every SQLite-backed
  * WebSocket Durable Object (wrangler: `new_sqlite_classes`); a class without

@@ -1,6 +1,5 @@
 /**
- * Rebaseable, cursor-gated optimistic layers (lunora `optimistic-layers.ts`
- * port). The displayed value is ALWAYS the authoritative server base folded
+ * Rebaseable, cursor-gated optimistic layers. The displayed value is ALWAYS the authoritative server base folded
  * through the pending layers, so:
  *
  * - an unrelated server frame re-folds the layers onto the new base instead of

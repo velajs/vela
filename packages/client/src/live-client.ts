@@ -243,7 +243,7 @@ export class LiveClient<C extends LiveContractShape<C> = LiveContract> {
     state.callbacks.add(cb);
     if (subscribeOptions?.onError) state.errorCallbacks.add(subscribeOptions.onError);
 
-    // Late joiners get the cached value synchronously (lunora parity).
+    // Late joiners get the cached value synchronously.
     if (state.hasBase || state.layers.length > 0) cb(state.lastValue);
 
     if (fresh) this.attachTransport(state, key);
