@@ -15,7 +15,7 @@
   "dependencies": {
     "@velajs/cloudflare": "1.36.0",
     "@velajs/vela": "1.37.0",
-    "hono": "4.13.23"
+    "hono": "4.13.26"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.72.1",
